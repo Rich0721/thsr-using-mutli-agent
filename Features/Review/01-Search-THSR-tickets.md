@@ -2,19 +2,23 @@
 
 ## Summary
 
-2026-12-08 完成審查與複審。TASK-001 至 TASK-004 均通過。
+2026-12-08 完成初版審查與複審。TASK-001 至 TASK-004 均通過。
+同日複審出發時間變更，TASK-005 至 TASK-007 均通過。
 
 | Task ID | Issue Date | Status | Description |
 | --- | --- | --- | --- |
 | TASK-002 | 2026-12-08 | RESOLVED | 日期元件尚未就緒時可能送出錯誤日期。 |
 | TASK-002 | 2026-12-08 | RESOLVED | 瀏覽器關閉失敗會覆蓋原本的查詢錯誤。 |
 | TASK-004 | 2026-12-08 | RESOLVED | README 的主要使用範例超出官網開放日期。 |
+| TASK-005 | 2026-12-08 | RESOLVED | 新增的時間邊界測試超過 Python 行長上限。 |
+| TASK-006 | 2026-12-08 | RESOLVED | 新增的表單拒絕測試超過 Python 行長上限。 |
 
 ## 驗證紀錄
 
 - 首輪 9 項測試通過。複審執行 `python -B -X utf8 -m unittest discover -s tests -v`，11 項均通過，包含新增的日期元件延遲初始化及逾時後關閉也失敗兩項回歸測試。
 - 複審獨立執行 `python -B -X utf8 main.py -m search 2 11 2026/12/09`，結束代碼為 0。台北至左營共回傳 5 筆初始資料，三欄標題正確，首筆為 06:26、08:40、0803，符合 README 的驗證紀錄。
 - 已比對官網的去程表格模板、班次定位及無班次字樣。連線驗證涵蓋一筆成功查詢。[台灣高鐵時刻表與票價查詢](https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c)
+- 出發時間變更獨立執行 `python -B -X utf8 -m unittest discover -s tests -v`，13 項均通過。程式在啟動瀏覽器前拒絕無效或缺漏的時間，並將有效時間傳入表單腳本。開發階段嘗試官網查詢時遇到 `NoSuchDriverException`，新版官網查詢尚未完成驗證。
 
 ## Details
 
@@ -47,3 +51,13 @@
 **Suggested Area To Fix**　使用動態日期，或在主要範例明確要求替換成官網開放的日期。保留已驗證的歷史紀錄。
 
 **Resolution（RESOLVED）**　README 已明確要求將範例日期替換為官網開放日期，並保留實測指令與結果。
+
+### TASK-005、TASK-006 新增測試的行長
+
+**Review Issue（P3）**　時間邊界測試新增的 `with` 行有 86 字元，表單拒絕測試新增的 `with` 行有 83 字元。[時間邊界測試](../../tests/test_main.py#L41) [表單拒絕測試](../../tests/test_thsr_crawler.py#L125)
+
+**Expected Behavior**　依專案 Python 開發規範，每行程式碼最多 79 字元。[Python 開發規範](../../.codex/skills/python-skill/SKILL.md)
+
+**Suggested Area To Fix**　使用括號將這兩段 `with` 的 context manager 分行。
+
+**Resolution（RESOLVED）**　兩處新增的 `with` 都已分行。複審重跑離線測試，13 項均通過。

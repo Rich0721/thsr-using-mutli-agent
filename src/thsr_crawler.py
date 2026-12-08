@@ -92,7 +92,8 @@ def _read_result(driver: object) -> list[TrainSchedule] | bool:
 
 
 def search_timetable(
-    origin: str, destination: str, departure_date: datetime.date
+    origin: str, destination: str, departure_date: datetime.date,
+    departure_time: str,
 ) -> list[TrainSchedule]:
     driver = None
     phase = "啟動瀏覽器"
@@ -120,11 +121,11 @@ def search_timetable(
             "const picker = $('#Departdate03').data('DateTimePicker');"
             "if (!picker || !picker.minDate() || !picker.maxDate()) return false;"
             "picker.date(moment(arguments[0], 'YYYY/MM/DD'));"
-            "$('#outWardTime').val('00:00').trigger('change');"
+            "$('#outWardTime').val(arguments[1]).trigger('change');"
             "if ($('#Departdate03').val() !== arguments[0] || "
-            "$('#outWardTime').val() !== '00:00') return false;"
+            "$('#outWardTime').val() !== arguments[1]) return false;"
             "document.getElementById('start-search').click(); return true;",
-            date_text,
+            date_text, departure_time,
         )
         if not submitted:
             raise TimetableSearchError("官網未接受出發日期或時間")

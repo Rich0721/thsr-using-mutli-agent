@@ -68,7 +68,7 @@ class CrawlerTests(unittest.TestCase):
              mock.patch.object(crawler, "_select_station") as select_station, \
              mock.patch.object(crawler, "Select") as select:
             actual = crawler.search_timetable(
-                "台北", "左營", datetime.date(2026, 12, 9)
+                "台北", "左營", datetime.date(2026, 12, 9), "07:30"
             )
         self.assertEqual(actual, [])
         self.assertEqual(select_station.call_args_list, [
@@ -77,6 +77,7 @@ class CrawlerTests(unittest.TestCase):
         select.return_value.select_by_value.assert_called_once_with("tot-1")
         self.assertIn(".click()", driver.execute_script.call_args.args[0])
         self.assertEqual(driver.execute_script.call_args.args[1], "2026/12/09")
+        self.assertEqual(driver.execute_script.call_args.args[2], "07:30")
         self.assertEqual(driver.execute_script.call_count, 1)
         driver.quit.assert_called_once()
 
@@ -104,7 +105,9 @@ class CrawlerTests(unittest.TestCase):
              mock.patch.object(crawler, "WebDriverWait", return_value=wait), \
              mock.patch.object(crawler, "_select_station"), \
              mock.patch.object(crawler, "Select"):
-            crawler.search_timetable("台北", "左營", datetime.date(2026, 12, 9))
+            crawler.search_timetable(
+                "台北", "左營", datetime.date(2026, 12, 9), "07:30"
+            )
         calls = driver.execute_script.call_args_list
         self.assertEqual(len(calls), 4)
         self.assertTrue(all("minDate()" in call.args[0] for call in calls))
@@ -112,6 +115,26 @@ class CrawlerTests(unittest.TestCase):
         self.assertIn(".click()", calls[3].args[0])
         self.assertIn("val() !== arguments[0]", calls[3].args[0])
         self.assertEqual(calls[3].args[1], "2026/12/09")
+        self.assertEqual(calls[3].args[2], "07:30")
+
+    def test_form_rejection_closes_driver(self) -> None:
+        driver = mock.Mock()
+        driver.execute_script.return_value = False
+        wait = mock.Mock()
+        wait.until.side_effect = [mock.Mock(), True]
+        with (
+            mock.patch.object(crawler.webdriver, "Chrome", return_value=driver),
+            mock.patch.object(crawler, "WebDriverWait", return_value=wait),
+            mock.patch.object(crawler, "_select_station"),
+            mock.patch.object(crawler, "Select"),
+        ):
+            with self.assertRaisesRegex(
+                crawler.TimetableSearchError, "官網未接受出發日期或時間"
+            ):
+                crawler.search_timetable(
+                    "台北", "左營", datetime.date(2026, 12, 9), "07:30"
+                )
+        driver.quit.assert_called_once()
 
     def test_timeout_preserved_when_quit_fails(self) -> None:
         driver = mock.Mock()
@@ -122,7 +145,9 @@ class CrawlerTests(unittest.TestCase):
              mock.patch.object(crawler, "WebDriverWait", return_value=wait), \
              self.assertLogs(crawler.LOGGER, level="WARNING"):
             with self.assertRaises(crawler.TimetableSearchError) as raised:
-                crawler.search_timetable("台北", "左營", datetime.date.today())
+                crawler.search_timetable(
+                    "台北", "左營", datetime.date.today(), "07:30"
+                )
         self.assertIn("載入官網表單", str(raised.exception))
         self.assertIsInstance(raised.exception.__cause__, TimeoutException)
 
@@ -133,7 +158,9 @@ class CrawlerTests(unittest.TestCase):
         with mock.patch.object(crawler.webdriver, "Chrome", return_value=driver), \
              mock.patch.object(crawler, "WebDriverWait", return_value=wait):
             with self.assertRaises(crawler.TimetableSearchError):
-                crawler.search_timetable("台北", "左營", datetime.date.today())
+                crawler.search_timetable(
+                    "台北", "左營", datetime.date.today(), "07:30"
+                )
         driver.quit.assert_called_once()
 
     def test_station_name_normalization(self) -> None:

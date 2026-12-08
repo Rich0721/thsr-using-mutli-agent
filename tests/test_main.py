@@ -27,21 +27,38 @@ class MainTests(unittest.TestCase):
     def test_valid_arguments_and_empty_result(self) -> None:
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            status = main.main(["-m", "search", "2", "11", "2028/02/29"])
+            status = main.main(
+                ["-m", "search", "2", "11", "2028/02/29", "07:30"]
+            )
         self.assertEqual(status, 0)
         self.assertIn("查無符合條件的班次", output.getvalue())
         self.module.search_timetable.assert_called_once_with(
-            "台北", "左營", datetime.date(2028, 2, 29)
+            "台北", "左營", datetime.date(2028, 2, 29), "07:30"
         )
+
+    def test_boundary_times_are_accepted(self) -> None:
+        for value in ("00:00", "23:30"):
+            with (
+                self.subTest(value=value),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                main.main(["-m", "search", "2", "11", "2028/02/29", value])
+                self.assertEqual(
+                    self.module.search_timetable.call_args.args[-1], value
+                )
 
     def test_invalid_inputs_do_not_search(self) -> None:
         cases = [
-            ["-m", "search", "2", "11", "2028/02/30"],
-            ["-m", "search", "2", "11", "2028/2/09"],
-            ["-m", "search", "2", "12", "2028/02/09"],
-            ["-m", "search", "2", "2", "2028/02/09"],
+            ["-m", "search", "2", "11", "2028/02/30", "07:30"],
+            ["-m", "search", "2", "11", "2028/2/09", "07:30"],
+            ["-m", "search", "2", "12", "2028/02/09", "07:30"],
+            ["-m", "search", "2", "2", "2028/02/09", "07:30"],
             ["-m", "search", "2", "11"],
-            ["-m", "unknown", "2", "11", "2028/02/09"],
+            ["-m", "search", "2", "11", "2028/02/09"],
+            ["-m", "search", "2", "11", "2028/02/09", "7:30"],
+            ["-m", "search", "2", "11", "2028/02/09", "24:00"],
+            ["-m", "search", "2", "11", "2028/02/09", "07:15"],
+            ["-m", "unknown", "2", "11", "2028/02/09", "07:30"],
         ]
         for arguments in cases:
             with self.subTest(arguments=arguments):
@@ -64,7 +81,9 @@ class MainTests(unittest.TestCase):
         ]
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            status = main.main(["-m", "search", "2", "11", "2028/02/29"])
+            status = main.main(
+                ["-m", "search", "2", "11", "2028/02/29", "07:30"]
+            )
         lines = output.getvalue().splitlines()
         self.assertEqual(status, 0)
         self.assertEqual(lines[0].split(), ["出發時間", "到達時間", "車次"])
@@ -78,7 +97,9 @@ class MainTests(unittest.TestCase):
         output = io.StringIO()
         errors = io.StringIO()
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
-            status = main.main(["-m", "search", "2", "11", "2028/02/29"])
+            status = main.main(
+                ["-m", "search", "2", "11", "2028/02/29", "07:30"]
+            )
         self.assertEqual(status, 1)
         self.assertEqual(output.getvalue(), "")
         self.assertIn("網站逾時", errors.getvalue())

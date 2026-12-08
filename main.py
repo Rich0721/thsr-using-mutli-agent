@@ -24,12 +24,21 @@ def _parse_date(value: str) -> datetime.date:
         raise argparse.ArgumentTypeError("日期不是有效的日曆日期") from error
 
 
+def _parse_time(value: str) -> str:
+    if not re.fullmatch(r"(?:[01][0-9]|2[0-3]):(?:00|30)", value):
+        raise argparse.ArgumentTypeError(
+            "時間必須為 HH:MM，時為 00 至 23，分為 00 或 30"
+        )
+    return value
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="查詢台灣高鐵時刻表")
     parser.add_argument("-m", required=True, choices=["search"])
     parser.add_argument("origin", choices=STATIONS)
     parser.add_argument("destination", choices=STATIONS)
     parser.add_argument("departure_date", type=_parse_date)
+    parser.add_argument("departure_time", type=_parse_time)
     args = parser.parse_args(argv)
     if args.origin == args.destination:
         parser.error("出發站與到達站不可相同")
@@ -39,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         rows = search_timetable(
             STATIONS[args.origin], STATIONS[args.destination],
-            args.departure_date,
+            args.departure_date, args.departure_time,
         )
     except TimetableSearchError as error:
         print(f"查詢失敗：{error}", file=sys.stderr)
