@@ -1,0 +1,28 @@
+flowchart TD
+    %% Nodes
+    StartPoint(開始)
+    TaskIsReviewFix{任務是否為Review修正}
+    ReadImplementationPlan(讀取實作計畫)
+    CheckImplementationPlan(檢查實作計畫)
+    CheckImplementationIssueList(檢查是否有Implementation Issue file)
+    WriteImplementationIssue(撰寫 Implementation Issue)
+    ImplementationProgram(實作程式)
+    PassToSystemDesignAgent(請主Agent將任務交給 System Design Agent)
+    ReadReviewResult(讀取Review結果)
+    HaveConflictWith{是否與實作計畫衝突}
+    ProgramFix(程式修正)
+    PassToCodeReviewAgent(請主Agent將任務交給 Code Review Agent)
+    EndPoint(結束)
+
+    %% Connections
+    StartPoint --> ReadImplementationPlan --> TaskIsReviewFix
+    TaskIsReviewFix -->|是| ReadReviewResult
+    TaskIsReviewFix -->|否| CheckImplementationIssueList -->CheckImplementationPlan 
+    CheckImplementationPlan -->|實作計畫有疑問| WriteImplementationIssue
+    CheckImplementationPlan -->|實作計畫無疑問| ImplementationProgram --> PassToCodeReviewAgent
+    
+    ReadReviewResult --> HaveConflictWith
+    HaveConflictWith -->|否| ProgramFix --> PassToCodeReviewAgent
+    HaveConflictWith -->|是| WriteImplementationIssue
+    PassToCodeReviewAgent --> EndPoint
+    WriteImplementationIssue --> PassToSystemDesignAgent --> EndPoint

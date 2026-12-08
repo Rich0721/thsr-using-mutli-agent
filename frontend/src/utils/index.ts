@@ -1,1 +1,0 @@
-export { isValidTaiwanID } from "./idValidator";

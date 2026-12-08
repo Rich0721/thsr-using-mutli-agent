@@ -1,4 +1,0 @@
-*.pyc
-booking_ticket.db
-.pytest_cache/
-__pycache__

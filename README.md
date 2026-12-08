@@ -1,70 +1,52 @@
-# BOOKING-TICKET-AGENT
+# 台灣高鐵時刻表查詢
 
-這是練習透過設定Github Copilot的功能，包含共通與個別指令(Instruction)、Skill和Agent執行開發的預約訂票專案，主要目的是練習自己可以透過多個Agent、指令與技能達到自動化開發的目的。
+## 環境與安裝
 
-- 0 -> 1: 透過Copilot指令與技能，讓Agent可以自動化開發專案
-- 1 -> n: 透過Copilot指令與技能，讓Agent可以根據新需求進行自動化開發與維護
+需要 Python 3.14.5、Google Chrome，以及與 Chrome 版本相容的
+ChromeDriver。Selenium Manager 可以自動準備驅動；若自動下載不可用，
+請自行安裝相容版本的 ChromeDriver 並加入 PATH。
 
-練習使用下列Agent完成預約訂票功能，預計完成目標如下:
-
-- 設計共用Github Copilot指令、個別功能使用的指令，並設計對應的Agent，減少Token使用量
-- 前端功能: 使用者可以選擇進行預約訂票類別(EX:台鐵或高鐵)、查詢預約與刪除預約的訂票功能
-- 後端功能: 根據前端功能進行對應API設計
-- 爬蟲功能：根據資料庫資料進行對應行為，透過排程自動化執行
-- 資料庫：儲存站別資訊、預約資訊
-
-### Github Copilot設計
-
-- [x] 共用指令<br>
-- [x] 前端相關指令、Agent與Skill<br>
-- [x] 後端相關指令、Agent與Skill<br>
-- [x] 爬蟲相關指令、Agent與Skill<br>
-- [x] 前端需求設計<br>
-- [x] 後端需求設計<br>
-- [x] 爬蟲需求設計<br>
-
-
-### 資料夾架構
-```text
-booking-ticket-agent/
-├── .github/
-|   ├── agents                       # Agent相關設定
-|   ├── Feature        
-|   |   ├── api                      # API需求，前後端共用
-|   |   ├── backend                  # 後端需求
-|   |   ├── crawler                  # 爬蟲需求
-|   |   └── frontend                 # 前端需求
-|   ├── instructions                 # 指令相關設定
-|   ├── skills                       # 技能相關設定
-|   └── copilot-instructions.md      # 專案說明
-├── frontend/                        # 前端程式碼
-├── backend/                         # 後端程式碼
-├── crawler/                         # 爬蟲程式碼
-├── database/                        # 資料庫相關
-├── env/                             # 環境設定檔版本控制
-└── README.md                        # 專案說明
+```powershell
+python -m pip install -r requirements.txt
 ```
 
-### Github Copilot使用方式
-1. 在**Feature**撰寫對應的需求
-2. 將相關資訊於Feature中的communication.md中進行記錄需要開發的需求與分支名稱
-3. 根據需求請不同的**Agent**進行開發
-4. Agent協助開發與Push至對應分支
-5. 開發完成後，進行Code Review與合併至主分支
+## 使用方式
 
+```powershell
+python main.py -m search 2 11 <出發日期>
+```
 
-### Docker
+依序指定出發站代碼、到達站代碼及 `YYYY/MM/DD` 格式的出發日期。
+請將 `<出發日期>` 替換成官網開放範圍內的日期，例如明日日期。
+程式查詢官網單程班次，顯示首次結果頁的班次。
 
-- Docker Build
-    ```bash 
-        docker compose build <service_name>
-    ```
+| 代碼 | 車站 | 代碼 | 車站 |
+| --- | --- | --- | --- |
+| 1 | 南港 | 7 | 台中 |
+| 2 | 台北 | 8 | 彰化 |
+| 3 | 板橋 | 9 | 嘉義 |
+| 4 | 桃園 | 10 | 台南 |
+| 5 | 新竹 | 11 | 左營 |
+| 6 | 苗栗 | | |
 
-- Docker Up
-    ```bash
-        docker compose --env-file <env_file> up -d <service_name>
-    ```
+輸出示例（僅供格式參考）：
 
-### 免責說明
+```text
+出發時間  到達時間  車次
+06:00     07:30     001
+```
 
-此專案僅為研究 AI Agent 的 side project，若自行拿去<strong>營利或違反用途，請自行負法律責任</strong>。
+官網明確回報無班次時顯示「查無符合條件的班次」；
+瀏覽器、網路或網站異常時則顯示查詢失敗原因。
+
+## 測試
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+官網驗證紀錄（2026-12-08）：以
+`python main.py -m search 2 11 2026/12/09` 查詢台北至左營，
+初次結果包含五筆，首筆為 06:26、08:40、0803。此紀錄為當時查詢
+結果，實際班次依官網為準。
+

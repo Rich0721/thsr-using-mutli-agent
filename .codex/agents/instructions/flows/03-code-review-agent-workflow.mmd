@@ -1,0 +1,19 @@
+flowchart TD
+
+    %% Nodes
+    StartPoint(開始)
+    ReadImplementationPlan(讀取 Implementation Plan)
+    HaveBeforeReviewRecommendation{有無先前的審查建議}
+    ReadBeforeReviewRecommendation(讀取先前的審查建議)
+    ReviewTask(進行審查)
+    RecordReviewResult(記錄審查結果)
+    EndPoint(結束)
+
+    %% Edges
+    StartPoint --> ReadImplementationPlan
+    ReadImplementationPlan --> HaveBeforeReviewRecommendation
+    HaveBeforeReviewRecommendation -->|有| ReadBeforeReviewRecommendation
+    HaveBeforeReviewRecommendation -->|無| ReviewTask
+    ReadBeforeReviewRecommendation --> ReviewTask
+    ReviewTask --> RecordReviewResult
+    RecordReviewResult --> EndPoint

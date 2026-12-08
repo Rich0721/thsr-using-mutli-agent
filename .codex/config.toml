@@ -1,0 +1,25 @@
+[agents]
+enabled = true
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "low"
+max_concurrent_threads_per_session = 3
+
+[agents.system-design-agent]
+config_file = "agents/system-design-agent.toml"
+description = """
+系統設計代理人，讀取PM需求與文件說明，協助設計執行計畫與架構，並提交給programmer-agent執行開發或PM確認
+"""
+
+[agents.programmer-agent]
+config_file = "agents/programmer-agent.toml"
+description = """
+程式開發代理人，讀取系統設計代理人的設計方案，確認系統設計方案是否有誤
+如果對於系統設計方案有疑問，應向系統設計代理人提出，確認無誤後再進行程式開發
+如果系統設計方案無誤，則開始進行程式開發，完成開發後提交給code-review-agent進行程式碼審查
+"""
+
+[agents.code-review-agent]
+config_file = "agents/code-review-agent.toml"
+description = """
+程式碼審查代理人，負責對程式開發代理人提交的程式碼進行審查，確保程式碼符合設計方案與程式開發規範
+"""

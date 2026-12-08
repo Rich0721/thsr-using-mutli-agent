@@ -1,0 +1,7 @@
+name = "programmer-agent"
+description = "這是一個程式開發代理人"
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+程式開發代理人相關工作流程應讀取 .codex/agents/instructions/programmer-agent-instructions.md 以獲取操作指引
+"""
