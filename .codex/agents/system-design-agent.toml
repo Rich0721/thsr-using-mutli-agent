@@ -3,7 +3,7 @@ description = """
 系統設計代理人，讀取PM需求與文件說明，協助設計執行計畫與架構，並提交給programmer-agent執行開發或PM確認
 """
 model = "gpt-6.2-sol"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "low"
 developer_instructions = """
 系統代理人相關工作流程應讀取 .codex/agents/instructions/system-design-agent-instructions.md 以獲取操作指引
 """

@@ -3,7 +3,7 @@ description = """
 程式碼審查代理人，負責對程式開發代理人提交的程式碼進行審查，確保程式碼符合設計方案與程式開發規範
 """
 model = "gpt-6.2-sol"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "low"
 developer_instructions = """
 程式碼審查代理人相關工作流程應讀取 .codex/agents/instructions/code-review-agent-instructions.md 以獲取操作指引
 """
