@@ -1,0 +1,898 @@
+
+<!-- saved from url=(0053)https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5:: -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="description" content="台灣高鐵網路訂票，不論商務出差或出遊旅行，隨訂即出發，探索在地美好！✓ 空位車次查詢 ✓ 票價查詢 ✓ 車票預訂與線上付款 ✓ 訂位紀錄查詢/管理 ✓ 商務車廂座位選位 ✓ 下載T-EX app快速取得手機票證">
+        <!-- TEMP: -->
+        <!-- 
+        <meta name="robots" content="noindex, nofollow">
+        -->
+
+        <!-- Open Graph Meta -->
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="zh-Hant">
+        <meta property="og:site_name" content="台灣高鐵網路訂票 | 台灣高鐵">
+        <meta property="og:title" content="台灣高鐵網路訂票 | 台灣高鐵">
+        <meta property="og:description" content="台灣高鐵網路訂票，不論商務出差或出遊旅行，隨訂即出發，探索在地美好！✓ 空位車次查詢 ✓ 票價查詢 ✓ 車票預訂與線上付款 ✓ 訂位紀錄查詢/管理 ✓ 商務車廂座位選位 ✓ 下載T-EX app快速取得手機票證">
+        <meta property="og:url" wicket:message="content=homePageLink" content="https://irs.thsrc.com.tw">
+        <meta property="og:image" content="https://sorrypage-thsrc.cdn.hinet.net/IRS/logo.svg">
+
+        <!-- Favicon -->
+        <link sizes="120x120" rel="icon" href="https://irs.thsrc.com.tw/IMINT/images/common/favicon.png">
+        <title>台灣高鐵網路訂票</title>
+
+        <link rel="preconnect" href="https://fonts.gstatic.com/">
+
+        <!-- Google Font -->
+        <link href="./Step-05_files/css2" rel="stylesheet" media="all" onload="this.media=&quot;all&quot;">
+
+        <!-- Material Icons -->
+        <link href="./Step-05_files/icon" rel="stylesheet">
+
+        <!-- UIkit CSS -->
+        <link rel="stylesheet" href="./Step-05_files/uikit.min.css">
+
+        <!-- Flatpickr CSS -->
+        <link rel="stylesheet" href="./Step-05_files/flatpickr.min.css">
+
+        <link rel="stylesheet" href="./Step-05_files/styles221005.css" type="text/css">
+        <link rel="stylesheet" href="./Step-05_files/rwd_calendar.css" type="text/css">
+        <link rel="stylesheet" href="./Step-05_files/taishin.css" type="text/css">
+    
+    	<script type="text/javascript" async="" src="./Step-05_files/analytics.js.下載"></script><script async="" src="./Step-05_files/gtm.js.下載"></script><script type="text/javascript" async="" src="./Step-05_files/js"></script><script type="text/javascript" async="" src="./Step-05_files/js(1)"></script><script async="" src="./Step-05_files/gtm(1).js.下載"></script><script type="text/javascript" src="./Step-05_files/jquery-3.7.1.min.js.下載"></script>
+<script type="text/javascript" src="./Step-05_files/jquery-migrate-3.4.1.min.js.下載"></script>
+<script type="text/javascript" src="./Step-05_files/js.cookie.min.js.下載"></script>
+
+<script type="text/javascript" src="./Step-05_files/jquery-ui-1.13.2.min.js.下載"></script>
+<link type="text/css" href="./Step-05_files/jquery-ui.css" rel="stylesheet">
+
+        <script id="tw-com-mitac-webapp-thsr-viewer-Home-0" type="text/javascript">
+            jQuery.browser = {};
+            (function () {
+                jQuery.browser.msie = false;
+                jQuery.browser.version = 0;
+                if (navigator.userAgent.match(/MSIE ([0-9]+)\./)) {
+                    jQuery.browser.msie = true;
+                    jQuery.browser.version = RegExp.$1;
+                }
+            })();
+        </script>
+        <script src="./Step-05_files/rwd_irs.2.17.min.js.下載" type="text/javascript"></script>
+        <!-- UIkit JS -->
+        <script src="./Step-05_files/uikit.min.js.下載"></script>
+<script src="./Step-05_files/uikit-icons.min.js.下載"></script>
+
+        <!-- Flatpickr JS -->
+        <script src="./Step-05_files/flatpickr"></script>
+        <!-- Day JS -->
+        <script src="./Step-05_files/dayjs-zhTW.js.下載"></script>
+        <script id="tw-com-mitac-webapp-thsr-viewer-Home-1" type="text/javascript">
+            $(document).ready(function() {
+                // jQuery.blockUI
+                /*
+                $(':submit[id!=paidModifySubmit]:submit[id!=goBackTGO], #SubmitImage').click(function() {
+                    $.blockUI({ message: $('#BusyBoxDiv').html() });
+                });
+
+                // iOS系統  history.back 頁面不會刷新問題
+                $(window).bind("pageshow", function(event) {
+                    if (event.originalEvent.persisted) {
+                        window.location.reload();
+                    }
+                });
+
+                $(window).bind("unload", function(){
+                    $.unblockUI();
+                });
+                */
+
+                $(':submit[id!=paidModifySubmit]:submit[id!=goBackTGO], #SubmitImage').click(function() {
+                   displayMaskFrame();
+                });
+
+                // iOS系統  history.back 頁面不會刷新問題
+                $(window).bind("pageshow", function(event) {
+                    if (event.originalEvent.persisted) {
+                        window.location.reload();
+                    }
+                });
+
+                $(window).bind("load", function(){
+                    hideMaskFrame();
+                });
+
+                $(window).bind("unload", function(){
+                    hideMaskFrame();
+                });
+
+                // 控制錯誤訊息顯示區塊
+                if ($('#feedMSG li').length>0) {
+                     $('#divErrMSG').show();
+                } else {
+                    $('#divErrMSG').hide();
+                }
+            });
+
+            // 顯示遮罩畫面 - 遮罩UI show
+            function displayMaskFrame() {
+                var loadingMask = $("#loadingMask");
+                loadingMask.css({ "z-index": 999999});  //最上層 : 999999 - 1； opacity=透明度(def=1)
+                loadingMask.show();
+
+                var maskFrame = $("#divMaskFrame");
+                maskFrame.css({ "z-index": 999998, "opacity": 0.6 });  //最上層 : 999999 - 1； opacity=透明度(def=1)
+                maskFrame.show();
+            }
+
+            // 隱藏遮罩畫面
+            function hideMaskFrame() {
+                var loadingMask = $("#loadingMask");
+                loadingMask.css({ "z-index": 0});  //最上層 : 999999 - 1； opacity=透明度(def=1)
+                loadingMask.hide();
+
+                var maskFrame = $("#divMaskFrame");
+                maskFrame.css({ "z-index": 0, "opacity": 1 });  //最上層 : 999999 - 1； opacity=透明度(def=1)
+                maskFrame.hide();
+            }
+        </script>
+    
+    <script charset="UTF-8" src="./Step-05_files/BookingS4GA.js.下載" type="text/javascript"></script>
+    <script id="tw-com-mitac-webapp-thsr-viewer-BookingS4-0" type="text/javascript">
+        $(document).ready(function () {
+            $("#heroBG").hide();
+
+            if ($('#isCreditCardInfo').val() == "1" || $('#isStudentInfo').val() == "1" || $('#isSeatNextTo').val() == "0" || $('#isEarlyBirdRegister').val() == "1") {
+                UIkit.modal($('#step4DialogModal'), {escClose: false, bgClose: false}).show();
+            }
+
+            if ($('#isIRSTGoRedeem').val() == "1") {
+                UIkit.modal($('#IRSTGoRedeemModal'), {escClose: false, bgClose: false}).show();
+            }
+
+            if ($('#isIRSeCoupon').val() == "1") {
+                UIkit.modal($('#IRSeCouponModal'), {escClose: false, bgClose: false}).show();
+            }
+        });
+    </script>
+</head>
+    <body id="mainBody">
+        <input name="idHash" id="idHash" type="hidden" value="">
+        <input name="dataLang" id="dataLang" type="hidden" value="zh">
+        <script type="text/javascript">
+            document.body.appendChild(Object.assign(document.createElement('script'), {
+                src: `https://${window.location.protocol === 'https:' ? 'ssl' : 'www'}.google-analytics.com/ga.js`,
+                async: true
+            }));
+        </script><script src="./Step-05_files/ga.js.下載" async=""></script>
+        <!-- Google Tag Manager Start -->
+        <script>
+            !function(n,o){o.forEach(function(o){n[o]||((n.__alloyNS=n.__alloyNS||[])
+              .push(o),n[o]=function(){var u=arguments;return new Promise(function(i,l){
+                n.setTimeout(function(){n[o].q.push([i,l,u])})})},n[o].q=[])})}(window,["alloy"]);
+
+            var idHash = $('#idHash').val();
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event':'user_id',
+                'user_id':idHash //放入能接收到hash值的變數
+            })
+        </script>
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KCZ6KF6');</script>
+        <!-- Google Tag Manager End -->
+
+        <!-- Google Tag Manager (noscript) Start -->
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCZ6KF6"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+        <!-- Google Tag Manager (noscript) End -->
+
+        
+            <div class="hero-bg" id="heroBG" style="display: none;"></div>
+
+            <div id="BusyBoxDiv" style="display: none;">
+                <div id="loading" class="loading center" align="center">
+                    <div>
+                        <span>請稍候...</span>
+                    </div>
+                    <div class="sp sp-circle"></div>
+                </div>
+            </div>
+
+            <!-- 遮罩UI: 整個畫面不可點選用 -->
+            <div id="divMaskFrame" style="z-index: 0; opacity: 1; display: none;"></div>
+            <div id="loadingMask" class="loading center" align="center" style="display: none; z-index: 0;">
+                <div>
+                    <span>請稍候...</span>
+                </div>
+                <div class="sp sp-circle"></div>
+            </div>
+
+            <!----- header starts ----->
+            <header>
+                <nav class="uk-navbar uk-navbar-container uk-navbar-transparent" uk-navbar="mode: click">
+                    <!-- Navbar Left -->
+                    <div class="uk-navbar-left">
+                        <img src="./Step-05_files/logo.svg" alt="" width="125">
+                    </div>
+
+                    <!-- Navbar Right -->
+                    <div class="uk-navbar-right">
+                        <!-- Desktop Menu -->
+                        <ul class="uk-navbar-nav uk-visible@s">
+                            <li>
+                                <a href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#" aria-expanded="false">預訂車票</a>
+                                <div class="uk-navbar-dropdown uk-dropdown" uk-dropdown="">
+                                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                                        <li class="uk-active">
+                                            <a href="https://irs.thsrc.com.tw/IMINT/">一般訂票</a>
+                                        </li>
+                                        
+                                        
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/creditcard">信用卡優惠</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <a href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#" aria-expanded="false">管理訂位</a>
+                                <div class="uk-navbar-dropdown uk-dropdown" uk-dropdown="">
+                                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/?wicket:bookmarkablePage=:tw.com.mitac.webapp.thsr.viewer.History">訂位紀錄查詢、付款及修改</a>
+                                        </li>
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/?wicket:bookmarkablePage=:tw.com.mitac.webapp.thsr.viewer.QueryPNR">查詢訂位代號</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                            	<a href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#" aria-expanded="false">交易/搭乘紀錄</a>
+                                <div class="uk-navbar-dropdown uk-dropdown" uk-dropdown="">
+                                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                                        <li>
+                                            <a href="https://ptis.thsrc.com.tw/ptis/" target="_blank">交易/搭乘紀錄查詢</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                
+                                <div class="uk-navbar-dropdown uk-dropdown" uk-dropdown="">
+                                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                                        <li></li>
+                                        <li></li>
+                                        <li></li>
+                                        <li></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                        <!-- Mobile Menu -->
+                        <button class="btn-toggleMobileMenu uk-hidden@s uk-icon uk-navbar-toggle-icon" uk-navbar-toggle-icon="" type="button" uk-toggle="target: #mobileMenu"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="navbar-toggle-icon"><rect y="9" width="20" height="2"></rect><rect y="3" width="20" height="2"></rect><rect y="15" width="20" height="2"></rect></svg></button>
+                        <div id="mobileMenu" uk-offcanvas="overlay: true; flip: true;" class="uk-offcanvas">
+                            <div class="uk-offcanvas-bar">
+                                <button class="uk-offcanvas-close uk-icon uk-close" type="button" uk-close=""><svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg" data-svg="close-icon"><line fill="none" stroke="#000" stroke-width="1.1" x1="1" y1="1" x2="13" y2="13"></line><line fill="none" stroke="#000" stroke-width="1.1" x1="13" y1="1" x2="1" y2="13"></line></svg></button>
+                                <div class="mobile-menu-content">
+                                    <ul class="uk-nav uk-nav-default">
+                                        <li class="uk-nav-header">
+                                            <span class="material-icons">search</span>預訂車票
+                                        </li>
+                                        <li class="uk-active">
+                                            <a href="https://irs.thsrc.com.tw/IMINT/">一般訂票</a>
+                                        </li>
+                                        
+                                        
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/creditcard">信用卡優惠</a>
+                                        </li>
+                                        <li class="uk-nav-divider"></li>
+                                        <li class="uk-nav-header ">
+                                            <span class="material-icons-outlined">edit</span>管理訂位
+                                        </li>
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/?wicket:bookmarkablePage=:tw.com.mitac.webapp.thsr.viewer.History">訂位紀錄查詢、付款及修改</a>
+                                        </li>
+                                        <li>
+                                            <a href="https://irs.thsrc.com.tw/IMINT/?wicket:bookmarkablePage=:tw.com.mitac.webapp.thsr.viewer.QueryPNR">查詢訂位代號</a>
+                                        </li>
+                                        <li class="uk-nav-divider"></li>
+                                        <li class="uk-nav-header ">
+                                            <span class="material-icons-outlined">payment</span>交易/搭乘紀錄
+                                        </li>
+                                        <li>
+                                            <a href="https://ptis.thsrc.com.tw/ptis/" target="_blank">交易/搭乘紀錄查詢</a>
+                                        </li>
+                                        <li class="uk-nav-divider"></li>
+                                        
+                                        <li>
+                                            
+                                        </li>
+                                        <li>
+                                            
+                                        </li>
+                                        <li>
+                                            
+                                        </li>
+                                        <li>
+                                            
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- END: Mobile Menu -->
+                    </div>
+                </nav>
+            </header>
+            <!----- header ends ----->
+
+            
+    <div class="uk-container uk-container-small">
+        <!-- Stepper -->
+        <div class="stepper-wrapper">
+            <div class="stepper uk-flex">
+                <div class="step done">
+                    <p class="step-content">
+                        <span class="step-num">1.</span>
+                        <span class="step-text">查詢車次</span>
+                    </p>
+                </div>
+                <div class="step divider">—</div>
+                <div class="step done">
+                    <p class="step-content">
+                        <span class="step-num">2.</span>
+                        <span class="step-text">選擇車次</span>
+                    </p>
+                </div>
+                <div class="step divider">—</div>
+                <div class="step done">
+                    <p class="step-content">
+                        <span class="step-num">3.</span>
+                        <span class="step-text">取票資訊</span>
+                    </p>
+                </div>
+                <div class="step divider">—</div>
+                <div class="step current">
+                    <p class="step-content">
+                        <span class="step-num">4.</span>
+                        <span class="step-text">完成訂位</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!----- error message starts ----->
+        <div style="display: none;" id="divErrMSG" class="alert-group">
+            <!-- Error Alert -->
+            <div class="uk-alert-danger uk-alert" uk-alert="">
+                <a class="uk-alert-close uk-close-large uk-icon uk-close" uk-close=""><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="close-large"><line fill="none" stroke="#000" stroke-width="1.4" x1="1" y1="1" x2="19" y2="19"></line><line fill="none" stroke="#000" stroke-width="1.4" x1="19" y1="1" x2="1" y2="19"></line></svg></a>
+                <div class="alert-content uk-flex">
+                    <span class="material-icons icon-alert">error</span>
+                    <div id="feedMSG">
+                        <span class="error">
+  
+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!----- error message ends ----->
+
+        <!-- Main -->
+        <main class="step-4">
+            <form action="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5:BookingS4Form:1:IFormSubmitListener" id="BookingS4Form" method="post"><div style="display:none"><input type="hidden" name="BookingS4Form:hf:0" id="BookingS4Form:hf:0"></div>
+
+                <!-- Modal starts -->
+                <input name="isEarlyBirdRegister" id="isEarlyBirdRegister" type="hidden" value="0">
+                <input name="isStudentInfo" id="isStudentInfo" type="hidden" value="0">
+                <input name="isCreditCardInfo" id="isCreditCardInfo" type="hidden" value="0">
+                <input name="isSeatNextTo" id="isSeatNextTo" type="hidden" value="1">
+                <div class="uk-modal" id="step4DialogModal" uk-modal="">
+                    <div class="uk-modal-dialog uk-modal-body">
+                        <p class="modal-title uk-flex uk-flex-middle">
+                            <span class="material-icons">notification_important</span>請注意!
+                        </p>
+                        <div class="modal-content">
+                            <ul style="list-style-type: disc;">
+                                
+                                
+                                
+                                
+                                
+								
+                            </ul>
+                            <br>
+                        </div>
+                        <div class="uk-flex uk-flex-right modal-footer">
+                            <input style="outline: none;border: 0px;width: auto;margin-top: auto;" type="button" class="uk-modal-close uk-button uk-button-primary btn-confirm" wicket:message="value=close" value="關閉">
+                        </div>
+                    </div>
+                </div>
+
+                <input name="isIRSTGoRedeem" id="isIRSTGoRedeem" type="hidden" value="0">
+                <div class="uk-modal" id="IRSTGoRedeemModal" uk-modal="">
+                    <div class="uk-modal-dialog uk-modal-body">
+                        <p class="modal-title uk-flex uk-flex-middle">
+                            <span class="material-icons icon-warning">warning</span>交易資格不符合
+                        </p>
+                        <div class="modal-content">
+                            本筆訂位紀錄不適用TGo點數折抵。TGo點數折抵適用說明如下：
+                            <ol style="list-style: decimal;margin-left: 1em;">
+                                <li>須為單程票</li>
+                                <li>須含至少1張全額票或法優票（早鳥/大學生等優惠票恕不適用點數折抵）</li>
+                                <li>起訖站不可為南港 – 板橋區間</li>
+                                <li>每張票價不可低於TWD 100</li>
+                            </ol>
+                        </div>
+                        <div class="uk-flex uk-flex-right modal-footer">
+                            <input style="outline: none;border: 0px;width: auto;margin-top: auto;" id="IRSTGoRedeemModalBtn" type="button" class="uk-modal-close uk-button uk-button-primary btn-confirm" wicket:message="value=understand" value="了解">
+                        </div>
+                    </div>
+                    <div class="uk-modal-dialog uk-modal-body">
+                        <div class="modal-content"></div>
+                        <div class="uk-flex uk-flex-right modal-footer">
+                            <input style="outline: none;border: 0px;width: auto;margin-top: auto;" id="IRSTGoRedeemModalBtn" type="button" class="uk-modal-close uk-button uk-button-primary btn-confirm" wicket:message="value=understand" value="了解">
+                        </div>
+                    </div>
+                </div>
+                <input name="isIRSeCoupon" id="isIRSeCoupon" type="hidden" value="0">
+                <div class="uk-modal" id="IRSeCouponModal" uk-modal="">
+                    <div class="uk-modal-dialog uk-modal-body">
+                        <p class="modal-title uk-flex uk-flex-middle">
+                            <span class="material-icons icon-warning">warning</span>交易資格不符合
+                        </p>
+                        <div class="modal-content">
+                            本筆訂位紀錄不適用電子優惠券折抵。電子優惠券折抵適用如下:
+                            <ol style="list-style: decimal;margin-left: 1em;">
+                                <li>須為單程票</li>
+                                <li>須含至少1張可折抵之車票。折價券適用全額票、敬老票、愛心票與孩童票。折扣券僅適用全額票。</li>
+                                <li>早鳥/大學生等優惠恕不適用電子優惠券折抵。</li>
+                            </ol>
+                        </div>
+                        <div class="uk-flex uk-flex-right modal-footer">
+                            <input style="outline: none;border: 0px;width: auto;margin-top: auto;" id="IRSeCouponModalBtn" type="button" class="uk-modal-close uk-button uk-button-primary btn-confirm" wicket:message="value=understand" value="了解">
+                        </div>
+                    </div>
+                    <div class="uk-modal-dialog uk-modal-body">
+                        <div class="modal-content"></div>
+                        <div class="uk-flex uk-flex-right modal-footer">
+                            <input style="outline: none;border: 0px;width: auto;margin-top: auto;" id="IRSeCouponModalBtn" type="button" class="uk-modal-close uk-button uk-button-primary btn-confirm" wicket:message="value=understand" value="了解">
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal end -->
+
+                <!-- Success Alert -->
+                
+    <div class="alert-group">
+        <div uk-alert="" class="uk-alert-success uk-alert">
+            
+            <div class="alert-content uk-flex">
+                <span class="material-icons icon-warning">check_circle</span>
+                <div>
+                    <div class="alert-body">
+                        <p class="alert-title"><span>您已完成訂位！</span></p>
+                        <p class="description"><span>您尚未付款，請立即付款</span><span>，或記下您的訂位代號，並於指定付款期限內完成付款，逾期未付清款項將自動取消本訂單，謝謝。</span></p>
+                        <p class="description"><span>提醒您，預訂當日早班車者，建議您立即使用線上付款，或前往便利商店付款/取票，以避免受車站營運時間影響而不及取票。</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+	    <!-- Warning Alert: Unpaid -->
+	    
+    </div>
+
+
+                <!-- Ticket Summary (w/ One-way version) -->
+                <section class="uk-card uk-card-default uk-card-body form-card">
+                    <div class="ticket-summary">
+                        <div>
+                            <div class="uk-flex uk-flex-between uk-flex-middle form-title-wrapper">
+                                <h2 class="form-title">訂位明細</h2>
+                                <div>
+                                    <a href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5:BookingS4Form:Button:1:ILinkListener" class="btn-print">
+                                        <span class="material-icons">home</span>回到首頁
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            
+    <!-- booking-status -->
+    <div class="booking-status">
+        <div class="uk-overflow-auto table-wrapper">
+            <table class="uk-table uk-table-divider uk-table-middle uk-table-small uk-table-responsive">
+                <caption></caption>
+                <tbody>
+                    <tr>
+                        <td class="td-title" style="width: 25%;">訂位代號</td>
+                        <td class="td-data">
+                            <p class="pnr-code"><span>04013936</span></p>
+                            <p class="payment-status">
+                                <span class="status-unpaid">
+                                    <span>未付款</span><span>（付款期限：</span><span>12/08</span><span>）</span>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-title">取票識別碼</td>
+                        <td class="td-data"><span>E12*****03</span></td>
+                    </tr>
+                    <tr>
+                        <td class="td-title">聯絡電話</td>
+                        <td class="td-data"><span></span></td>
+                    </tr>
+                    <tr>
+                        <td class="td-title">電子郵件</td>
+                        <td class="td-data"><span></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="uk-grid-small uk-child-width-1-1 uk-child-width-1-2@m uk-grid" uk-grid="">
+        <!-- Ticket -->
+        <div class="uk-first-column">
+            <div class="uk-flex uk-flex-column outbound">
+                <!-- Card -->
+                <div>
+                    <div class="ticket-card">
+                        <div class="uk-flex uk-flex-between card-top">
+                            <div>
+                                <span class="direction"><span>去程</span></span>
+                                <span class="date"><span>12/09</span></span>
+                            </div>
+                            <p class="train-no">
+                                <span class="material-icons-outlined">directions_railway</span><span id="setTrainCode0">609</span>
+                            </p>
+                        </div>
+                        <div class="trip-info uk-flex uk-flex-middle">
+                            <!-- Info Left -->
+                            <div class="departure uk-flex-none">
+                                <p class="departure-time"><span id="setTrainDeparture0">08:48</span></p>
+                                <p class="departure-stn"><span>台中</span></p>
+                            </div>
+                            <!-- Info Center -->
+                            <div class="meta uk-flex-1">
+                                <hr>
+                                <p class="duration">
+                                    <span class="material-icons">schedule</span><span id="InfoEstimatedTime0">0:57</span>
+                                </p>
+                            </div>
+                            <!-- Info Right -->
+                            <div class="arrival uk-flex-none">
+                                <p class="arrival-time"><span id="setTrainArrival0">09:45</span></p>
+                                <p class="arrival-stn"><span>左營</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Deteail -->
+                <div class="detail">
+                    <div class="uk-grid-collapse uk-flex-middle uk-grid" uk-grid="">
+                        <div class="uk-width-auto uk-first-column">
+                            <div class=""><span>座位</span></div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <div class="seating uk-flex uk-flex-right uk-flex-wrap">
+                                
+                                <div class="seat-label">
+                                    <span>8車8A</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="uk-flex-middle uk-width-auto">
+                    <ul uk-accordion="" class="detail uk-accordion">
+                        <li class="uk-open">
+                            <a class="uk-accordion-title" href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#">詳細內容</a>
+                            <div class="uk-accordion-content">
+                                <div class="uk-grid-small uk-grid" uk-grid="">
+                                    <div class="uk-width-expand uk-leader uk-first-column" uk-leader=""><span class="uk-leader-fill" data-fill=".......................................................................................................................................................">
+                                        <span>全票x1</span>
+                                        
+                                    </span></div>
+                                    <div>TWD 790</div>
+                                </div>
+                                <!-- Subtotal -->
+                                <div class="uk-grid-small sub-total uk-grid" uk-grid="">
+                                    <div class="uk-width-expand uk-first-column">小計</div>
+                                    <div price="790" id="InfoPrice0">TWD 790</div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+            	</div>
+            </div>
+        </div>
+        <!-- Ticket More Info -->
+        <div class="uk-width-expand uk-flex uk-flex-column uk-flex-right">
+            <div class="uk-flex uk-flex-column more-info">
+                <div class="uk-flex uk-flex-between car-type">
+                    <p class="info-title">車廂</p>
+                    <p class="info-data uk-text-right"><span>標準車廂</span></p>
+                </div>
+                <div class="uk-flex uk-flex-between ticket-type">
+                    <p class="info-title">票數</p>
+                    <div class="info-data uk-text-right">
+                        <span><span>全票 1</span> 張</span>
+                    </div>
+                </div>
+                <!-- TEMP: -->
+                <div class="uk-flex uk-flex-between car-type">
+                    <p><span>去程</span></p>
+                    <p class="uk-text-right"><span>TWD 790</span></p>
+                </div>
+                <div class="uk-flex uk-flex-between car-type">
+                    <p></p>
+                    <p class="uk-text-right"></p>
+                </div>
+                <!-- END: -->
+
+                <div class="uk-flex uk-flex-wrap uk-flex-between uk-flex-middle ticket-total">
+                    <p class="unit"><span>總票價</span></p>
+                    <div class="price uk-text-right">
+                        
+                        <p>
+                            <span id="setTrainTotalPriceValue">TWD 790</span>
+                            
+                        </p>
+                        <!-- If CreditCard -->
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- END: -->
+
+    <div class="reminder-box general">
+        <p class="reminder-title">提醒！</p>
+        <ul>
+            
+            <span><li style="color: #343436;font-weight: bold;">尖峰車次可能有座位不相鄰之情況，請留意系統顯示之座位資訊。</li></span>
+            <span><li>商務車廂旅客可享線上變更座位服務，每一行程均可重新選位乙次(限非當日行程)。</li></span>
+            
+            
+            
+            
+            
+        </ul>
+    </div>
+
+    
+
+    
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Passenger Info -->
+                
+
+                <!-- Membership Info -->
+                
+
+                <section>
+                    <div class="primary-payment-v2 uk-card uk-card-default uk-card-body form-card">
+                        <!-- v2 -->
+                        <div class="uk-flex uk-flex-between uk-flex-column primary-payment-v2-inner">
+                            
+                                <h2 class="form-title">付款方式</h2>
+                                <!-- Left -->
+                                <div class="uk-flex uk-flex-column inner-left" style="margin-left: 10px;">
+                                <!-- TGo Points -->
+                                    <label class="uk-flex uk-flex-middle payment-option">
+                                        <input name="payCon:paymentMethod" id="paymentMethod_2" type="radio" value="radio45">
+                                        <div>
+                                            <div style="float: left;">
+                                                <img src="./Step-05_files/tgo.svg" height="30">
+                                            </div>
+                                            <span>點數折抵付款 + 信用卡付款</span>
+                                            <p class="helper-text" style="clear: left"><span>(會員帳號內至少累積500點(含)以上紅利點數，始可折抵)</span></p>
+                                        </div>
+                                    </label>
+                                    <!-- eCoupon -->
+                                    <label class="uk-flex uk-flex-middle payment-option">
+                                        <input name="payCon:paymentMethod" id="paymentMethod_3" type="radio" value="radio46">
+                                        <div>
+                                            <div style="float: left;">
+                                                <img src="./Step-05_files/ecoupon.svg" height="30">
+                                            </div>
+                                            <span>使用優惠折抵票券 + 信用卡付款</span>
+                                            <p class="helper-text" style="clear: left"><span>(多人折抵須使用【同一活動】且【相同金額】之優惠券)</span></p>
+                                        </div>
+                                    </label>
+
+                                    <!-- Regular: VISA / MasterCard / JCB / UnionPay -->
+                                    <label class="uk-flex uk-flex-middle payment-option">
+                                        <input name="payCon:paymentMethod" id="paymentMethod_0" type="radio" value="radio47">
+                                        <div>
+                                            <span class="card-group uk-flex uk-flex-middle uk-flex-nowrap">
+                                                <img src="./Step-05_files/visa-v3.png" alt="Visa" height="30">
+                                                <img src="./Step-05_files/master-v2.png" alt="MasterCard" height="30">
+                                                <img src="./Step-05_files/jcb-v2.png" alt="JCB" height="30">
+                                                <img src="./Step-05_files/unionpay-v2.png" alt="UnionPay" height="30">
+                                            </span>
+                                            <p class="helper-text"><span>(VISA / MasterCard / JCB / 銀聯卡)</span></p>
+                                        </div>
+                                        
+                                    </label>
+
+                                    <!-- Regular: American Express -->
+                                    <label class="uk-flex uk-flex-middle payment-option">
+                                        <input name="payCon:paymentMethod" id="paymentMethod_1" type="radio" value="radio48">
+                                        <div>
+                                            <span class="card-group uk-flex uk-flex-middle">
+                                                <img src="./Step-05_files/ae.png" alt="American Express" width="50">
+                                            </span>
+                                            <p class="helper-text"><span>(美國運通)</span></p>
+                                        </div>
+                                    </label>
+                                </div>
+                            
+                            <!-- Right -->
+                            <div class="inner-right">
+                                <input hidefocus="" name="payCon:SubmitButton" style="outline: none;border: 0px;" id="SubmitButton" type="submit" class="uk-align-center uk-button btn-pay uk-button-primary" value="立即付款">
+                            </div>
+						    <div class="reminder-box general">
+						        <p class="reminder-title">提醒！</p>
+						        <span>為確保交易安全與資料正確性，進入付款流程頁面時將鎖定訂位代號於其他通路之查詢或交易服務約15分鐘，如期間完成付款流程則提前解除鎖定。</span>
+						    </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="notice notice-card">
+                    <ul uk-accordion="" class="uk-accordion">
+                        <li class="uk-open">
+                            <a href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#" class="uk-accordion-title"><span>付款&nbsp;/&nbsp;</span><span>取票</span></a>
+                            <div class="uk-accordion-content">
+                                <!-- Other Payment Methods -->
+                                <div class="secondary-payment">
+                                    <div class="payment-group uk-grid-collapse uk-child-width-1-1 uk-child-width-1-3@s uk-grid" uk-grid="">
+                                        <!-- Payment Item #1 -->
+                                        <div class="uk-first-column">
+                                            <div class="payment-item uk-flex uk-flex-column uk-flex-middle">
+                                                <!-- Icon -->
+                                                <div class="icon-wrapper">
+                                                    <img src="./Step-05_files/stores.png">
+                                                </div>
+                                                <!-- Content -->
+                                                <div class="content uk-text-center">
+                                                    <p class="title">便利商店</p>
+                                                    <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/baba745a-d802-440c-b762-3eef37b96b60" class="btn-link" target="_blank">
+                                                        便利商店購票說明
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Payment Item #2 -->
+                                        <div>
+                                            <div class="payment-item uk-flex uk-flex-column uk-flex-middle">
+                                                <!-- Icon -->
+                                                <div class="icon-wrapper">
+                                                    <img src="./Step-05_files/tex.png">
+                                                </div>
+                                                <!-- Content -->
+                                                <div class="content uk-text-center">
+                                                    <p class="title">「T-EX行動購票」APP</p>
+                                                    <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/4d262503-84bc-4963-a58e-4ca1a6453ad3" class="btn-link" target="_blank">
+                                                        詳細說明
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Payment Item #3 -->
+                                        <div>
+                                            <div class="payment-item uk-flex uk-flex-column uk-flex-middle">
+                                                <!-- Icon -->
+                                                <div class="icon-wrapper">
+                                                    <img src="./Step-05_files/stn-2.jpg">
+                                                </div>
+                                                <!-- Content -->
+                                                <div class="content uk-text-center">
+                                                    <p class="title">全國高鐵車站</p>
+                                                    <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/2f940836-cedc-41ef-8e28-c2336ac8fe68" class="btn-link" target="_blank">
+                                                        查詢地點
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                
+    <section class="notice notice-card">
+        <ul uk-accordion="" class="uk-accordion">
+            <li class="uk-open">
+                <a class="uk-accordion-title" href="https://irs.thsrc.com.tw/IMINT/?wicket:interface=:5::#">注意事項</a>
+                <div class="uk-accordion-content">
+                    <div class="notice-content">
+                        <ol>
+                            <li>訂位時輸入電子郵件或行動電話者，本服務於完成訂位後，將自動寄發訂位確認信函或手機簡訊。</li>
+                            <li>折抵方案請以購票時系統實際顯示之方案為準。</li>
+                            <li>TGo 點數折抵票款僅限適用於全額及法優車票，其餘優惠方案票種（如：早鳥、大學生、少年與信用卡優惠）恕不適用，依高鐵企業網站公告為主。</li>
+                            <li>TGo會員可享高鐵購票金額每20元累積1點之權益，亦可將<a target="_blank" rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/4855f826-82ae-42ff-9450-a2f40f80bb8c?utm_source=THSRwebsite&amp;utm_medium=TGoPrivileges&amp;ut">指定銀行</a>點數轉換為TGo點數。</li>
+                            <li>付款完成後，系統將產生一組訂位代號。利用訂位代號可快速查詢您的訂位資訊，請務必妥善保管訂位代號以備查詢訂位紀錄及取票時使用。建議您將訂位完成之確認網頁予以列印保存。</li>
+                            <li><span><font style="color: #343436;font-weight: bold;">已付款之訂位紀錄，每段行程各可於本服務辦理「變更行程」乙次，免收手續費，之後如欲再次變更，須辦理「取消訂位」後重購；「減少人數」、「刪減行程」及「取消訂位」皆須收取相關手續費用(【信用卡優惠專區】除外)。</font></span></li>
+                            <li><span>您付款完成後可於高鐵車站、本公司合作之便利商店或T-EX行動購票App取票（<a target="_blank" rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/58764cad-504a-486c-b1dc-f42aaa4f3552">T-EX取票及分票作業規定，詳參高鐵企業網站專頁說明</a>)，<font style="color: #343436;font-weight: bold;">惟透過便利商店取票，每張乘車票將依便利商店規定額外收取手續費。</font></span></li>
+                            <li><span>選擇至車站取票者，請於本公司各車站售票時間內至售票窗口或自動售票機，憑取票識別碼欄位使用之身分證字號（外籍旅客則憑護照號碼）及訂位代號取票；<font style="color: #343436;font-weight: bold;">如於售票窗口取票，並應出示取票識別碼欄位使用之身分證明文件。</font></span></li>
+                            <li><span>訂位紀錄中含敬老/愛心票者，可至車站售票窗口或本公司合作之便利商店付款/取票，取票時須核驗搭乘者之身分證明文件（如：身分證、身心障礙證明）。凡透過車站窗口購/取敬老/愛心票的旅客，自該次購/取票的翌日起至登錄有效期間內，可開放使用自動售票機、T Express 行動購票 App 取票（身心障礙證明如有註明有效期限者，則以證件效期屆滿日為限）。上述票種購票及取票方式與適用條件，請參閱台灣高鐵企業網站 T-EX 行動購票 App 說明。</span></li>
+                            <li>請務必留意您的乘車時間並提前完成取票手續，倘因旅客不及取票致無法搭乘所訂車次之情形發生，恕不受理退費。</li>
+                            <li>請依票面所載車次及車廂座位搭乘。持指定車次折扣票改乘其他車次或較高票價車廂者，恕不再享有原優惠，除應補足票價差額外，本公司並得加收已乘區間票價差額50%之違約金。</li>
+                            <li>標準車廂座位排列為ABC/DE，商務車廂座位排列為AC/DE。各列車靠窗座位A/E；走道座位C/D。</li>
+                            
+                        </ol>
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+            </form>
+        </main>
+    </div>
+
+
+            <!----- footer starts ----->
+            <footer>
+                <div id="footer" class="footer-links">
+                    <p>
+                        <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/F00BD7D4-7C62-44EC-9758-053934AE06E0" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_常見問題'});">常見問題</a> |
+                        <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/291d80fe-080f-4442-90d0-9a9b82f119e5" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_交易注意事項'});">交易注意事項</a> |
+                        <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/d1fa3bcb-a016-47e2-88c6-7b7cbed00ed5" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_個人資料保護專區'});">個人資料保護專區</a> |
+                        <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/dea241a9-fe69-4e9d-b9a5-6caed6e486d6" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_網路訂票說明'});">網路訂票說明</a> |
+                        <a rel="noopener" href="https://www.thsrc.com.tw/" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_企業網站'});">企業網站</a> |
+                        <a rel="noopener" href="https://www.thsrc.com.tw/ArticleContent/AFAC38BD-AC68-419A-9B7F-E5C0EBCE3CE8" target="_blank" onclick="gtag('event', 'Footer_Click', {'event_category': 'IRS_Footer','event_label': 'Footer_聯絡我們'});">聯絡我們</a>
+                    </p>
+                </div>
+                <div class="copyright">
+                    <p>© 台灣高速鐵路股份有限公司 Taiwan High Speed Rail Corporation.</p>
+                </div>
+            </footer>
+            <!----- footer ends ----->
+        
+    <script type="text/javascript" src="./Step-05_files/BGtYfQo"></script>
+<script type="text/javascript" id="" charset="">function setCookie(c,d,a){var b=new Date;b.setTime(b.getTime()+864E5*a);a="expires\x3d"+b.toUTCString();document.cookie=c+"\x3d"+d+";"+a+";Secure;path\x3d/"}setCookie("user_id",google_tag_manager["rm"]["7973931"](4),365);</script>
+<script type="text/javascript" id="" charset="">(function(b,c,d,a,e){b[a]=b[a]||[];b[a].push({"gtm.start":(new Date).getTime(),event:"gtm.js"});b=c.getElementsByTagName(d)[0];c=c.createElement(d);a="dataLayer"!=a?"\x26l\x3d"+a:"";c.async=!0;c.src="https://www.googletagmanager.com/gtm.js?id\x3d"+e+a;b.parentNode.insertBefore(c,b)})(window,document,"script","dataLayer","GTM-WV8ZBCC");</script>
+
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WV8ZBCC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script type="text/javascript" id="" charset="">function setCookie(c,d,a){var b=new Date;b.setTime(b.getTime()+864E5*a);a="expires\x3d"+b.toUTCString();document.cookie=c+"\x3d"+d+";"+a+";Secure;path\x3d/"}setCookie("user_id",google_tag_manager["rm"]["31351648"](64),365);</script><script type="text/javascript" id="" charset="">$(function(){function b(d,e,c){var a=new Date;a.setTime(a.getTime()+864E5*c);c="expires\x3d"+a.toUTCString();document.cookie=d+"\x3d"+e+";"+c+";path\x3d/"}function f(d){d+="\x3d";for(var e=document.cookie.split(";"),c=0;c<e.length;c++){for(var a=e[c];" "==a.charAt(0);)a=a.substring(1);if(0==a.indexOf(d))return a.substring(d.length,a.length)}return""}if(window.location.pathname.startsWith("/agts_b2c/roomSetting"))b("td_product_name",$(".tourInfoCon \x3e h3").text().replace(/\n|\s/g,""),7);else if(window.location.pathname.startsWith("/agts/b2c_mini/roomSelect.do")){var g=
+$(".progressbar \x3e li.active").text().replace(/\s/g,"");b("td_campain",1,7);"STEP1"==g&&b("td_product_name",$(".plan_title").text().trim(),7);"\u4e0b\u4e00\u6b65"==$("button.nextBtn").text()&&b("td_product",$(".plan_title \x3e span").text(),7)}else window.location.pathname.startsWith("/agts/b2c_mini/trainSelect.do")?(g=$(".progressbar \x3e li.active").text().replace(/\s/g,""),$("button.nextBtn").click(function(){"\u4e0b\u4e00\u6b65"==$(this).text()?b("td_revenu",$(".sumCost \x3e span").text().replace(/\D/g,
+""),7):$(this).text()})):window.location.pathname.startsWith("/agts_b2c/trainSetting.jsp")||(window.location.pathname.startsWith("/agts_b2c/pricePreview.jsp")?(b("td_revenu",$(".sum \x3e em").text().match(/(\d+)\u5143/)[1],7),b("td_campain",1,7)):window.location.pathname.startsWith("/agts_b2c/privacyConfirm.jsp")||(window.location.pathname.startsWith("/agts_b2c/pointLogin.jsp")?($('a:contains("\u52a0\u5165\u6703\u54e1")').click(function(){dataLayer.push({eventCategory:"\u684c\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",
+eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u52a0\u5165\u6703\u54e1",event:"cusevent_UA-9967381-26"})}),$("button.gdpr-login__btn").click(function(){dataLayer.push({eventCategory:"\u684c\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u767b\u5165_"+f("td_product_name"),event:"cusevent_UA-9967381-26"})}),$('a:contains("\u7565\u904e\u767b\u5165\u7e7c\u7e8c\u8cfc\u8cb7\x3e")').click(function(){dataLayer.push({eventCategory:"\u684c\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",
+eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u7565\u904e\u767b\u5165\u7e7c\u7e8c\u8cfc\u8cb7_"+f("td_product_name"),event:"cusevent_UA-9967381-26"})})):window.location.pathname.startsWith("/agts/b2c_mini/memberLogin.do")?($('a:contains("\u52a0\u5165\u6703\u54e1")').click(function(){dataLayer.push({eventCategory:"\u624b\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u52a0\u5165\u6703\u54e1",event:"cusevent_UA-9967381-26"})}),$("button.gdpr-login__btn").click(function(){dataLayer.push({eventCategory:"\u624b\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",
+eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u767b\u5165_"+f("td_product_name"),event:"cusevent_UA-9967381-26"})}),$('a:contains("\u7565\u904e\u767b\u5165\u7e7c\u7e8c\u8cfc\u8cb7\x3e")').click(function(){dataLayer.push({eventCategory:"\u624b\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",eventAction:"\u6703\u54e1\u5206\u6d41",eventLabel:"\u7565\u904e\u767b\u5165\u7e7c\u7e8c\u8cfc\u8cb7_"+f("td_product_name"),event:"cusevent_UA-9967381-26"})})):window.location.pathname.startsWith("/agts_b2c/insuranceFill.jsp")?
+$('input[value\x3d"\u78ba\u8a8d\u8a02\u8cfc\u8cc7\u6599"]').mousedown(function(){1<=$('[name\x3d"companyID"]:checked').length&&dataLayer.push({eventCategory:"\u684c\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",eventAction:"\u4ed8\u6b3e\u65c5\u884c\u793e",eventLabel:$('[name\x3d"companyID"]:checked').next().text(),event:"cusevent_UA-9967381-26"})}):window.location.pathname.startsWith("/agts_b2c/infoConfirm.jsp")||(window.location.pathname.startsWith("/agts/b2c_mini/insuranceFill.do")||window.location.pathname.startsWith("/agts/b2c_mini/infoConfirm.do"))&&
+$('button.nextBtn:contains("\u78ba\u8a8d\u9001\u51fa")').click(function(){1<=$('[name\x3d"payOnLine"]:checked').length&&dataLayer.push({eventCategory:"\u624b\u6a5f\u7d50\u5e33\u5176\u4ed6\u8ffd\u8e64",eventAction:"\u4ed8\u6b3e\u65c5\u884c\u793e",eventLabel:$('[name\x3d"payOnLine"]:checked').next().text(),event:"cusevent_UA-9967381-26"})})))});</script><script type="text/javascript" id="" charset="">$("#SubmitButton").click(function(){try{var a="";$('[name^\x3d"ticketPanel:rows:"]').each(function(b){tickets=$(this).val().match(/(\d+)/)[1];"0"!=tickets&&(a+="_"+$(this).prev().text().match(/([^\(]+)/)[1]+"_"+tickets)});"\u4e00\u822c\u8a02\u7968"==$(".search li.uk-active").text()?dataLayer.push({event:"cusevent_UA-9967381-26",eventCategory:"\u7db2\u8def\u8a02\u7968IRS",eventAction:"\u4e00\u822c\u8a02\u7968_\u958b\u59cb\u67e5\u8a62\u9ede\u64ca",eventLabel:"\u8eca\u7a0b_"+$("#BookingS1Form_tripCon_typesoftrip option[value\x3d"+
+$("#BookingS1Form_tripCon_typesoftrip").val()+"]").text()+"_\u8eca\u5ec2\u7a2e\u985e_"+$("#BookingS1Form_trainCon_trainRadioGroup option[value\x3d"+$("#BookingS1Form_trainCon_trainRadioGroup").val()+"]").text()+"_\u5ea7\u4f4d\u504f\u597d_"+$("#BookingS1Form_seatCon_seatRadioGroup option[value\x3d"+$("#BookingS1Form_seatCon_seatRadioGroup").val()+"]").text()+"_\u8d77\u8fc4\u7ad9_"+$('select[name\x3d"selectStartStation"] option[value\x3d'+$('select[name\x3d"selectStartStation"]').val()+"]").text()+
+"_"+$('select[name\x3d"selectDestinationStation"] option[value\x3d'+$('select[name\x3d"selectDestinationStation"]').val()+"]").text()+"_\u7968\u7a2e\u7968\u6578"+a}):dataLayer.push({event:"cusevent_UA-9967381-26",eventCategory:"\u7db2\u8def\u8a02\u7968IRS",eventAction:"\u4fe1\u7528\u5361\u512a\u60e0_\u958b\u59cb\u67e5\u8a62\u9ede\u64ca",eventLabel:"\u4fe1\u7528\u5361\u512a\u60e0_"+$('select[name\x3d"creditCon:creditRadioGroup"] option[value\x3d'+$('select[name\x3d"creditCon:creditRadioGroup"]').val()+
+"]").text()+"_\u8eca\u7a0b_"+$("#BookingS1Form_tripCon_typesoftrip option[value\x3d"+$("#BookingS1Form_tripCon_typesoftrip").val()+"]").text()+"_\u8eca\u5ec2\u7a2e\u985e_"+$("#BookingS1Form_trainCon_trainRadioGroup option[value\x3d"+$("#BookingS1Form_trainCon_trainRadioGroup").val()+"]").text()+"_\u5ea7\u4f4d\u504f\u597d_"+$("#BookingS1Form_seatCon_seatRadioGroup option[value\x3d"+$("#BookingS1Form_seatCon_seatRadioGroup").val()+"]").text()+"_\u8d77\u8fc4\u7ad9_"+$('select[name\x3d"selectStartStation"] option[value\x3d'+
+$('select[name\x3d"selectStartStation"]').val()+"]").text()+"_"+$('select[name\x3d"selectDestinationStation"] option[value\x3d'+$('select[name\x3d"selectDestinationStation"]').val()+"]").text()+"_\u7968\u7a2e\u7968\u6578"+a})}catch(b){console.log(b)}});$('#CreditForm input[value\x3d"\u767b\u5165\u67e5\u8a62"]').click(function(){dataLayer.push({event:"cusevent_UA-9967381-26",eventCategory:"\u7db2\u8def\u8a02\u7968IRS",eventAction:"\u4fe1\u7528\u5361\u78ba\u8a8d",eventLabel:"\u767b\u5165\u67e5\u8a62\u9ede\u64ca"})});
+$("#isSubmit").click(function(){var a=0<$('span:contains("\u5361\u53cb\u512a\u60e0\u50f9\u65bc\u8a02\u4f4d\u5b8c\u6210\u986f\u793a")').length?"\u4fe1\u7528\u5361\u8a02\u7968":"\u4e00\u822c\u8a02\u7968";dataLayer.push({event:"cusevent_UA-9967381-26",eventCategory:"\u7db2\u8def\u8a02\u7968IRS",eventAction:a,eventLabel:"\u5b8c\u6210\u8a02\u4f4d"});dataLayer.push({event:"cusevent_UA-9967381-26",eventCategory:"\u7db2\u8def\u8a02\u7968IRS",eventAction:a,eventLabel:"\u6703\u54e1\u8cc7\u8a0a_"+$('input[id^\x3d"memberSystemRadio"]:checked').parent().text().trim()})});</script></body></html>

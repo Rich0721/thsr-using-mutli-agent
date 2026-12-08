@@ -104,6 +104,35 @@ class MainTests(unittest.TestCase):
         self.assertEqual(output.getvalue(), "")
         self.assertIn("網站逾時", errors.getvalue())
 
+    def test_booking_validates_before_calling_booking_module(self) -> None:
+        booking = types.ModuleType("src.thsr_booking")
+        booking.BookingError = type("BookingError", (Exception,), {})
+        booking.book_ticket = mock.Mock(return_value="00123456")
+        cases = [
+            ("2028/02/30", "07:30", "無效的出發日期或時間"),
+            ("2028/02/29", "07:15", "無效的出發時間"),
+            ("2000/01/01", "07:30", "無效的出發日期或時間"),
+        ]
+        with mock.patch.dict(sys.modules, {"src.thsr_booking": booking}):
+            for date, time, expected in cases:
+                errors = io.StringIO()
+                with contextlib.redirect_stderr(errors):
+                    status = main.main(
+                        ["-m", "book", "2", "11", date, time, "sample"]
+                    )
+                self.assertEqual(status, 1)
+                self.assertIn(expected, errors.getvalue())
+            booking.book_ticket.assert_not_called()
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                status = main.main(
+                    ["-m", "book", "2", "11", "2096/02/29", "07:30",
+                     "sample"]
+                )
+            self.assertEqual(status, 0)
+            self.assertEqual(output.getvalue().strip(), "00123456")
+            booking.book_ticket.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

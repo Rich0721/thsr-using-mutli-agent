@@ -34,21 +34,61 @@ def _parse_time(value: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="查詢台灣高鐵時刻表")
-    parser.add_argument("-m", required=True, choices=["search"])
+    parser.add_argument("-m", required=True, choices=["search", "book"])
     parser.add_argument("origin", choices=STATIONS)
     parser.add_argument("destination", choices=STATIONS)
-    parser.add_argument("departure_date", type=_parse_date)
-    parser.add_argument("departure_time", type=_parse_time)
+    parser.add_argument("departure_date")
+    parser.add_argument("departure_time")
+    parser.add_argument("identity", nargs="?")
     args = parser.parse_args(argv)
+    if (args.m == "book") != (args.identity is not None):
+        parser.error("book 需要 ID；search 不接受 ID")
     if args.origin == args.destination:
         parser.error("出發站與到達站不可相同")
+
+    try:
+        departure_date = _parse_date(args.departure_date)
+    except argparse.ArgumentTypeError as error:
+        if args.m == "book":
+            print("無效的出發日期或時間", file=sys.stderr)
+            return 1
+        parser.error(str(error))
+    try:
+        departure_time = _parse_time(args.departure_time)
+    except argparse.ArgumentTypeError as error:
+        if args.m == "book":
+            print("無效的出發時間", file=sys.stderr)
+            return 1
+        parser.error(str(error))
+
+    if args.m == "book":
+        taipei = datetime.timezone(datetime.timedelta(hours=8))
+        departure = datetime.datetime.combine(
+            departure_date, datetime.time.fromisoformat(departure_time),
+            tzinfo=taipei,
+        )
+        if departure < datetime.datetime.now(taipei):
+            print("無效的出發日期或時間", file=sys.stderr)
+            return 1
+        from src.thsr_booking import BookingError, book_ticket
+
+        try:
+            code = book_ticket(
+                STATIONS[args.origin], STATIONS[args.destination],
+                departure_date, departure_time, args.identity,
+            )
+        except BookingError as error:
+            print(str(error), file=sys.stderr)
+            return 1
+        print(code)
+        return 0
 
     from src.thsr_crawler import search_timetable, TimetableSearchError
 
     try:
         rows = search_timetable(
             STATIONS[args.origin], STATIONS[args.destination],
-            args.departure_date, args.departure_time,
+            departure_date, departure_time,
         )
     except TimetableSearchError as error:
         print(f"查詢失敗：{error}", file=sys.stderr)
