@@ -8,6 +8,8 @@ import sys
 from dataclasses import dataclass
 
 from selenium import webdriver
+from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import SessionNotCreatedException
 from selenium.common.exceptions import WebDriverException
@@ -23,11 +25,13 @@ from time import sleep
 
 URL = "https://irs.thsrc.com.tw/IMINT/"
 WAIT_SECONDS = 25
+PAGE_LOAD_SECONDS = 30
 USER_WAIT_SECONDS = 600
 MAX_CAPTCHA_FAILURES = 3
 LOGGER = logging.getLogger(__name__)
 DISCOUNTS = {"早鳥65折": 0, "早鳥85折": 1, "早鳥9折": 2, "早鳥95折": 3}
 DRIVER_PATH_ENV = "THSR_CHROMEDRIVER"
+TIME_STABLE_POLLS = 3
 
 
 class BookingError(Exception):
@@ -66,12 +70,27 @@ def _startup_failure_message(error: SessionNotCreatedException) -> str:
 
 def _start_browser() -> object:
     driver_path = os.environ.get(DRIVER_PATH_ENV)
+    options = webdriver.ChromeOptions()
+    options.add_argument("--disable-blink-features=AutomationControlled")
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     try:
         if driver_path:
-            return webdriver.Chrome(service=Service(executable_path=driver_path))
-        return webdriver.Chrome()
+            driver = webdriver.Chrome(
+                service=Service(executable_path=driver_path), options=options
+            )
+        else:
+            driver = webdriver.Chrome(options=options)
     except SessionNotCreatedException as error:
         raise BookingError(_startup_failure_message(error)) from None
+    try:
+        driver.set_page_load_timeout(PAGE_LOAD_SECONDS)
+    except WebDriverException:
+        try:
+            driver.quit()
+        except WebDriverException:
+            LOGGER.warning("關閉高鐵訂票瀏覽器失敗")
+        raise
+    return driver
 
 
 def _select_station(element: object, station: str) -> None:
@@ -132,47 +151,84 @@ def _prepare_form(
         driver.find_element(By.ID, "BookingS1Form_selectDestinationStation"),
         destination,
     )
-    print("選擇出發日期")
     _set_date(driver, departure_date)
-    print("選擇出發時間")
-    time_select = Select(driver.find_element(By.NAME, "toTimeTable"))
-    time_select.select_by_visible_text(departure_time)
-    print("已選擇出發時間")
-    if time_select.first_selected_option.text.strip() != departure_time:
-        raise BookingError("訂票失敗")
-    
-    _select_value(driver, By.NAME, "ticketPanel:rows:0:ticketAmount", "1F")
+    expected_date = departure_date.strftime("%Y/%m/%d")
+    previous_element = None
+    stable_polls = 0
+
+    def time_is_stable(browser: object) -> bool:
+        nonlocal previous_element, stable_polls
+        try:
+            date = browser.find_element(By.NAME, "toTimeInputField")
+            element = browser.find_element(By.NAME, "toTimeTable")
+            if (date.get_attribute("value") != expected_date
+                    or not element.is_displayed() or not element.is_enabled()):
+                previous_element = None
+                stable_polls = 0
+                return False
+            select = Select(element)
+            options = [option for option in select.options
+                       if option.text.strip() == departure_time]
+            if not options or not options[0].is_enabled():
+                previous_element = None
+                stable_polls = 0
+                return False
+            if select.first_selected_option.text.strip() != departure_time:
+                previous_element = None
+                stable_polls = 0
+                select.select_by_visible_text(departure_time)
+                return False
+            stable_polls = stable_polls + 1 if element == previous_element else 1
+            previous_element = element
+            return stable_polls >= TIME_STABLE_POLLS
+        except (NoSuchElementException, StaleElementReferenceException):
+            previous_element = None
+            stable_polls = 0
+            return False
+
+    wait.until(time_is_stable)
 
 
 def _wait_for_trains(driver: object) -> None:
     failures = 0
     previous_alert = None
+    is_alert_closed = False
 
-    def state(browser: object) -> bool:
-        nonlocal failures, previous_alert
+    def read_state(browser: object) -> bool:
+        nonlocal failures, previous_alert, is_alert_closed
         if browser.find_elements(By.ID, "BookingS2Form"):
             return True
         alerts = browser.find_elements(By.ID, "divErrMSG")
         if alerts and alerts[0].is_displayed():
             alert = alerts[0]
-            if alert == previous_alert:
-                return False
-            message = alert.text
-            if not re.search(r"驗證碼.{0,15}(錯誤|不正確|不符|有誤|失敗)",
-                             message):
-                raise BookingError("訂票失敗")
-            previous_alert = alert
-            failures += 1
-            if failures >= MAX_CAPTCHA_FAILURES:
-                raise BookingError("驗證碼錯誤")
-            close = alert.find_elements(By.CSS_SELECTOR, ".uk-alert-close")
-            if not close:
-                raise BookingError("訂票失敗")
-            close[0].click()
-            print("驗證碼錯誤，請重新輸入並送出查詢。", file=sys.stderr)
+            if alert != previous_alert:
+                message = alert.text
+                if not re.search(
+                    r"驗證碼.{0,15}(錯誤|不正確|不符|有誤|失敗)", message
+                ):
+                    raise BookingError("訂票失敗")
+                previous_alert = alert
+                is_alert_closed = False
+                failures += 1
+                if failures >= MAX_CAPTCHA_FAILURES:
+                    raise BookingError("驗證碼錯誤")
+            if not is_alert_closed:
+                close = alert.find_elements(By.CSS_SELECTOR, ".uk-alert-close")
+                if not close:
+                    raise BookingError("訂票失敗")
+                close[0].click()
+                is_alert_closed = True
+                print("驗證碼錯誤，請重新輸入並送出查詢。", file=sys.stderr)
         else:
             previous_alert = None
+            is_alert_closed = False
         return False
+
+    def state(browser: object) -> bool:
+        try:
+            return read_state(browser)
+        except StaleElementReferenceException:
+            return False
 
     print("請在瀏覽器輸入驗證碼並點選開始查詢。", file=sys.stderr)
     WebDriverWait(driver, USER_WAIT_SECONDS).until(state)
@@ -307,7 +363,6 @@ def book_ticket(
     phase = "啟動瀏覽器"
     try:
         driver = _start_browser()
-        driver.set_page_load_timeout(WAIT_SECONDS)
         driver.get(URL)
         wait = WebDriverWait(driver, WAIT_SECONDS)
         phase = "填寫查詢資料"

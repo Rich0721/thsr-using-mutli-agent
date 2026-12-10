@@ -7,24 +7,185 @@ import unittest
 from unittest import mock
 
 from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.common.exceptions import SessionNotCreatedException
 
 from src import thsr_booking as booking
 
 
 class BookingTests(unittest.TestCase):
+    def test_form_timeout_does_not_start_captcha_wait(self):
+        driver = mock.Mock()
+        with (mock.patch.object(booking, "_start_browser", return_value=driver),
+              mock.patch.object(booking, "_prepare_form",
+                                side_effect=TimeoutException()),
+              mock.patch.object(booking, "_wait_for_trains") as user_wait):
+            with self.assertRaisesRegex(booking.BookingError, "訂票失敗"):
+                booking.book_ticket("台北", "台中",
+                                    datetime.date(2028, 2, 29),
+                                    "08:00", "sample")
+        user_wait.assert_not_called()
+        driver.quit.assert_called_once()
+
+    def test_time_selection_recovers_from_resets_and_replacement(self):
+        for scenario in ("normal", "reset", "replacement", "timeout"):
+            with self.subTest(scenario=scenario):
+                driver = mock.Mock()
+                date = mock.Mock()
+                date.get_attribute.return_value = "2028/02/29"
+                first = mock.Mock()
+                second = mock.Mock()
+                current = [first]
+                selected = {first: "", second: ""}
+                option = mock.Mock()
+                option.text = "08:00"
+                option.is_enabled.return_value = True
+
+                class FakeSelect:
+                    def __init__(self, element):
+                        self.element = element
+                        self.options = [option]
+
+                    @property
+                    def first_selected_option(self):
+                        result = mock.Mock()
+                        result.text = selected[self.element]
+                        return result
+
+                    def select_by_visible_text(self, value):
+                        selected[self.element] = value
+
+                class PollWait:
+                    def __init__(self):
+                        self.calls = 0
+
+                    def until(self, predicate):
+                        self.calls += 1
+                        if self.calls == 1:
+                            return first
+                        for poll in range(10):
+                            if poll == 2 and scenario == "reset":
+                                selected[first] = ""
+                            if poll == 2 and scenario == "replacement":
+                                current[0] = second
+                            if scenario == "timeout":
+                                selected[current[0]] = ""
+                            if predicate(driver):
+                                return True
+                        raise TimeoutException()
+
+                driver.find_elements.return_value = []
+                driver.find_element.side_effect = lambda by, name: (
+                    date if name == "toTimeInputField" else
+                    current[0] if name == "toTimeTable" else first
+                )
+                wait = PollWait()
+                with (mock.patch.object(booking, "Select", FakeSelect),
+                      mock.patch.object(booking, "_select_value"),
+                      mock.patch.object(booking, "_select_station"),
+                      mock.patch.object(booking, "_set_date")):
+                    if scenario == "timeout":
+                        with self.assertRaises(TimeoutException):
+                            booking._prepare_form(
+                                driver, wait, "台北", "台中",
+                                datetime.date(2028, 2, 29), "08:00"
+                            )
+                    else:
+                        booking._prepare_form(
+                            driver, wait, "台北", "台中",
+                            datetime.date(2028, 2, 29), "08:00"
+                        )
+                        self.assertEqual(selected[current[0]], "08:00")
+
     def test_browser_default_and_explicit_driver(self):
         with (mock.patch.dict(booking.os.environ, {}, clear=True),
               mock.patch.object(booking.webdriver, "Chrome") as chrome):
-            booking._start_browser()
-            chrome.assert_called_once_with()
+            driver = booking._start_browser()
+            options = chrome.call_args.kwargs["options"]
+            chrome.assert_called_once_with(options=options)
+            self.assertEqual(options.page_load_strategy, "normal")
+            driver.set_page_load_timeout.assert_called_once_with(30)
         with (mock.patch.dict(booking.os.environ,
                               {"THSR_CHROMEDRIVER": "local-driver"}),
               mock.patch.object(booking, "Service") as service,
               mock.patch.object(booking.webdriver, "Chrome") as chrome):
-            booking._start_browser()
+            driver = booking._start_browser()
             service.assert_called_once_with(executable_path="local-driver")
-            chrome.assert_called_once_with(service=service.return_value)
+            options = chrome.call_args.kwargs["options"]
+            chrome.assert_called_once_with(service=service.return_value,
+                                           options=options)
+            self.assertEqual(options.page_load_strategy, "normal")
+            driver.set_page_load_timeout.assert_called_once_with(30)
+
+    def test_browser_timeout_setup_failure_closes_driver(self):
+        driver = mock.Mock()
+        driver.set_page_load_timeout.side_effect = (
+            booking.WebDriverException("setup failed")
+        )
+        with mock.patch.object(booking.webdriver, "Chrome", return_value=driver):
+            with self.assertRaises(booking.WebDriverException):
+                booking._start_browser()
+        driver.quit.assert_called_once()
+
+    def test_stale_alert_during_transition_is_retried(self):
+        driver = mock.Mock()
+        alert = mock.Mock()
+        alert.is_displayed.side_effect = StaleElementReferenceException()
+        driver.find_elements.side_effect = [[], [alert], [mock.Mock()]]
+
+        class PollWait:
+            def __init__(self, browser, timeout):
+                self.browser = browser
+                self.timeout = timeout
+
+            def until(self, predicate):
+                self.assert_timeout()
+                self.assert_result(predicate)
+
+            def assert_timeout(self):
+                if self.timeout != 600:
+                    raise AssertionError("unexpected user wait timeout")
+
+            def assert_result(self, predicate):
+                if predicate(self.browser) or not predicate(self.browser):
+                    raise AssertionError("transition did not retry")
+
+        with (mock.patch.object(booking, "WebDriverWait", PollWait),
+              contextlib.redirect_stderr(io.StringIO())):
+            booking._wait_for_trains(driver)
+
+    def test_stale_close_is_retried_without_counting_alert_twice(self):
+        driver = mock.Mock()
+        alert = mock.Mock()
+        alert.is_displayed.return_value = True
+        alert.text = "驗證碼錯誤"
+        close = mock.Mock()
+        close.click.side_effect = [StaleElementReferenceException(), None]
+        alert.find_elements.return_value = [close]
+        second = mock.Mock()
+        second.is_displayed.return_value = True
+        second.text = "驗證碼錯誤"
+        second_close = mock.Mock()
+        second.find_elements.return_value = [second_close]
+        driver.find_elements.side_effect = [
+            [], [alert], [], [alert], [], [second], [mock.Mock()]
+        ]
+
+        class PollWait:
+            def __init__(self, browser, timeout):
+                self.browser = browser
+
+            def until(self, predicate):
+                for _ in range(4):
+                    if predicate(self.browser):
+                        return
+                raise AssertionError("車次頁面未出現")
+
+        with (mock.patch.object(booking, "WebDriverWait", PollWait),
+              contextlib.redirect_stderr(io.StringIO())):
+            booking._wait_for_trains(driver)
+        self.assertEqual(close.click.call_count, 2)
+        second_close.click.assert_called_once()
 
     def test_browser_start_failure_reports_safe_version_reason(self):
         error = SessionNotCreatedException(

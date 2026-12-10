@@ -18,6 +18,8 @@
 | TASK-002 | 訂票表單與網站驗證 | ADD | 2026-12-08 | DONE | 2026-12-08 | 2026-12-08 |
 | TASK-003 | 車次排序與確認 | ADD | 2026-12-08 | DONE | 2026-12-08 | 2026-12-08 |
 | TASK-004 | 乘客資料、送出與代號 | ADD | 2026-12-08 | DONE | 2026-12-08 | 2026-12-08 |
+| TASK-005 | Chrome 逾時配置與車次頁轉場 | MODIFY | 2026-12-09 | DONE | 2026-12-09 | 2026-12-09 |
+| TASK-006 | 出發時間選單重設 | MODIFY | 2026-12-10 | DONE | 2026-12-10 | 2026-12-10 |
 
 ## IV. Technical Stack
 
@@ -63,6 +65,22 @@
 - **Implementation / Reuse** Step-04 的 `idNumber` 用於取票識別碼。選取 TGo 後，待 `msNumber` 啟用再填同一 ID。有早鳥記名欄位時填同一 ID，核對必要勾選後點選完成訂票。依 Step-04 可見對話框及流程狀態辨識真正的確認送出按鈕，僅送出一次。以 Step-05 訂單確認提示的關閉動作及 `.booking-status` 訂位區內的 `.pnr-code` 為依據，等待本次訂位代號出現，輸出時保留前導零。樣本中可能含個資，測試改用合成資料。
 - **Error Handling** 送出後若結果超時或網路中斷，輸出 `訂票失敗` 並提示使用者先核對官方訂位紀錄。結果未知時禁止重送，以免重複訂位。識別碼、頁面原始碼及截圖不寫入診斷日誌。
 - **Testing** 以合成乘客資料與模擬頁面覆蓋 TGo 欄位啟用、記名同 ID、條款勾選、二次確認、關閉提示、成功讀取代號、送出後超時不重送及日誌不含 ID。執行 `python -m unittest discover -s tests`，單元測試使用本機資料，不建立真實訂位。
+
+### TASK-005 Chrome 逾時配置與車次頁轉場
+
+- **需求類型與現象** Bug / Behavior Correction。PM 回報可見 Chrome 在完成手動查詢後可能未能銜接車次選擇頁面。現有樣本可確認成功頁面標記為 `BookingS2Form`，現場根因尚無可重現的紀錄。
+- **Chrome 配置** 修改 `src/thsr_booking.py` 的 `_start_browser`。參考 `CWebDriver.py` 集中 WebDriver 啟動配置，使用可見 Chrome 與標準 Selenium 設定，將頁面載入逾時設為獨立的 30 秒上限，在兩條 ChromeDriver 解析路徑使用同一套配置。保留 `THSR_CHROMEDRIVER`、Selenium 預設解析、相容性診斷與資源清理。維持正常載入策略，因為 Step-02 樣本在 `window.load` 時才移除遮罩。
+- **車次頁等待** 修改 `_wait_for_trains`。使用者手動驗證並送出後，等待 `BookingS2Form`。若當下讀取的元素因頁面更新失效，當次輪詢重新查找元素。已完成讀取的明確驗證錯誤仍依現有計次與處理，避免因同一通知重複計次。
+- **逾時與診斷** `DriverTimeoutManager.py` 的 30 秒是閒置計時，與瀏覽器頁面載入逾時不同。人工驗證沿用 600 秒等待，不啟用背景 watchdog。附件內隱藏自動化識別的設定不納入。逾時可提示發生階段，既有日誌只記階段與例外類型。
+- **驗收** 更新 `tests/test_thsr_booking.py` 測試兩條 Chrome 啟動路徑、轉頁期間元素失效後辨識車次頁面，以及人工驗證等待與計次行為。執行 `python -m unittest discover -s tests`。若本機有可用的 Chrome 與驅動，可用合成頁面驗證轉場；測試不送出官網訂位。
+
+### TASK-006 出發時間選單重設
+
+- **需求類型與目標** Bug / Behavior Correction。修改 `src/thsr_booking.py` 的 `_prepare_form` 與 `tests/test_thsr_booking.py`。PM 觀察到 Selenium 選到指定時間後，選單隨即回到初始值。程式應在確認指定日期及時間保留後，再進入人工驗證階段。
+- **現有證據** Step-02 的日期 `change` 事件與頁面初始化都會呼叫 `Calendar.load()`，車廂變更也可能送出 Wicket AJAX。保存的 HTML 不足以確認哪個流程重設時間，亦未確認 Chrome 參數與重設有直接關係。
+- **實作與重用** 日期設定後沿用既有 `WebDriverWait` 和 Selenium `Select`。每次檢查都重新定位目前的 `toTimeTable`，等選單及指定時間可選再選取。跨輪詢核對目前日期、選單節點及已選時間。若選單暫時缺失、元素失效或回到初始值，在同一等待上限內重新定位並視需要再選一次。若尚未取得可辨識的頁面更新完成訊號，應以相隔的輪詢確認值穩定。使用既有人工驗證流程及瀏覽器配置。
+- **錯誤處理** 日期不在開放範圍，沿用 `尚未開放訂票`。等待逾時由既有表單階段錯誤處理回報 `訂票失敗`，不進入人工驗證階段。
+- **驗收** 使用本機合成頁面或模擬 WebDriver 驗證正常選取、選單原地重設後恢復、選單節點替換後恢復，以及欄位持續無法保留而逾時。確認成功才進入人工驗證，並執行 `python -m unittest discover -s tests`。實機驗收僅核對表單值，不送出查詢或訂位。
 
 ## VI. PM 已確認的交付範圍
 
