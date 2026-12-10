@@ -20,6 +20,7 @@ from selenium.webdriver.support.ui import Select
 from selenium.webdriver.support.ui import WebDriverWait
 
 from src.thsr_crawler import _normalize_station
+from twocaptcha import TwoCaptcha
 from time import sleep
 
 
@@ -189,49 +190,21 @@ def _prepare_form(
     wait.until(time_is_stable)
 
 
-def _wait_for_trains(driver: object) -> None:
-    failures = 0
-    previous_alert = None
-    is_alert_closed = False
+def _solve_captcha(driver: object, token: str) -> None:
 
-    def read_state(browser: object) -> bool:
-        nonlocal failures, previous_alert, is_alert_closed
-        if browser.find_elements(By.ID, "BookingS2Form"):
-            return True
-        alerts = browser.find_elements(By.ID, "divErrMSG")
-        if alerts and alerts[0].is_displayed():
-            alert = alerts[0]
-            if alert != previous_alert:
-                message = alert.text
-                if not re.search(
-                    r"驗證碼.{0,15}(錯誤|不正確|不符|有誤|失敗)", message
-                ):
-                    raise BookingError("訂票失敗")
-                previous_alert = alert
-                is_alert_closed = False
-                failures += 1
-                if failures >= MAX_CAPTCHA_FAILURES:
-                    raise BookingError("驗證碼錯誤")
-            if not is_alert_closed:
-                close = alert.find_elements(By.CSS_SELECTOR, ".uk-alert-close")
-                if not close:
-                    raise BookingError("訂票失敗")
-                close[0].click()
-                is_alert_closed = True
-                print("驗證碼錯誤，請重新輸入並送出查詢。", file=sys.stderr)
-        else:
-            previous_alert = None
-            is_alert_closed = False
-        return False
-
-    def state(browser: object) -> bool:
-        try:
-            return read_state(browser)
-        except StaleElementReferenceException:
-            return False
-
-    print("請在瀏覽器輸入驗證碼並點選開始查詢。", file=sys.stderr)
-    WebDriverWait(driver, USER_WAIT_SECONDS).until(state)
+    solver = TwoCaptcha(token)
+    try:
+        image_name = f"captcha.png"
+        img_src = driver.find_element(By.ID, "BookingS1Form_homeCaptcha_passCode")
+        img_src.screenshot(image_name)
+        result = solver.normal(image_name)
+        driver.find_element(By.ID, "securityCode").send_keys(result['code'].upper())
+        os.remove(image_name)
+    
+        submit_btn = driver.find_element(By.ID, "SubmitButton")
+        driver.execute_script("arguments[0].click();", submit_btn)
+    except Exception as error:
+        raise BookingError(f"驗證碼處理失敗: {error}") from error
 
 
 def _pick_train(options: list[TrainOption], requested: str) -> TrainOption:
@@ -357,7 +330,7 @@ def _complete_booking(driver: object, wait: WebDriverWait, identity: str) -> str
 
 def book_ticket(
     origin: str, destination: str, departure_date: datetime.date,
-    departure_time: str, identity: str,
+    departure_time: str, identity: str, token: str,
 ) -> str:
     driver = None
     phase = "啟動瀏覽器"
@@ -368,8 +341,8 @@ def book_ticket(
         phase = "填寫查詢資料"
         _prepare_form(driver, wait, origin, destination, departure_date,
                       departure_time)
-        phase = "等待使用者驗證"
-        _wait_for_trains(driver)
+        phase = "輸入驗證碼"
+        _solve_captcha(driver, token)
         phase = "選擇車次"
         _select_train(driver, wait, departure_time)
         phase = "填寫乘客資料及確認訂位"

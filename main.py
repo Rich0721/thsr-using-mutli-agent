@@ -40,9 +40,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("departure_date")
     parser.add_argument("departure_time")
     parser.add_argument("identity", nargs="?")
+    parser.add_argument("token", help="2Captcha API key")
     args = parser.parse_args(argv)
     if (args.m == "book") != (args.identity is not None):
         parser.error("book 需要 ID；search 不接受 ID")
+    if args.m == "book" and not args.token:
+        parser.error("book 需要 2Captcha API key")
     if args.origin == args.destination:
         parser.error("出發站與到達站不可相同")
 
@@ -75,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             code = book_ticket(
                 STATIONS[args.origin], STATIONS[args.destination],
-                departure_date, departure_time, args.identity,
+                departure_date, departure_time, args.identity, args.token,
             )
         except BookingError as error:
             print(str(error), file=sys.stderr)

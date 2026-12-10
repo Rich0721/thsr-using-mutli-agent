@@ -118,7 +118,8 @@ class MainTests(unittest.TestCase):
                 errors = io.StringIO()
                 with contextlib.redirect_stderr(errors):
                     status = main.main(
-                        ["-m", "book", "2", "11", date, time, "sample"]
+                        ["-m", "book", "2", "11", date, time, "sample",
+                         "fake-token"]
                     )
                 self.assertEqual(status, 1)
                 self.assertIn(expected, errors.getvalue())
@@ -127,11 +128,14 @@ class MainTests(unittest.TestCase):
             with contextlib.redirect_stdout(output):
                 status = main.main(
                     ["-m", "book", "2", "11", "2096/02/29", "07:30",
-                     "sample"]
+                     "sample", "fake-token"]
                 )
             self.assertEqual(status, 0)
             self.assertEqual(output.getvalue().strip(), "00123456")
-            booking.book_ticket.assert_called_once()
+            booking.book_ticket.assert_called_once_with(
+                "台北", "左營", datetime.date(2096, 2, 29), "07:30",
+                "sample", "fake-token"
+            )
 
 
 if __name__ == "__main__":

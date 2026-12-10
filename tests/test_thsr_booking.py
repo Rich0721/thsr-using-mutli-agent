@@ -1,8 +1,6 @@
 """Tests for booking decisions without a live reservation."""
 
-import contextlib
 import datetime
-import io
 import unittest
 from unittest import mock
 
@@ -14,17 +12,44 @@ from src import thsr_booking as booking
 
 
 class BookingTests(unittest.TestCase):
-    def test_form_timeout_does_not_start_captcha_wait(self):
+    def test_solve_captcha_submits_recognized_code(self):
+        driver = mock.Mock()
+        image = mock.Mock()
+        code = mock.Mock()
+        submit = mock.Mock()
+        driver.find_element.side_effect = [image, code, submit]
+        with (mock.patch.object(booking, "TwoCaptcha") as captcha,
+              mock.patch.object(booking.os, "remove") as remove):
+            captcha.return_value.normal.return_value = {"code": "ab12"}
+            booking._solve_captcha(driver, "fake-token")
+        captcha.assert_called_once_with("fake-token")
+        image.screenshot.assert_called_once_with("captcha.png")
+        captcha.return_value.normal.assert_called_once_with("captcha.png")
+        code.send_keys.assert_called_once_with("AB12")
+        remove.assert_called_once_with("captcha.png")
+        driver.execute_script.assert_called_once_with(
+            "arguments[0].click();", submit
+        )
+
+    def test_solve_captcha_reports_solver_failure(self):
+        driver = mock.Mock()
+        with mock.patch.object(booking, "TwoCaptcha") as captcha:
+            captcha.return_value.normal.side_effect = RuntimeError("failed")
+            with self.assertRaisesRegex(booking.BookingError, "驗證碼處理失敗"):
+                booking._solve_captcha(driver, "fake-token")
+        driver.execute_script.assert_not_called()
+
+    def test_form_timeout_does_not_solve_captcha(self):
         driver = mock.Mock()
         with (mock.patch.object(booking, "_start_browser", return_value=driver),
               mock.patch.object(booking, "_prepare_form",
                                 side_effect=TimeoutException()),
-              mock.patch.object(booking, "_wait_for_trains") as user_wait):
+              mock.patch.object(booking, "_solve_captcha") as solve):
             with self.assertRaisesRegex(booking.BookingError, "訂票失敗"):
                 booking.book_ticket("台北", "台中",
                                     datetime.date(2028, 2, 29),
-                                    "08:00", "sample")
-        user_wait.assert_not_called()
+                                    "08:00", "sample", "fake-token")
+        solve.assert_not_called()
         driver.quit.assert_called_once()
 
     def test_time_selection_recovers_from_resets_and_replacement(self):
@@ -127,66 +152,6 @@ class BookingTests(unittest.TestCase):
                 booking._start_browser()
         driver.quit.assert_called_once()
 
-    def test_stale_alert_during_transition_is_retried(self):
-        driver = mock.Mock()
-        alert = mock.Mock()
-        alert.is_displayed.side_effect = StaleElementReferenceException()
-        driver.find_elements.side_effect = [[], [alert], [mock.Mock()]]
-
-        class PollWait:
-            def __init__(self, browser, timeout):
-                self.browser = browser
-                self.timeout = timeout
-
-            def until(self, predicate):
-                self.assert_timeout()
-                self.assert_result(predicate)
-
-            def assert_timeout(self):
-                if self.timeout != 600:
-                    raise AssertionError("unexpected user wait timeout")
-
-            def assert_result(self, predicate):
-                if predicate(self.browser) or not predicate(self.browser):
-                    raise AssertionError("transition did not retry")
-
-        with (mock.patch.object(booking, "WebDriverWait", PollWait),
-              contextlib.redirect_stderr(io.StringIO())):
-            booking._wait_for_trains(driver)
-
-    def test_stale_close_is_retried_without_counting_alert_twice(self):
-        driver = mock.Mock()
-        alert = mock.Mock()
-        alert.is_displayed.return_value = True
-        alert.text = "驗證碼錯誤"
-        close = mock.Mock()
-        close.click.side_effect = [StaleElementReferenceException(), None]
-        alert.find_elements.return_value = [close]
-        second = mock.Mock()
-        second.is_displayed.return_value = True
-        second.text = "驗證碼錯誤"
-        second_close = mock.Mock()
-        second.find_elements.return_value = [second_close]
-        driver.find_elements.side_effect = [
-            [], [alert], [], [alert], [], [second], [mock.Mock()]
-        ]
-
-        class PollWait:
-            def __init__(self, browser, timeout):
-                self.browser = browser
-
-            def until(self, predicate):
-                for _ in range(4):
-                    if predicate(self.browser):
-                        return
-                raise AssertionError("車次頁面未出現")
-
-        with (mock.patch.object(booking, "WebDriverWait", PollWait),
-              contextlib.redirect_stderr(io.StringIO())):
-            booking._wait_for_trains(driver)
-        self.assertEqual(close.click.call_count, 2)
-        second_close.click.assert_called_once()
-
     def test_browser_start_failure_reports_safe_version_reason(self):
         error = SessionNotCreatedException(
             "session not created: This version of ChromeDriver only supports "
@@ -199,7 +164,7 @@ class BookingTests(unittest.TestCase):
             with self.assertRaises(booking.BookingError) as raised:
                 booking.book_ticket("台北", "台中",
                                     datetime.date(2028, 2, 29), "08:00",
-                                    "SECRET_ID")
+                                    "SECRET_ID", "fake-token")
         message = str(raised.exception)
         self.assertIn("149", message)
         self.assertIn("158.0.8127.108", message)
@@ -257,83 +222,6 @@ class BookingTests(unittest.TestCase):
         with self.assertRaisesRegex(booking.BookingError, "尚未開放訂票"):
             booking._set_date(driver, datetime.date(2028, 2, 29))
         driver.execute_script.assert_not_called()
-
-    def test_three_captcha_failures_count_first_and_stop(self):
-        driver = mock.Mock()
-        close = mock.Mock()
-        alerts = [mock.Mock() for _ in range(3)]
-        for alert in alerts:
-            alert.find_elements.return_value = [close]
-            alert.is_displayed.return_value = True
-            alert.text = "驗證碼錯誤"
-        checks = iter([[], [alerts[0]], [], [alerts[0]], [], [alerts[1]],
-                       [], [alerts[1]], [], [alerts[2]]])
-        driver.find_elements.side_effect = lambda by, name: next(checks)
-
-        class PollWait:
-            def __init__(self, browser, timeout):
-                self.browser = browser
-
-            def until(self, predicate):
-                for _ in range(5):
-                    predicate(self.browser)
-
-        with (mock.patch.object(booking, "WebDriverWait", PollWait),
-              contextlib.redirect_stderr(io.StringIO())):
-            with self.assertRaisesRegex(booking.BookingError, "驗證碼錯誤"):
-                booking._wait_for_trains(driver)
-        self.assertEqual(close.click.call_count, 2)
-
-    def test_two_captcha_failures_then_results_continue(self):
-        driver = mock.Mock()
-        alert = mock.Mock()
-        alert.is_displayed.return_value = True
-        alert.text = "驗證碼錯誤"
-        close = mock.Mock()
-        alert.find_elements.return_value = [close]
-        second = mock.Mock()
-        second.is_displayed.return_value = True
-        second.text = "驗證碼錯誤"
-        second.find_elements.return_value = [close]
-        checks = iter([[], [alert], [], [second], [mock.Mock()]])
-        driver.find_elements.side_effect = lambda by, name: next(checks)
-
-        class PollWait:
-            def __init__(self, browser, timeout):
-                self.browser = browser
-
-            def until(self, predicate):
-                for _ in range(3):
-                    if predicate(self.browser):
-                        return True
-                raise AssertionError("未收到查詢結果")
-
-        with (mock.patch.object(booking, "WebDriverWait", PollWait),
-              contextlib.redirect_stderr(io.StringIO())):
-            booking._wait_for_trains(driver)
-        self.assertEqual(close.click.call_count, 2)
-
-    def test_captcha_prompt_is_not_counted_as_failure(self):
-        driver = mock.Mock()
-        alert = mock.Mock()
-        alert.is_displayed.return_value = True
-        alert.text = "請輸入驗證碼"
-        driver.find_elements.side_effect = lambda by, name: (
-            [alert] if name == "divErrMSG" else []
-        )
-
-        class PollWait:
-            def __init__(self, browser, timeout):
-                self.browser = browser
-
-            def until(self, predicate):
-                predicate(self.browser)
-
-        with (mock.patch.object(booking, "WebDriverWait", PollWait),
-              contextlib.redirect_stderr(io.StringIO())):
-            with self.assertRaisesRegex(booking.BookingError, "訂票失敗"):
-                booking._wait_for_trains(driver)
-        alert.find_elements.assert_not_called()
 
     def test_non_adult_discounts_do_not_exclude_full_fare(self):
         driver = mock.Mock()
@@ -421,9 +309,12 @@ class BookingTests(unittest.TestCase):
                 with (mock.patch.object(booking.webdriver, "Chrome",
                                         return_value=driver),
                       mock.patch.object(booking, "_prepare_form"),
-                      mock.patch.object(booking, "_wait_for_trains"),
-                      mock.patch.object(booking, "_select_train"),
+                      mock.patch.object(booking, "_solve_captcha") as solve,
+                      mock.patch.object(booking, "_select_train") as select,
                       mock.patch.object(booking, "_complete_booking") as finish):
+                    steps = mock.Mock()
+                    steps.attach_mock(solve, "solve")
+                    steps.attach_mock(select, "select")
                     finish.side_effect = (
                         booking.BookingError("訂票失敗") if failure else None
                     )
@@ -432,15 +323,37 @@ class BookingTests(unittest.TestCase):
                         with self.assertRaises(booking.BookingError):
                             booking.book_ticket("台北", "台中",
                                                 datetime.date(2028, 2, 29),
-                                                "08:00", "sample")
+                                                "08:00", "sample", "fake-token")
                     else:
                         self.assertEqual(
                             booking.book_ticket("台北", "台中",
                                                 datetime.date(2028, 2, 29),
-                                                "08:00", "sample"),
+                                                "08:00", "sample", "fake-token"),
                             "00123456",
                         )
+                    solve.assert_called_once_with(driver, "fake-token")
+                    select.assert_called_once_with(driver, mock.ANY, "08:00")
+                    steps.assert_has_calls([
+                        mock.call.solve(driver, "fake-token"),
+                        mock.call.select(driver, mock.ANY, "08:00"),
+                    ])
                     driver.quit.assert_called_once()
+
+    def test_captcha_failure_stops_booking_and_closes_browser(self):
+        driver = mock.Mock()
+        with (mock.patch.object(booking, "_start_browser", return_value=driver),
+              mock.patch.object(booking, "_prepare_form"),
+              mock.patch.object(booking, "_solve_captcha",
+                                side_effect=booking.BookingError("captcha")),
+              mock.patch.object(booking, "_select_train") as select,
+              mock.patch.object(booking, "_complete_booking") as finish):
+            with self.assertRaisesRegex(booking.BookingError, "captcha"):
+                booking.book_ticket("台北", "台中",
+                                    datetime.date(2028, 2, 29),
+                                    "08:00", "sample", "fake-token")
+        select.assert_not_called()
+        finish.assert_not_called()
+        driver.quit.assert_called_once()
 
     def test_passenger_data_and_confirmation_are_sent_once(self):
         driver = mock.Mock()
