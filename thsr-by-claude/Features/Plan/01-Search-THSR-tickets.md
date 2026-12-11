@@ -1,6 +1,6 @@
 # 01 Search THSR Tickets Implementation Plan
 
-> Status: DRAFT - 待 PM 確認 Features/Issue/01-Search-THSR-tickets.md (Q-001~Q-007) 後定稿，確認前不得開始實作。
+> Status: FINAL (2026-12-11) - Q-001~Q-007 皆已 CLOSED，可開始實作。
 
 ## I. Requirement Information
 
@@ -29,13 +29,13 @@ Requirement Type: New Requirement (專案目前無 src/、tests/、main.py)
 
 | Task ID  | Component Name | Plan Type | Plan Date  | Implementation Status | Development Date | Code Review Date |
 | -------- | -------------- | --------- | ---------- | --------------------- | ---------------- | ---------------- |
-| TASK-001 | StationCatalog | ADD | 2026-12-11 | TODO | | |
-| TASK-002 | SearchInputValidator | ADD | 2026-12-11 | TODO | | |
-| TASK-003 | CLI Entry (main.py) | ADD | 2026-12-11 | TODO | | |
-| TASK-004 | ThsrSearchCrawler | ADD | 2026-12-11 | TODO | | |
-| TASK-005 | TimetableParser | ADD | 2026-12-11 | TODO | | |
-| TASK-006 | ResultTableRenderer | ADD | 2026-12-11 | TODO | | |
-| TASK-007 | SearchService | ADD | 2026-12-11 | TODO | | |
+| TASK-001 | StationCatalog | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-002 | SearchInputValidator | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-003 | CLI Entry (main.py) | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-004 | ThsrSearchCrawler | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-005 | TimetableParser | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-006 | ResultTableRenderer | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-007 | SearchService | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
 
 ## IV. Technical Stack
 
@@ -90,10 +90,11 @@ Current Behavior: 不存在
 Expected Behavior:
 - 日期須嚴格符合 YYYY/MM/DD 且為合法日期
 - 時間須嚴格符合 HH:MM，MM 僅 00 或 30
-- (待 Q-003/Q-004) 同站檢查、HH 範圍
+- HH 允許 00~23 (Q-004)
+- validate_route(origin_code, destination_code): 同站拋 ValueError (Q-003)；日期範圍不本地檢查
 Implementation: 正規表示式驗證格式後以 datetime.strptime 轉換
 Error Handling: 無效時拋 ValueError
-Testing: 2026/12/31 OK；2026-12-31、2026/2/30、2026/13/01 失敗；08:00、08:30 OK；08:15、8:00、24:00 失敗
+Testing: 同站 1,1 失敗；23:30、00:00 OK；2026/12/31 OK；2026-12-31、2026/2/30、2026/13/01 失敗；08:00、08:30 OK；08:15、8:00、24:00 失敗
 ```
 
 ### TASK-003 CLI Entry
@@ -105,8 +106,12 @@ Reuse: TASK-001, TASK-002, TASK-007
 Current Behavior: 不存在
 Expected Behavior: `-m search 出發 目的 日期 時間` -> 驗證 -> 呼叫 SearchService -> 輸出表格；回傳 exit code
 Implementation: argparse 定義 -m/--mode (choices 目前僅 search，保留擴充 book)，4 個位置參數；驗證在啟動瀏覽器前完成
-Error Handling: 驗證失敗輸出訊息並回傳非 0 (訊息/exit code 待 Q-002)
-Testing: mock SearchService，驗證正常流程呼叫參數正確；無效輸入不呼叫 SearchService 且回傳非 0
+Error Handling:
+- 驗證失敗 (參數數量、站點代碼、同站、日期、時間): 錯誤訊息 (含正確格式提示) 輸出至 stderr，不建立瀏覽器，回傳 2 (Q-002)
+- SearchUnavailableError: 輸出「無法取得查詢資料，請稍後再試」，回傳 1 (Q-006)
+- 成功: 輸出表格 (或「查無車次資訊」)，回傳 0
+- 檔尾 if __name__ == "__main__": sys.exit(main())
+Testing: mock SearchService；正常流程回傳 0 且參數正確；各類無效輸入回傳 2 且未呼叫 SearchService；SearchUnavailableError 回傳 1 並輸出指定訊息
 ```
 
 ### TASK-004 ThsrSearchCrawler
@@ -117,8 +122,16 @@ Target: class ThsrSearchCrawler; fetch_timetable_html(origin: str, destination: 
 Reuse: selenium WebDriverWait / expected_conditions
 Current Behavior: 不存在
 Expected Behavior: 開啟查詢頁，選擇出發站、到達站、日期、時間，送出查詢，等待結果區塊出現後回傳結果 HTML；結束時 quit driver
-Implementation: 建構子注入 driver factory (便於 mock)；URL、逾時、元素定位器集中為模組常數
-  *** 元素定位器、日期/時間格式轉換、是否點擊查詢按鈕待 Q-001 提供 HTML 後補齊 ***
+Implementation: 建構子注入 driver factory (便於 mock)，預設 Chrome headless (ChromeOptions --headless=new)；URL、WAIT_TIMEOUT_SECONDS = 15、元素定位器集中為模組常數 (Q-005)
+  依 Features/Document/booking_html/search.html:
+  1. driver.get(URL)；WebDriverWait 等待 #start-search 可點擊
+  2. Select(#typesofticket).select_by_value("tot-1") (單程，需求 V)
+  3. Select(#select_location01).select_by_visible_text(出發站名)；Select(#select_location02) 同理
+  4. #Departdate03、#outWardTime 為 datetimepicker 文字欄 (onkeydown 阻擋輸入)，以
+     driver.execute_script("arguments[0].value = arguments[1];", el, value) 設值；日期 "YYYY/MM/DD"、時間 "HH:MM"
+  5. 點擊 #start-search (送出查詢；非「顯示更多」按鈕)
+  6. 等待 #search-loading 隱藏 (invisibility_of_element_located)，再回傳 driver.page_source
+  不點擊任何 .tr-row 或其他按鈕。
 Error Handling: TimeoutException / NoSuchElementException / WebDriverException 包裝為自訂 SearchUnavailableError；finally 確保 driver.quit()
 Testing: mock driver，驗證定位器操作順序、例外包裝、quit 必被呼叫
 ```
@@ -131,9 +144,10 @@ Target: @dataclass(frozen=True) TrainSchedule(train_no, departure_time, arrival_
 Reuse: beautifulsoup4
 Current Behavior: 不存在
 Expected Behavior: 只解析頁面已呈現的結果列，取出車次/出發/到達；無結果回傳空 list
-Implementation: BeautifulSoup(html, "html.parser")；selector 待 Q-001
-Error Handling: 單列缺欄位時略過該列 (待確認是否應整體視為失敗)
-Testing: 以 HTML fixture (tests/fixtures/) 驗證多筆、零筆、欄位缺失
+Implementation: BeautifulSoup(html, "html.parser")；選取 "#ttab-01 .tr-row"；
+  出發時間 = 第 1 個 .tr-td 內 span.font-16r；到達時間 = 第 3 個 .tr-td 內 span.font-16r；車次 = .tr-td.train 文字 strip()
+Error Handling: 單列缺欄位時略過該列
+Testing: 以 tests/fixtures/search_result.html (依 search.html 模板 tr-row 結構建立) 驗證多筆、零筆 (#ttab-01 為空)、欄位缺失
 ```
 
 ### TASK-006 ResultTableRenderer
@@ -142,7 +156,7 @@ Testing: 以 HTML fixture (tests/fixtures/) 驗證多筆、零筆、欄位缺失
 File: src/search/renderer.py
 Target: render_table(schedules: list[TrainSchedule]) -> str
 Reuse: 標準函式庫 (不引入 tabulate)
-Expected Behavior: 欄位 車次/出發時間/到達時間 (順序待 Q-007)；需考慮中文全形寬度對齊 (unicodedata.east_asian_width)；空 list 回傳無資料提示 (文字待 Q-006)
+Expected Behavior: 欄位順序 出發時間 | 到達時間 | 車次 (依需求 IV 範例)；考慮中文全形寬度對齊 (unicodedata.east_asian_width)；空 list 回傳「查無車次資訊」
 Error Handling: 無
 Testing: 字串比對 多筆、空 list 輸出
 ```
@@ -154,24 +168,25 @@ File: src/search/service.py
 Target: search_tickets(origin_code, destination_code, date, time, crawler=None) -> list[TrainSchedule]
 Reuse: TASK-001, TASK-004, TASK-005
 Expected Behavior: 代碼轉站名 -> crawler 取 HTML -> parser 解析 -> 回傳結果
-Error Handling: SearchUnavailableError 往上拋，由 main 轉為提示訊息 (Q-006)
+Error Handling: SearchUnavailableError 往上拋，由 main 輸出「無法取得查詢資料，請稍後再試」並回傳 1
 Testing: mock crawler 回傳 fixture HTML，驗證結果；crawler 拋例外時正確傳遞
 ```
 
 ## VI. Open Questions
 
-見 Features/Issue/01-Search-THSR-tickets.md Q-001 ~ Q-007。Q-001 (查詢頁 HTML) 為核心阻塞項。
+無。Features/Issue/01-Search-THSR-tickets.md Q-001~Q-007 皆 CLOSED (2026-12-11)。
 
 ## VII. Plan Validation
 
 - [x] Requirement Type: New Requirement
 - [x] 不新增套件清單外依賴
 - [x] 無 API/Database 變更；Configuration 以模組常數集中
-- [ ] TASK-004/005 元素定位器待 Q-001
-- [ ] Error 行為待 Q-002/Q-006
+- [x] TASK-004/005 元素定位器已依 search.html 確認
+- [x] Error 行為、驗證規則、瀏覽器設定已依 PM 確認定義
+- [x] 議題皆已處理
 
 ## VIII. Review Status
 
 - [ ] Implementation Plan 已完成人工審核
-- [ ] Development 完成
-- [ ] Code Review 通過
+- [x] Development 完成
+- [x] Code Review 通過
