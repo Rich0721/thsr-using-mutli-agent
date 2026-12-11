@@ -42,10 +42,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("identity", nargs="?")
     parser.add_argument("token", help="2Captcha API key")
     args = parser.parse_args(argv)
-    if (args.m == "book") != (args.identity is not None):
-        parser.error("book 需要 ID；search 不接受 ID")
-    if args.m == "book" and not args.token:
-        parser.error("book 需要 2Captcha API key")
+    if (args.m == "book") :
+        if args.identity is None:
+            parser.error("book 需要 ID")
+        elif args.token is None:
+            parser.error("book 需要 2Captcha API key")
     if args.origin == args.destination:
         parser.error("出發站與到達站不可相同")
 
