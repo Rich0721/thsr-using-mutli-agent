@@ -27,6 +27,30 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(result[0], TrainSchedule("0603", "06:30", "08:05"))
         self.assertEqual(len(result), 2)
 
+    def test_show_browser_passed_to_new_crawler(self):
+        for flag in (True, False):
+            with self.subTest(flag=flag):
+                with mock.patch(
+                    "src.search.service.ThsrSearchCrawler"
+                ) as crawler_cls:
+                    crawler_cls.return_value.fetch_timetable_html\
+                        .return_value = "<div></div>"
+                    search_tickets(
+                        "2", "11", DATE, TIME, show_browser=flag
+                    )
+                crawler_cls.assert_called_once_with(show_browser=flag)
+
+    def test_injected_crawler_ignores_show_browser(self):
+        crawler = mock.Mock()
+        crawler.fetch_timetable_html.return_value = "<div></div>"
+        with mock.patch(
+            "src.search.service.ThsrSearchCrawler"
+        ) as crawler_cls:
+            search_tickets(
+                "2", "11", DATE, TIME, crawler=crawler, show_browser=True
+            )
+        crawler_cls.assert_not_called()
+
     def test_error_propagates(self):
         crawler = mock.Mock()
         crawler.fetch_timetable_html.side_effect = SearchUnavailableError()

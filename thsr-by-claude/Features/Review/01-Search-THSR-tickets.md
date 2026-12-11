@@ -41,3 +41,22 @@ Review Date: 2026-12-11。TASK-001 ~ TASK-007 全部通過，無 Review Issue、
 ```text
 Status: N/A (無 Review Issue)
 ```
+
+## Re-Review (2026-12-11) - ISSUE-001 / ISSUE-002 修正
+
+結果：TASK-003、TASK-004、TASK-007 通過，無新 Review Issue。重新執行 `python -m unittest discover`：33 tests OK；所有檔案行長 <= 79 字元。
+
+### TASK-004 ThsrSearchCrawler
+- ISSUE-001：`_accept_cookie_dialog` 以 COOKIE_DIALOG_WAIT_SECONDS=5 短等待 `.swal2-confirm`，未出現時直接 return；點擊後以 WAIT_TIMEOUT_SECONDS 等待 `.swal2-container` 消失，逾時由外層包裝為 SearchUnavailableError 且 quit 必被呼叫；位於選票種之前；不使用 `.swal2-cancel`。符合 PM 決議。
+- ISSUE-002：WINDOW_SIZE_ARGUMENT 永遠加入；只有 headless 時才加入 HEADLESS_ARGUMENT 與桌面 UA，show_browser 時不覆寫 UA；預設 factory 使用 functools.partial，注入的 factory 優先。符合方案 C。
+- 測試涵蓋計畫要求：Cookie 視窗出現/未出現/未消失、cancel 按鈕、options 參數、factory 優先順序。
+
+### TASK-003 CLI Entry
+- `--show-browser` 為 store_true，以 keyword 傳入 search_tickets；不影響既有驗證流程與 exit code；測試涵蓋 False/True 與「旗標 + 無效輸入」的情況。
+
+### TASK-007 SearchService
+- `show_browser` 參數位於 crawler 之後，docstring 已同步；未注入 crawler 時以 show_browser 建立 crawler，注入時直接使用注入的 crawler；測試完整。
+
+```text
+Status: N/A (無 Review Issue)
+```

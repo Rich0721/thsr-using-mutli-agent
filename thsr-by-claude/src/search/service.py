@@ -14,6 +14,7 @@ def search_tickets(
     date: datetime.date,
     time: datetime.time,
     crawler: ThsrSearchCrawler | None = None,
+    show_browser: bool = False,
 ) -> list[TrainSchedule]:
     """
     依站點代碼查詢車次
@@ -24,6 +25,8 @@ def search_tickets(
     date (datetime.date): 出發日期
     time (datetime.time): 出發時間
     crawler (ThsrSearchCrawler | None): 可注入的爬蟲
+    show_browser (bool): 是否以非 headless 顯示瀏覽器；
+        有注入 crawler 時忽略
 
     returns:
     list[TrainSchedule]: 車次清單
@@ -34,7 +37,9 @@ def search_tickets(
     """
     origin = get_station_name(origin_code)
     destination = get_station_name(destination_code)
-    active_crawler = crawler if crawler is not None else ThsrSearchCrawler()
+    active_crawler = crawler
+    if active_crawler is None:
+        active_crawler = ThsrSearchCrawler(show_browser=show_browser)
     html = active_crawler.fetch_timetable_html(
         origin, destination, date, time
     )

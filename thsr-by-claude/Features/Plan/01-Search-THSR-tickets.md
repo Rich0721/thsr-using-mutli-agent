@@ -31,11 +31,11 @@ Requirement Type: New Requirement (專案目前無 src/、tests/、main.py)
 | -------- | -------------- | --------- | ---------- | --------------------- | ---------------- | ---------------- |
 | TASK-001 | StationCatalog | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
 | TASK-002 | SearchInputValidator | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
-| TASK-003 | CLI Entry (main.py) | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
-| TASK-004 | ThsrSearchCrawler | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-003 | CLI Entry (main.py) | MODIFY | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-004 | ThsrSearchCrawler | MODIFY | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
 | TASK-005 | TimetableParser | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
 | TASK-006 | ResultTableRenderer | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
-| TASK-007 | SearchService | ADD | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
+| TASK-007 | SearchService | MODIFY | 2026-12-11 | DONE | 2026-12-11 | 2026-12-11 |
 
 ## IV. Technical Stack
 
@@ -112,6 +112,11 @@ Error Handling:
 - 成功: 輸出表格 (或「查無車次資訊」)，回傳 0
 - 檔尾 if __name__ == "__main__": sys.exit(main())
 Testing: mock SearchService；正常流程回傳 0 且參數正確；各類無效輸入回傳 2 且未呼叫 SearchService；SearchUnavailableError 回傳 1 並輸出指定訊息
+ISSUE-002 修改 (PM 決議方案 C):
+- build_parser 新增選用旗標 --show-browser (action="store_true", default=False, help: 以非 headless 顯示瀏覽器，便於除錯)
+- main 將 args.show_browser 以 keyword 傳給 search_tickets(..., show_browser=args.show_browser)
+- 不影響既有 4 個位置參數、驗證流程與 exit code
+- 新增測試: 未指定時 search_tickets 收到 show_browser=False；指定 --show-browser 時收到 True；--show-browser 搭配無效輸入仍回傳 2 且未呼叫 search_tickets
 ```
 
 ### TASK-004 ThsrSearchCrawler
@@ -123,17 +128,48 @@ Reuse: selenium WebDriverWait / expected_conditions
 Current Behavior: 不存在
 Expected Behavior: 開啟查詢頁，選擇出發站、到達站、日期、時間，送出查詢，等待結果區塊出現後回傳結果 HTML；結束時 quit driver
 Implementation: 建構子注入 driver factory (便於 mock)，預設 Chrome headless (ChromeOptions --headless=new)；URL、WAIT_TIMEOUT_SECONDS = 15、元素定位器集中為模組常數 (Q-005)
+  ISSUE-002 修改 (PM 決議方案 C):
+  - 新增模組常數 WINDOW_SIZE_ARGUMENT = "--window-size=1920,1080"、DESKTOP_USER_AGENT (一般桌面 Chrome UA 字串，不含 "HeadlessChrome")
+  - _create_chrome_driver(show_browser: bool = False):
+      show_browser=False: 加入 HEADLESS_ARGUMENT、WINDOW_SIZE_ARGUMENT、f"--user-agent={DESKTOP_USER_AGENT}"
+      show_browser=True: 不加 HEADLESS_ARGUMENT，加入 WINDOW_SIZE_ARGUMENT (UA 不覆寫)
+  - ThsrSearchCrawler.__init__(self, driver_factory=None, show_browser: bool = False)；未注入 driver_factory 時使用
+    functools.partial(_create_chrome_driver, show_browser=show_browser)；注入時 show_browser 不影響注入的 factory
+  - 1a 之後的查詢流程不變
   依 Features/Document/booking_html/search.html:
   1. driver.get(URL)；WebDriverWait 等待 #start-search 可點擊
+  1a. (ISSUE-001, PM 決議) Cookie 同意視窗處理: 以短等待 (COOKIE_DIALOG_WAIT_SECONDS = 5，模組常數) 偵測
+      .swal2-container 內的「我同意」按鈕 (.swal2-confirm) 是否可點擊；
+      - 出現: 點擊「我同意」，再以 WAIT_TIMEOUT_SECONDS 等待 .swal2-container 消失 (invisibility_of_element_located)
+      - 未出現 (短等待 TimeoutException): 視為正常，直接繼續後續步驟，不可拋錯
+      - 出現但點擊後逾時未消失: 包裝為 SearchUnavailableError
+      「我同意」為 SweetAlert2 標準確認鈕 .swal2-confirm (實機回報僅提供文字，實作時請以實機確認；若 class 不符，改以按鈕文字「我同意」定位並回報 Issue)。
+      不可點擊「不同意」(.swal2-cancel)。此為關閉阻擋視窗，不屬於「顯示更多資訊」按鈕
   2. Select(#typesofticket).select_by_value("tot-1") (單程，需求 V)
   3. Select(#select_location01).select_by_visible_text(出發站名)；Select(#select_location02) 同理
   4. #Departdate03、#outWardTime 為 datetimepicker 文字欄 (onkeydown 阻擋輸入)，以
      driver.execute_script("arguments[0].value = arguments[1];", el, value) 設值；日期 "YYYY/MM/DD"、時間 "HH:MM"
   5. 點擊 #start-search (送出查詢；非「顯示更多」按鈕)
   6. 等待 #search-loading 隱藏 (invisibility_of_element_located)，再回傳 driver.page_source
-  不點擊任何 .tr-row 或其他按鈕。
+  不點擊任何 .tr-row 或其他按鈕，包含結果區「較早」/「較晚」班次按鈕 (需求 IV: 只顯示瀏覽器已呈現資料)。
 Error Handling: TimeoutException / NoSuchElementException / WebDriverException 包裝為自訂 SearchUnavailableError；finally 確保 driver.quit()
-Testing: mock driver，驗證定位器操作順序、例外包裝、quit 必被呼叫
+Testing: mock driver，驗證定位器操作順序、例外包裝、quit 必被呼叫；另新增 (ISSUE-001):
+  - Cookie 視窗出現: 點擊 .swal2-confirm 且在選票種 (#typesofticket) 之前；等待視窗消失被呼叫
+  - Cookie 視窗未出現 (短等待逾時): 不拋例外，流程繼續並回傳 page_source
+  - 視窗點擊後未消失: 拋 SearchUnavailableError 且 driver.quit() 仍被呼叫
+  - 不得點擊 .swal2-cancel
+  新增 (ISSUE-002，patch webdriver.Chrome 驗證 options.arguments):
+  - _create_chrome_driver() 預設: 含 --headless=new、--window-size=1920,1080、--user-agent=DESKTOP_USER_AGENT
+  - _create_chrome_driver(show_browser=True): 不含 --headless=new，含 --window-size
+  - ThsrSearchCrawler(show_browser=True) 未注入 factory 時建立 driver 帶 show_browser=True；注入 factory 時使用注入者
+
+實機驗證步驟 (非單元測試，不進正式程式碼):
+  1. 診斷: 先以預設 headless 執行 python main.py -m search 2 10 <近期日期> 10:00；若逾時，以暫時性腳本
+     (放 scratch，不提交) 在逾時當下保存 driver.save_screenshot、driver.page_source 及
+     driver.execute_script("return navigator.userAgent")，記錄判斷結果 (被阻擋頁/版面/其他) 於 Issue。
+  2. 驗收: 實作 ISSUE-002 後，預設 headless (不加 --show-browser) 實機須取得至少 1 筆車次並以表格輸出，exit code 0。
+  3. 驗收: 加 --show-browser 實機可見瀏覽器且取得車次。
+  4. 若步驟 2 仍失敗: 保存步驟 1 診斷資料並建立 Issue 回報，不可自行把預設改為非 headless 或加入其他規避手段。
 ```
 
 ### TASK-005 TimetableParser
@@ -170,6 +206,10 @@ Reuse: TASK-001, TASK-004, TASK-005
 Expected Behavior: 代碼轉站名 -> crawler 取 HTML -> parser 解析 -> 回傳結果
 Error Handling: SearchUnavailableError 往上拋，由 main 輸出「無法取得查詢資料，請稍後再試」並回傳 1
 Testing: mock crawler 回傳 fixture HTML，驗證結果；crawler 拋例外時正確傳遞
+ISSUE-002 修改:
+- search_tickets 新增 keyword 參數 show_browser: bool = False (置於 crawler 之後)，docstring 同步
+- crawler 為 None 時建立 ThsrSearchCrawler(show_browser=show_browser)；有注入 crawler 時直接使用、忽略 show_browser
+- 新增測試: patch ThsrSearchCrawler，未注入時以 show_browser=True/False 建立；注入 crawler 時不建立新 crawler
 ```
 
 ## VI. Open Questions

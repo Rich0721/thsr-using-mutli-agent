@@ -40,6 +40,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("destination", help="目的地代碼 (1-11)")
     parser.add_argument("date", help="出發日期 YYYY/MM/DD")
     parser.add_argument("time", help="出發時間 HH:MM (MM 僅 00/30)")
+    parser.add_argument(
+        "--show-browser",
+        action="store_true",
+        default=False,
+        help="以非 headless 顯示瀏覽器，便於除錯",
+    )
     return parser
 
 
@@ -66,7 +72,11 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         schedules = search_tickets(
-            args.origin, args.destination, date, time
+            args.origin,
+            args.destination,
+            date,
+            time,
+            show_browser=args.show_browser,
         )
     except SearchUnavailableError:
         print(UNAVAILABLE_MESSAGE)

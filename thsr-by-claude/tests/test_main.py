@@ -27,9 +27,33 @@ class MainTest(unittest.TestCase):
             )
         self.assertEqual(code, 0)
         service.assert_called_once_with(
-            "2", "11", datetime.date(2026, 12, 31), datetime.time(8, 30)
+            "2",
+            "11",
+            datetime.date(2026, 12, 31),
+            datetime.time(8, 30),
+            show_browser=False,
         )
         self.assertIn("0603", out)
+
+    def test_show_browser_flag(self):
+        with mock.patch.object(
+            main, "search_tickets", return_value=[]
+        ) as service:
+            code, _, _ = run(
+                ["-m", "search", "2", "11", "2026/12/31", "08:30",
+                 "--show-browser"]
+            )
+        self.assertEqual(code, 0)
+        self.assertTrue(service.call_args.kwargs["show_browser"])
+
+    def test_show_browser_with_invalid_input(self):
+        with mock.patch.object(main, "search_tickets") as service:
+            code, _, _ = run(
+                ["-m", "search", "3", "3", "2026/12/31", "08:30",
+                 "--show-browser"]
+            )
+        self.assertEqual(code, 2)
+        service.assert_not_called()
 
     def test_empty_result(self):
         with mock.patch.object(main, "search_tickets", return_value=[]):
