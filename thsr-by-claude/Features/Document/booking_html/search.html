@@ -1,0 +1,2782 @@
+
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        function loadgtm(w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+
+                    new Date().getTime(), event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                    f.parentNode.insertBefore(j, f);
+
+        };
+        window.onload = function(){loadgtm(window, document,'script','dataLayer','GTM-KCZ6KF6');}
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8">
+    <meta name="theme-color" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="keywords" content="台灣高鐵,Taiwan High Speed Rail" />
+    <meta name="description" content="本頁面僅提供高鐵時刻表查詢南下/北上班次、單程/來回參考票價，實際票價優惠折扣仍需以購票系統為主。如欲訂位，請至台灣高鐵網路訂票系統進行線上訂位及付款。" />
+    <meta name="author" content="Taiwan High Speed Rail" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <link rel="canonical" href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c">
+    <title>時刻表與票價查詢 – 台灣高鐵</title>
+    <!-- Facebook META -->
+    <meta property="og:image" content="/event/og-image/logo_1200x400.jpg">
+    <meta property="og:title" content="時刻表與票價查詢 – 台灣高鐵" />
+    <meta property="og:description" content="本頁面僅提供高鐵時刻表查詢南下/北上班次、單程/來回參考票價，實際票價優惠折扣仍需以購票系統為主。如欲訂位，請至台灣高鐵網路訂票系統進行線上訂位及付款。" />
+    <meta property="og:url" content="https://www.thsrc.com.tw/articlecontent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" />
+    <meta property="og:site_name" content="台灣高鐵企業網站" />
+    <meta property="og:type" content="website" />
+    <!-- HTML5 Microdata -->
+    <meta itemprop="name" content="時刻表與票價查詢 – 台灣高鐵">
+    <meta itemprop="description" content="本頁面僅提供高鐵時刻表查詢南下/北上班次、單程/來回參考票價，實際票價優惠折扣仍需以購票系統為主。如欲訂位，請至台灣高鐵網路訂票系統進行線上訂位及付款。">
+    <meta itemprop="image" content="/event/og-image/logo_1200x400.jpg">
+    <!-- Favicon and touch icons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/Common/assets/img/logo/logo-144.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/Common/assets/img/logo/logo-114.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/Common/assets/img/logo/logo-72.png">
+    <link rel="apple-touch-icon-precomposed" href="/Common/assets/img/logo/logo-57.png">
+    <link rel="shortcut icon" href="/Common/assets/img/logo/favicon.ico">
+    <link rel="icon" href="/Common/assets/img/logo/favicon.ico" />
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" href="/Common/assets/plugins/bootstrap413/css/bootstrap.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Common/assets/plugins/bootstrap413/css/bootstrap.min.css"></noscript>
+    <link rel="preload" as="style" type="text/css" href="/Common/assets/css/plugins.min.css">
+    <link rel="stylesheet" type="text/css" href="/Common/assets/css/plugins.min.css">
+    <!-- THSR CSS -->
+    <link rel="stylesheet" href="/Event/thsr-style.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Event/thsr-style.css"></noscript>
+    <link rel="stylesheet" href="/Event/thsr-rwd.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Event/thsr-rwd.css"></noscript>
+    <!-- Style CSS -->
+    <link rel="preload" href="/Common/assets/css/kyart-style.min.css?version=20261112" as="style" onload="this.onload=null;this.rel='stylesheet';">
+    <noscript><link rel="stylesheet" href="/Common/assets/css/kyart-style.min.css?version=20261112"></noscript>
+    <link rel="stylesheet" type="text/css" href="/Common/assets/css/kyart-rwd.css?version=20261112">
+    <noscript><link rel="stylesheet" href="/Common/assets/css/hyt-menu-style.css?version=20261112"></noscript>
+    <link rel="preload" href="/Common/assets/css/hyt-menu-style.css?version=20261112" as="style" onload="this.onload=null;this.rel='stylesheet';">
+    <!--GDPR CSS-->
+    <link rel="stylesheet" href="/Content/gdpr.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Content/gdpr.css"></noscript>
+    <link rel="stylesheet" href="/Content/sweetalert2.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Content/sweetalert2.css"></noscript>
+    <link rel="preload" href="/Common/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet';">
+    <link rel="stylesheet" href="/Common/assets/css/fonts.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/Common/assets/css/fonts.css"></noscript>
+    <style>
+        .init-select {
+            margin: 0 !important;
+        }
+        .tr-td > span.orange {
+            display: block;
+            height: 0.8rem;
+            margin-top: -0.6rem;
+        }
+        .input-smalllabel.typesofticket {
+            visibility: hidden;
+        }
+
+        /*時刻表查詢Loading*/
+        .loading-container {
+            display: block;
+            margin: 39px auto;
+            width: 77px;
+        }
+
+        .loading-icon i {
+            width: 15px;
+            height: 15px;
+            display: inline-block;
+            border-radius: 50%;
+            background: rgba(219,79,9,0.69);
+        }
+
+        .loading-icon i:first-child {
+            opacity: 0;
+            animation: loading-icon-ani2 0.65s linear infinite;
+            -o-animation: loading-icon-ani2 0.65s linear infinite;
+            -ms-animation: loading-icon-ani2 0.65s linear infinite;
+            -webkit-animation: loading-icon-ani2 0.65s linear infinite;
+            -moz-animation: loading-icon-ani2 0.65s linear infinite;
+            transform: translate(-15px);
+            -o-transform: translate(-15px);
+            -ms-transform: translate(-15px);
+            -webkit-transform: translate(-15px);
+            -moz-transform: translate(-15px);
+        }
+
+        .loading-icon i:nth-child(2),
+        .loading-icon i:nth-child(3) {
+            animation: loading-icon-ani3 0.65s linear infinite;
+            -o-animation: loading-icon-ani3 0.65s linear infinite;
+            -ms-animation: loading-icon-ani3 0.65s linear infinite;
+            -webkit-animation: loading-icon-ani3 0.65s linear infinite;
+            -moz-animation: loading-icon-ani3 0.65s linear infinite;
+        }
+
+        .loading-icon i:last-child {
+            animation: loading-icon-ani1 0.65s linear infinite;
+            -o-animation: loading-icon-ani1 0.65s linear infinite;
+            -ms-animation: loading-icon-ani1 0.65s linear infinite;
+            -webkit-animation: loading-icon-ani1 0.65s linear infinite;
+            -moz-animation: loading-icon-ani1 0.65s linear infinite;
+        }
+
+        @keyframes loading-icon-ani1 {
+            100% {
+                transform: translate(31px);
+                opacity: 0;
+            }
+        }
+
+        @-o-keyframes loading-icon-ani1 {
+            100% {
+                -o-transform: translate(31px);
+                opacity: 0;
+            }
+        }
+
+        @-ms-keyframes loading-icon-ani1 {
+            100% {
+                -ms-transform: translate(31px);
+                opacity: 0;
+            }
+        }
+
+        @-webkit-keyframes loading-icon-ani1 {
+            100% {
+                -webkit-transform: translate(31px);
+                opacity: 0;
+            }
+        }
+
+        @-moz-keyframes loading-icon-ani1 {
+            100% {
+                -moz-transform: translate(31px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes loading-icon-ani2 {
+            100% {
+                transform: translate(15px);
+                opacity: 1;
+            }
+        }
+
+        @-o-keyframes loading-icon-ani2 {
+            100% {
+                -o-transform: translate(15px);
+                opacity: 1;
+            }
+        }
+
+        @-ms-keyframes loading-icon-ani2 {
+            100% {
+                -ms-transform: translate(15px);
+                opacity: 1;
+            }
+        }
+
+        @-webkit-keyframes loading-icon-ani2 {
+            100% {
+                -webkit-transform: translate(15px);
+                opacity: 1;
+            }
+        }
+
+        @-moz-keyframes loading-icon-ani2 {
+            100% {
+                -moz-transform: translate(15px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes loading-icon-ani3 {
+            100% {
+                transform: translate(15px);
+            }
+        }
+
+        @-o-keyframes loading-icon-ani3 {
+            100% {
+                -o-transform: translate(15px);
+            }
+        }
+
+        @-ms-keyframes loading-icon-ani3 {
+            100% {
+                -ms-transform: translate(15px);
+            }
+        }
+
+        @-webkit-keyframes loading-icon-ani3 {
+            100% {
+                -webkit-transform: translate(15px);
+            }
+        }
+
+        @-moz-keyframes loading-icon-ani3 {
+            100% {
+                -moz-transform: translate(15px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <a  tabindex='1' class="sr-only sr-only-focusable" href="#content" id="gotocenter" title="跳到主要內容">跳到主要內容</a>
+        <div>
+            <a  tabindex='1' accesskey="M" href="#header-menu" title="主選單區" id="header-menu">:::</a>
+        </div>
+    </div>
+    <!-- Google Tag Manager (noscript) -->
+
+    <noscript>
+        <style>
+            /*語系顯示*/
+            .dropdown-menu {
+                display: block;
+            }
+
+            /*網站導覽顯示*/
+            footer {
+                position: static;
+            }
+
+            .footer-sitemap .sitemap-toggle span:before {
+                /* content: "全部收合"; */
+            }
+
+            .sitemap-list {
+                max-height: none !important;
+                display: block !important;
+                padding: 0 !important;
+            }
+
+            .footer-sitemap .sitemap-toggle i {
+                transform: rotate(180deg);
+                padding-top: 3px;
+            }
+
+            .footer-sitemap .sitemap-list > li .lv3 {
+                height: auto;
+            }
+        </style>
+        <div style="color: red; text-align: right;position: fixed;z-index: 99999999;top: 0;left: 0;">
+            <p>您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態</p>
+        </div>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCZ6KF6"
+                height="0" width="0" style="display:none;visibility:hidden" title="導向google錯誤頁面"></iframe>
+    </noscript>
+
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="DevReleaseDate" hidden>2026/12/11 11:00:00</div>
+    <div id="DevVersion" hidden>20261112</div>
+    <div class="wrapper">
+        <header id="header">
+<div class="container">
+<div class="block-frame">
+<div class="row">
+<h1 class="header-logo"><a href="/" tabindex="2" title="回到高鐵首頁"><img alt="台灣高鐵企業網站" class="img-fluid" height="84" src="/Common/assets/img/logo/logo.svg" width="210"></a></h1>
+
+<div class="main-menu">
+<div class="menu-area-01 menu-area-setting justify-content-start">
+<ul class="setting-ul">
+	<li class="setting-lang-select no-border">
+	<div class="dropdown"><button aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle" data-toggle="dropdown" id="dropdownMenuButton" title="Language網站語言選擇" type="button"><span class="icon"><i class="kyicon-icon_worldwide1"></i></span>繁體中文</button>
+
+	<div aria-labelledby="dropdownMenuButton" class="dropdown-menu"><a class="dropdown-item" href="https://www.thsrc.com.tw" title="繁體中文網站">繁體中文</a> <a class="dropdown-item" href="https://en.thsrc.com.tw" title="English website">English</a> <a class="dropdown-item" href="https://jp.thsrc.com.tw" title="日本語 website">日本語</a><a class="dropdown-item" href="https://ko.thsrc.com.tw" tabindex="1" title="한국어website">한국어</a></div>
+	</div>
+	</li>
+	<li id="website-search"><a aria-label="搜尋" href="" id="web-srh-toggle" title="搜尋"> <span class="icon search"> <i accesskey="S" class="kyicon-icon_search" aria-hidden="true"></i> </span> </a>
+	<div class="search-input animated fast"><input class="form-control" id="websearch-input" title="websearch-input" type="text" value=""> <label for="websearch-input"><button aria-label="關鍵字搜尋" id="start-websrh" title="關鍵字搜尋" type="button"><i class="kyicon-search1" aria-hidden="true"></i></button> </label><button aria-label="關閉" id="close-websrh" title="關閉" type="button"><i class="kyicon-close" aria-hidden="true"></i></button></div>
+	</li>
+	<li class="setting-font-size no-border"><button class="btn-font-size small selected" id="normalsize" title="一般字體" type="button">A</button><button class="btn-font-size large" id="bigsize" title="放大字體" type="button">A</button></li>
+</ul>
+</div>
+
+<div class="menu-area-service"> <section class="fixed-service"><div class="thsr-h5 h5 title">熱門服務</div><ul class="fservice-list"><li><a href="https://irs.thsrc.com.tw/IMINT/?locale=tw" id="aIRS" target="_blank" title="網路訂票[另開新視窗]"><div class="icon"><img src="/event/PopularServices/service_24hrs.svg" alt="24小時" width="58" height="27"></div><p class="mb-0">網路訂票</p></a></li><li><a href="https://tgo.thsrc.com.tw" id="aTGO" target="_blank" title="會員專區[另開新視窗]"><div class="icon"><img src="/event/PopularServices/service_tgologo.svg" alt="TGo會員" width="58" height="27"></div><p class="mb-0">會員專區</p></a></li><li><a href="https://aics.thsrc.com.tw/ChatWeb/chat " id="aService" target="_blank" title="數位客服[另開新視窗]"><div class="icon"><img src=" /event/popular_services/service_customer.svg" alt="AICS" width="58" height="27"></div><p class="mb-0">數位客服</p></a></li></ul></section></div>
+
+<div class="main-menu-frame"><ul class='menu-lv1'>
+<h5 class="menu-lv1-label m_info_subtitle">選單</h5>
+<li class='menu-main-lv1'>
+<a tabindex='2' class='menulv1-title' title='購票資訊'>購票資訊</a><div class='menu-lv2'>
+                                                                                  
+                    <div class="menu-breadcrumb">
+                        <span class="backToMenu">
+                            <i class="kyicon-keyboard_arrow_left"></i>
+                            購票資訊
+                        </span>
+                    </div>
+                                                                <div class='container d-flex mt-0 menu-ad-active'>
+
+                                        <div class="menu-advertise">
+                                            <style type="text/css">#menu_ad {
+    width: 200px;
+    margin-top: 0px;
+    padding:0px;
+}
+.menu_ad_link{
+    display: block;
+    width: 90%;min-width: 120px;
+    border: 1px solid #CCC;
+    padding: 10px 10px 8px 0px;
+    margin:0px 10px 10px 0px;
+    text-align: center;
+    color: #333;
+    border-radius:5px; box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+}
+.menu_ad_link:hover{border-color:#ca4f0f;}
+a.menu_ad_link>img {
+    height: 30px;
+    vertical-align: middle;position: relative;
+    top: -2px;
+}
+
+@media (max-width: 1199px){
+#menu_ad {width:240px;margin-bottom:-30px;margin-top: -10px;}
+.menu_ad_link{border-left: 1px solid #CCC!important;
+    padding:10px 10px 8px 0px!important;}
+header .main-menu .main-menu-frame ul a{font-size: 1.125rem!important;}
+}
+</style>
+<div id="menu_ad"><a class="menu_ad_link" href="https://irs.thsrc.com.tw/IMINT/" onclick="gtag('event', 'Click', {'event_category':'MainMenuAd_網路訂票系統','event_label':'[主選單廣告][網路訂票系統]'})" tabindex="2" target="_blank" title="前往購買高鐵車票[另開新視窗]"><img alt="24小時" src="https://www.thsrc.com.tw/event/PopularServices/service_24hrs.svg" style="transform: scale(0.85);right: -4px;" />網路訂票系統</a> <a class="menu_ad_link" href="https://aics.thsrc.com.tw/ChatWeb/chat?initMessage=輪椅座訂位" onclick="gtag('event', 'Click', {'event_category':'MainMenuAd_輪椅座訂位','event_label':'[主選單廣告][輪椅座訂位]'})" tabindex="2" target="_blank" title="前往高鐵輪椅座位訂位[另開新視窗]"><img alt="" aria-hidden="true" src="https://www.thsrc.com.tw/event/assets/img/wheelchair_32x32.svg" style="transform: scale(0.8);" />輪椅座訂位</a></div>
+
+                                        </div>
+<ul class='menu-content w-100'>
+<li class=''>
+<div class='thsr-h5 h5 title'>票種說明</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/caa6fac8-b875-4ad6-b1e6-96c2902d12a6' target='_self' title='票價產品一覽表' onclick="gtag('event', 'Click', {'event_category':'MainMenu_票價產品一覽表','event_label':'[主選單][票價產品一覽表]' })">票價產品一覽表</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/7039d17d-1463-4c14-ad93-4d491dedcad5' target='_self' title='早鳥優惠' onclick="gtag('event', 'Click', {'event_category':'MainMenu_早鳥優惠','event_label':'[主選單][早鳥優惠]' })">早鳥優惠</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/566d6bff-4427-461d-8b88-b6c4868f75c9' target='_self' title='信用卡優惠' onclick="gtag('event', 'Click', {'event_category':'MainMenu_信用卡優惠','event_label':'[主選單][信用卡優惠]' })">信用卡優惠</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/530e869c-479d-441a-a4b4-61a8166827e9' target='_self' title='大學生優惠' onclick="gtag('event', 'Click', {'event_category':'MainMenu_大學生優惠','event_label':'[主選單][大學生優惠]' })">大學生優惠</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/fe34c4a1-d274-48ae-bcbe-f8eff4c2faf3' target='_self' title='定期票優惠' onclick="gtag('event', 'Click', {'event_category':'MainMenu_定期票優惠','event_label':'[主選單][定期票優惠]' })">定期票優惠</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>如何購票</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/dea241a9-fe69-4e9d-b9a5-6caed6e486d6' target='_self' title='網路訂票' onclick="gtag('event', 'Click', {'event_category':'MainMenu_網路訂票','event_label':'[主選單][網路訂票]' })">網路訂票</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/4d262503-84bc-4963-a58e-4ca1a6453ad3' target='_self' title='T-EX 行動購票 App' onclick="gtag('event', 'Click', {'event_category':'MainMenu_T-EX 行動購票 App','event_label':'[主選單][T-EX 行動購票 App]' })">T-EX 行動購票 App</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/baba745a-d802-440c-b762-3eef37b96b60' target='_self' title='便利商店購票' onclick="gtag('event', 'Click', {'event_category':'MainMenu_便利商店購票','event_label':'[主選單][便利商店購票]' })">便利商店購票</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/6be4173c-91dc-4d06-ae3e-a19de420a237' target='_self' title='自動售票機購票' onclick="gtag('event', 'Click', {'event_category':'MainMenu_自動售票機購票','event_label':'[主選單][自動售票機購票]' })">自動售票機購票</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/43d5e5e2-3777-46b9-bc8f-8b5b579b50ed' target='_self' title='車站窗口購票' onclick="gtag('event', 'Click', {'event_category':'MainMenu_車站窗口購票','event_label':'[主選單][車站窗口購票]' })">車站窗口購票</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/27bf64ed-5a99-4c0f-9021-dbe609998cdb' target='_self' title='悠遊聯名卡乘車' onclick="gtag('event', 'Click', {'event_category':'MainMenu_悠遊聯名卡乘車','event_label':'[主選單][悠遊聯名卡乘車]' })">悠遊聯名卡乘車</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/ef3cff71-345c-4768-8d79-fdb75c956bbe' target='_self' title='一卡通聯名卡乘車' onclick="gtag('event', 'Click', {'event_category':'MainMenu_一卡通聯名卡乘車','event_label':'[主選單][一卡通聯名卡乘車]' })">一卡通聯名卡乘車</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/dba4ecd0-5ef0-45d2-aa64-bcecdf7d5fde' target='_self' title='無障礙服務' onclick="gtag('event', 'Click', {'event_category':'MainMenu_無障礙服務','event_label':'[主選單][無障礙服務]' })">無障礙服務</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/d4b49835-e43b-4be8-bc4d-0a1fe74143ff' target='_self' title='對號座訂位開放時程' onclick="gtag('event', 'Click', {'event_category':'MainMenu_對號座訂位開放時程','event_label':'[主選單][對號座訂位開放時程]' })">對號座訂位開放時程</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>快速查詢</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c' target='_self' title='時刻表與票價查詢' onclick="gtag('event', 'Click', {'event_category':'MainMenu_時刻表與票價查詢','event_label':'[主選單][時刻表與票價查詢]' })">時刻表與票價查詢</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/60dbfb79-ac20-4280-8ffb-b09e7c94f043' target='_self' title='疏運日程表' onclick="gtag('event', 'Click', {'event_category':'MainMenu_疏運日程表','event_label':'[主選單][疏運日程表]' })">疏運日程表</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/89c627b2-e4a4-4b6b-9c9b-150197fdc1db' target='_self' title='疏運期間對號座銷售資訊' onclick="gtag('event', 'Click', {'event_category':'MainMenu_疏運期間對號座銷售資訊','event_label':'[主選單][疏運期間對號座銷售資訊]' })">疏運期間對號座銷售資訊</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>交易搭乘紀錄/票券</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='https://ptis.thsrc.com.tw/ptis/' title='各式票證交易/搭乘紀錄查詢系統[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_各式票證交易/搭乘紀錄查詢系統','event_label':'[主選單][各式票證交易/搭乘紀錄查詢系統]' })">各式票證交易/搭乘紀錄查詢系統</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>相關資訊</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/7de57796-db08-4d94-b183-bd62618859db?breadcrumbs=da8bb2bd-a668-4c31-a2f7-ea2bb1ae0203' target='_self' title='旅客運送相關法規' onclick="gtag('event', 'Click', {'event_category':'MainMenu_旅客運送相關法規','event_label':'[主選單][旅客運送相關法規]' })">旅客運送相關法規</a>
+</li>
+</ul>
+</li>
+</ul>
+ </div>
+                                                                  
+                    <div class="menu-backTo">
+                        <div class="col-input col-6 backToMenu">
+                            <span class="btn btn-darkgray btn-sharp btn-full btn-1220"
+                                title="回主選單">
+                                回主選單
+                            </span>
+                        </div>
+                    </div>
+                                        </div>
+</li>
+<li class='menu-main-lv1'>
+<a tabindex='2' class='menulv1-title' title='乘車指南'>乘車指南</a><div class='menu-lv2'>
+                                                                                  
+                    <div class="menu-breadcrumb">
+                        <span class="backToMenu">
+                            <i class="kyicon-keyboard_arrow_left"></i>
+                            乘車指南
+                        </span>
+                    </div>
+                                                                <div class='container d-flex mt-0 '>
+<ul class='menu-content w-100'>
+<li class=''>
+<div class='thsr-h5 h5 title'>車站資訊</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/2f940836-cedc-41ef-8e28-c2336ac8fe68' target='_self' title='南港站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_南港站','event_label':'[主選單][南港站]' })">南港站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/977abb69-413a-4ccf-a109-0272c24fd490' target='_self' title='台北站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台北站','event_label':'[主選單][台北站]' })">台北站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/e6e26e66-7dc1-458f-b2f3-71ce65fdc95f' target='_self' title='板橋站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_板橋站','event_label':'[主選單][板橋站]' })">板橋站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/fbd828d8-b1da-4b06-a3bd-680cdca4d2cd' target='_self' title='桃園站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_桃園站','event_label':'[主選單][桃園站]' })">桃園站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/a7a04c89-900b-4798-95a3-c01c455622f4' target='_self' title='新竹站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_新竹站','event_label':'[主選單][新竹站]' })">新竹站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/e8fc2123-2aaf-46ff-ad79-51d4002a1ef3' target='_self' title='苗栗站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_苗栗站','event_label':'[主選單][苗栗站]' })">苗栗站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/3301e395-46b8-47aa-aa37-139e15708779' target='_self' title='台中站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台中站','event_label':'[主選單][台中站]' })">台中站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/38b8c40b-aef0-4d66-b257-da96ec51620e' target='_self' title='彰化站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_彰化站','event_label':'[主選單][彰化站]' })">彰化站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/5f4c7bb0-c676-4e39-8d3c-f12fc188ee5f' target='_self' title='雲林站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_雲林站','event_label':'[主選單][雲林站]' })">雲林站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/60831846-f0e4-47f6-9b5b-46323ebdcef7' target='_self' title='嘉義站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_嘉義站','event_label':'[主選單][嘉義站]' })">嘉義站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/9c5ac6ca-ec89-48f8-aab0-41b738cb1814' target='_self' title='台南站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台南站','event_label':'[主選單][台南站]' })">台南站</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/f2519629-5973-4d08-913b-479cce78a356' target='_self' title='左營站' onclick="gtag('event', 'Click', {'event_category':'MainMenu_左營站','event_label':'[主選單][左營站]' })">左營站</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>轉乘服務</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/99e64de4-a5eb-4081-ad3c-c3596b4f307f' target='_self' title='轉乘服務總覽' onclick="gtag('event', 'Click', {'event_category':'MainMenu_轉乘服務總覽','event_label':'[主選單][轉乘服務總覽]' })">轉乘服務總覽</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>服務與設施</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/9915abee-dc70-4ba3-9f6d-c425873c3475' target='_self' title='服務與設施總覽' onclick="gtag('event', 'Click', {'event_category':'MainMenu_服務與設施總覽','event_label':'[主選單][服務與設施總覽]' })">服務與設施總覽</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://www.thsrc.com.tw/ArticleContent/dba4ecd0-5ef0-45d2-aa64-bcecdf7d5fde#accessibility' title='無障礙服務' target='_self' onclick="gtag('event', 'Click', {'event_category':'MainMenu_無障礙服務','event_label':'[主選單][無障礙服務]' })">無障礙服務</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/52ffe06e-3e38-4352-8170-93a768905dbd' target='_self' title='車廂設施' onclick="gtag('event', 'Click', {'event_category':'MainMenu_車廂設施','event_label':'[主選單][車廂設施]' })">車廂設施</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/feb91116-8a73-46b7-a6b7-f115a3137ccf' target='_self' title='車廂服務' onclick="gtag('event', 'Click', {'event_category':'MainMenu_車廂服務','event_label':'[主選單][車廂服務]' })">車廂服務</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/4f77e9e6-f337-4af4-8f60-fbd6054e608f' target='_self' title='驗票閘門及通關' onclick="gtag('event', 'Click', {'event_category':'MainMenu_驗票閘門及通關','event_label':'[主選單][驗票閘門及通關]' })">驗票閘門及通關</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/55ec2deb-342e-4bac-bb0c-02fecfae7273' target='_self' title='列車販售' onclick="gtag('event', 'Click', {'event_category':'MainMenu_列車販售','event_label':'[主選單][列車販售]' })">列車販售</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://grpmeal.thsrc.com.tw' title='團體訂便當[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_團體訂便當','event_label':'[主選單][團體訂便當]' })">團體訂便當</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/2cc958af-c283-4efa-b6e6-22bb84ac5bab' target='_self' title='TLife 車上刊物' onclick="gtag('event', 'Click', {'event_category':'MainMenu_TLife 車上刊物','event_label':'[主選單][TLife 車上刊物]' })">TLife 車上刊物</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://www.thsrc.com.tw/ArticleContent/c16dcbbe-00f8-42cb-a3c8-c58f7eb83cac' title='台灣高鐵 App' target='_self' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台灣高鐵 App','event_label':'[主選單][台灣高鐵 App]' })">台灣高鐵 App</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/347fa4fb-479d-4a90-b5aa-e0ba9b22ed41' target='_self' title='多功能會議室' onclick="gtag('event', 'Click', {'event_category':'MainMenu_多功能會議室','event_label':'[主選單][多功能會議室]' })">多功能會議室</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>高鐵選品</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/87235918-09b8-45ff-a3d6-eedeaac294fe?breadcrumbs=fc3ddf90-4a8a-45c0-a9b8-b0c64f351957' target='_self' title='紀念商品' onclick="gtag('event', 'Click', {'event_category':'MainMenu_紀念商品','event_label':'[主選單][紀念商品]' })">紀念商品</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/66859aa5-8520-4798-b11d-04ddd8902165' target='_self' title='高鐵700T列車模型' onclick="gtag('event', 'Click', {'event_category':'MainMenu_高鐵700T列車模型','event_label':'[主選單][高鐵700T列車模型]' })">高鐵700T列車模型</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>乘車安全</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/c690cfa7-597a-4f27-917e-00ca68de01e7' target='_self' title='災害預防' onclick="gtag('event', 'Click', {'event_category':'MainMenu_災害預防','event_label':'[主選單][災害預防]' })">災害預防</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/33741541-0f76-4397-a3f7-44367240a344' target='_self' title='列車安全' onclick="gtag('event', 'Click', {'event_category':'MainMenu_列車安全','event_label':'[主選單][列車安全]' })">列車安全</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/e956317d-92bf-47fd-b2a8-87ca4173da1a' target='_self' title='車站安全' onclick="gtag('event', 'Click', {'event_category':'MainMenu_車站安全','event_label':'[主選單][車站安全]' })">車站安全</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/69240266-e341-490d-bed8-f495280731d6' target='_self' title='路線安全' onclick="gtag('event', 'Click', {'event_category':'MainMenu_路線安全','event_label':'[主選單][路線安全]' })">路線安全</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>注意事項</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/2f73bfbb-d9bb-400e-b806-f6c5ba539368' target='_self' title='乘車須知' onclick="gtag('event', 'Click', {'event_category':'MainMenu_乘車須知','event_label':'[主選單][乘車須知]' })">乘車須知</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://www.thsrc.com.tw/ArticleContent/57f4a958-ce01-4c86-a69a-dcf1da0aab77' title='嚴重特殊傳染性肺炎(COVID-19) 防疫專區' target='_self' onclick="gtag('event', 'Click', {'event_category':'MainMenu_嚴重特殊傳染性肺炎(COVID-19) 防疫專區','event_label':'[主選單][嚴重特殊傳染性肺炎(COVID-19) 防疫專區]' })">嚴重特殊傳染性肺炎(COVID-19) 防疫專區</a>
+</li>
+</ul>
+</li>
+</ul>
+ </div>
+                                                                  
+                    <div class="menu-backTo">
+                        <div class="col-input col-6 backToMenu">
+                            <span class="btn btn-darkgray btn-sharp btn-full btn-1220"
+                                title="回主選單">
+                                回主選單
+                            </span>
+                        </div>
+                    </div>
+                                        </div>
+</li>
+<li class='menu-main-lv1'>
+<a tabindex='2' class='menulv1-title' title='搭高鐵・遊台灣'>搭高鐵・遊台灣</a><div class='menu-lv2'>
+                                                                                  
+                    <div class="menu-breadcrumb">
+                        <span class="backToMenu">
+                            <i class="kyicon-keyboard_arrow_left"></i>
+                            搭高鐵・遊台灣
+                        </span>
+                    </div>
+                                                                <div class='container d-flex mt-0 menu-ad-active'>
+
+                                        <div class="menu-advertise">
+                                            <style type="text/css">#menu_ad {
+    width: 200px;
+    margin-top: 0px;
+    padding:0px;
+}
+.menu_ad_link{
+    display: block;
+    width: 90%;min-width: 120px;
+    border: 1px solid #CCC;
+    padding: 10px 10px 8px 0px;
+    margin:0px 10px 10px 0px;
+    text-align: center;
+    color: #333;
+    border-radius:5px; box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+}
+.menu_ad_link:hover{border-color:#ca4f0f;}
+.menu_ad_link.menu_img_gray {filter: grayscale(1);}
+.menu_ad_link.menu_img_gray:hover {filter: unset;}
+a.menu_ad_link>img {
+    height: 30px;
+    vertical-align: middle;position: relative;
+    top: -2px;
+    margin-right: 3px;
+}
+@media (max-width: 1199px){
+#menu_ad {width:240px;margin-bottom:-30px;margin-top: -10px;}
+.menu_ad_link{border-left: 1px solid #CCC!important;
+    padding:10px 10px 8px 0px!important;}
+header .main-menu .main-menu-frame ul a{font-size: 1.125rem!important;}
+}
+</style><div id="menu_ad"><a class="menu_ad_link menu_img_gray" href="https://www.thsrc.com.tw/ArticleContent/d986e0ae-fcbd-4957-a9af-5ee3b335495c" onclick="gtag('event', 'Click', {'event_category':'MainMenuAd_旅遊商品總覽','event_label':'[主選單廣告][旅遊商品總覽]'})" tabindex="2" target="_blank" title="旅遊商品總覽[另開新視窗]"><img alt="luggage" src="https://www.thsrc.com.tw/event/springpromo/luggage_orange.png" style="transform: scale(0.85);">搭高鐵•遊台灣</a><a class="menu_ad_link menu_img_gray" href="https://www.thsrc.com.tw/event/travel/slowtravel/index.html" onclick="gtag('event', 'Click', {'event_category':'MainMenuAd_旅遊商品總覽','event_label':'[主選單廣告][慢遊苗彰雲]'})" style="padding:12px 5px;" tabindex="2" target="_blank" title="搭高鐵•慢遊苗彰雲商品總覽[另開新視窗]">搭高鐵•慢遊苗彰雲</a></div>
+                                        </div>
+<ul class='menu-content w-100'>
+<li class=''>
+<div class='thsr-h5 h5 title'>高鐵假期</div></li>
+<li class=''>
+<div class='thsr-h5 h5 title'>飯店聯票</div></li>
+<li class=''>
+<div class='thsr-h5 h5 title'>國旅聯票</div></li>
+<li class=''>
+<div class='thsr-h5 h5 title'>航空聯票</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/9af315f4-9750-400a-84a3-30cd1f7e1d4b?breadcrumbs=8ed79df8-7403-4ac7-a4dc-30d3760b216f' target='_self' title='高鐵＋機票' onclick="gtag('event', 'Click', {'event_category':'MainMenu_高鐵＋機票','event_label':'[主選單][高鐵＋機票]' })">高鐵＋機票</a>
+</li>
+</ul>
+</li>
+</ul>
+ </div>
+                                                                  
+                    <div class="menu-backTo">
+                        <div class="col-input col-6 backToMenu">
+                            <span class="btn btn-darkgray btn-sharp btn-full btn-1220"
+                                title="回主選單">
+                                回主選單
+                            </span>
+                        </div>
+                    </div>
+                                        </div>
+</li>
+<li class='menu-main-lv1'>
+<a tabindex='2' class='menulv1-title' title='關於高鐵'>關於高鐵</a><div class='menu-lv2'>
+                                                                                  
+                    <div class="menu-breadcrumb">
+                        <span class="backToMenu">
+                            <i class="kyicon-keyboard_arrow_left"></i>
+                            關於高鐵
+                        </span>
+                    </div>
+                                                                <div class='container d-flex mt-0 '>
+<ul class='menu-content w-100'>
+<li class=''>
+<div class='thsr-h5 h5 title'>企業資訊</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/605d1cb2-2d98-4d73-9586-7e8363ee44e3' target='_self' title='企業識別' onclick="gtag('event', 'Click', {'event_category':'MainMenu_企業識別','event_label':'[主選單][企業識別]' })">企業識別</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/34d8a763-9a98-4478-919c-6b88d07fecaa' target='_self' title='環保支出與工安資訊' onclick="gtag('event', 'Click', {'event_category':'MainMenu_環保支出與工安資訊','event_label':'[主選單][環保支出與工安資訊]' })">環保支出與工安資訊</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/5a1f4c72-b564-4706-bcdd-efbda93c3d93' target='_self' title='高速鐵路運輸服務碳足跡' onclick="gtag('event', 'Click', {'event_category':'MainMenu_高速鐵路運輸服務碳足跡','event_label':'[主選單][高速鐵路運輸服務碳足跡]' })">高速鐵路運輸服務碳足跡</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://www.thsrc.com.tw/event/Governance/THSRC_Introduction.pdf' title='台灣高鐵簡介[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台灣高鐵簡介','event_label':'[主選單][台灣高鐵簡介]' })">台灣高鐵簡介</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>政策法規</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/291d80fe-080f-4442-90d0-9a9b82f119e5' target='_self' title='線上購票交易注意事項' onclick="gtag('event', 'Click', {'event_category':'MainMenu_線上購票交易注意事項','event_label':'[主選單][線上購票交易注意事項]' })">線上購票交易注意事項</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/d1fa3bcb-a016-47e2-88c6-7b7cbed00ed5' target='_self' title='個人資料保護專區' onclick="gtag('event', 'Click', {'event_category':'MainMenu_個人資料保護專區','event_label':'[主選單][個人資料保護專區]' })">個人資料保護專區</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/7de57796-db08-4d94-b183-bd62618859db?breadcrumbs=20edf2ae-6704-407a-90d6-bac1d494874b' target='_self' title='旅客運送相關法規' onclick="gtag('event', 'Click', {'event_category':'MainMenu_旅客運送相關法規','event_label':'[主選單][旅客運送相關法規]' })">旅客運送相關法規</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/766ccfd7-089d-4619-9374-90e3ff84ebbe' target='_self' title='安全衛生政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_安全衛生政策','event_label':'[主選單][安全衛生政策]' })">安全衛生政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/6e4411e2-0ebe-4cec-9bda-982a5fd8da75' target='_self' title='資訊安全政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_資訊安全政策','event_label':'[主選單][資訊安全政策]' })">資訊安全政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/dc9df5f7-19fc-4402-84ec-d26352969c72' target='_self' title='公司品質政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_公司品質政策','event_label':'[主選單][公司品質政策]' })">公司品質政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/65de7ca9-4c3a-4f94-bb69-70227473ea1f' target='_self' title='環境政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_環境政策','event_label':'[主選單][環境政策]' })">環境政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/0bea2078-76c7-4dd0-b243-2f027b5f2429' target='_self' title='人權政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_人權政策','event_label':'[主選單][人權政策]' })">人權政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/45df6e2c-eacc-453e-a521-938b3f2b8c50' target='_self' title='風險管理政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_風險管理政策','event_label':'[主選單][風險管理政策]' })">風險管理政策</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/63742de2-289d-4ee6-aac3-d9a375f938b1' target='_self' title='供應鏈管理政策' onclick="gtag('event', 'Click', {'event_category':'MainMenu_供應鏈管理政策','event_label':'[主選單][供應鏈管理政策]' })">供應鏈管理政策</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>合作夥伴</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/4efcd63f-6d07-4363-8a52-26a4a4f462cb' target='_self' title='業務申辦' onclick="gtag('event', 'Click', {'event_category':'MainMenu_業務申辦','event_label':'[主選單][業務申辦]' })">業務申辦</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/8678fe70-6262-461d-889d-262a05441164' target='_self' title='廠商安全訓練' onclick="gtag('event', 'Click', {'event_category':'MainMenu_廠商安全訓練','event_label':'[主選單][廠商安全訓練]' })">廠商安全訓練</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://csh.thsrc.com.tw/manager/Login/sup' title='承攬商職安衛管理系統[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_承攬商職安衛管理系統','event_label':'[主選單][承攬商職安衛管理系統]' })">承攬商職安衛管理系統</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>相關活動</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/b718efb0-f9ff-49d3-9961-6a4d58982d8e' target='_self' title='台灣高鐵藝術計畫' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台灣高鐵藝術計畫','event_label':'[主選單][台灣高鐵藝術計畫]' })">台灣高鐵藝術計畫</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://tdiscovery.thsrc.com.tw' title='台灣高鐵探索館[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台灣高鐵探索館','event_label':'[主選單][台灣高鐵探索館]' })">台灣高鐵探索館</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/d9eee6e4-3bc9-4c1b-8e5c-f471fd0b7539' target='_self' title='「藝」起來高鐵' onclick="gtag('event', 'Click', {'event_category':'MainMenu_「藝」起來高鐵','event_label':'[主選單][「藝」起來高鐵]' })">「藝」起來高鐵</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://tcamp.thsrc.com.tw/' title='台灣高鐵營隊活動[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_台灣高鐵營隊活動','event_label':'[主選單][台灣高鐵營隊活動]' })">台灣高鐵營隊活動</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>加入高鐵</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/91918831-5417-459a-9774-312f31a66ca2' target='_self' title='幸福高鐵' onclick="gtag('event', 'Click', {'event_category':'MainMenu_幸福高鐵','event_label':'[主選單][幸福高鐵]' })">幸福高鐵</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/923049a0-10dd-4c2f-927b-66e470c9c16e' target='_self' title='甄選流程' onclick="gtag('event', 'Click', {'event_category':'MainMenu_甄選流程','event_label':'[主選單][甄選流程]' })">甄選流程</a>
+</li>
+<li class=''>
+<a tabindex='2' href='https://ehrweb.104.com.tw/job.do?uno=16446274' title='我要應徵[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_我要應徵','event_label':'[主選單][我要應徵]' })">我要應徵</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>招標資訊</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='https://pms.thsrc.com.tw' title='高鐵採購網[另開新視窗]' target='_blank' onclick="gtag('event', 'Click', {'event_category':'MainMenu_高鐵採購網','event_label':'[主選單][高鐵採購網]' })">高鐵採購網</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/0ad185aa-1f31-4954-b9f4-5bfec86f0305?breadcrumbs=7b61ec8b-76a3-4247-9c0c-a530f79c38ef' target='_self' title='專案採購' onclick="gtag('event', 'Click', {'event_category':'MainMenu_專案採購','event_label':'[主選單][專案採購]' })">專案採購</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>台灣軌道工業本土化</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/6fea78e0-fb14-4e81-9868-debf20865896' target='_self' title='品項清單與提問' onclick="gtag('event', 'Click', {'event_category':'MainMenu_品項清單與提問','event_label':'[主選單][品項清單與提問]' })">品項清單與提問</a>
+</li>
+</ul>
+</li>
+<li class=''>
+<div class='thsr-h5 h5 title'>最新公告</div> <ul class='menu-lv3'>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/6f0648a4-2e78-4a57-b669-44acd8e2daea' target='_self' title='最新消息' onclick="gtag('event', 'Click', {'event_category':'MainMenu_最新消息','event_label':'[主選單][最新消息]' })">最新消息</a>
+</li>
+<li class=''>
+<a tabindex='2' href='/ArticleContent/3ec1c04f-d3de-45b1-becc-cba412d55123' target='_self' title='列車運行狀況' onclick="gtag('event', 'Click', {'event_category':'MainMenu_列車運行狀況','event_label':'[主選單][列車運行狀況]' })">列車運行狀況</a>
+</li>
+</ul>
+</li>
+</ul>
+ </div>
+                                                                  
+                    <div class="menu-backTo">
+                        <div class="col-input col-6 backToMenu">
+                            <span class="btn btn-darkgray btn-sharp btn-full btn-1220"
+                                title="回主選單">
+                                回主選單
+                            </span>
+                        </div>
+                    </div>
+                                        </div>
+</li>
+</ul>
+ </div>
+
+<div class="header-sub-block main-top-link">
+<div class="container position-relative">
+<div class="menu-area-02"><ul><li class='menu-sitemap no-border'><a tabindex='1' href='/ArticleContent/401504ae-c7e8-41aa-b104-795e474f8448' target='_blank' title='網站導覽[另開新視窗]'>網站導覽</a></li><li class='menu-main-lv1'><a tabindex='1' href='https://corp.thsrc.com.tw/corp/9edfd684-60e2-4661-bf9e-bbbe1110b8b2' title='企業永續發展[另開新視窗]' target='_blank'>企業永續發展</a></li><li class='menu-main-lv1'><a tabindex='1' href='https://corp.thsrc.com.tw/corp/deb169e5-ddb4-4e14-a014-8b0a5d31162f' title='投資人關係[另開新視窗]' target='_blank'>投資人關係</a></li><li class='menu-main-lv1'><a tabindex='1' href='https://corp.thsrc.com.tw/corp/00a08d00-5f55-47f6-bc44-49019b97e722' title='公司治理[另開新視窗]' target='_blank'>公司治理</a></li> <li class="setting-font-size no-border">
+                                                <button type="button" title="一般字體" id="normalsize" tabindex="1"
+                                                    class="btn-font-size small selected">
+                                                    A
+                                                </button>
+                                                <button type="button" title="放大字體" id="bigsize" tabindex="1"
+                                                    class="btn-font-size large">
+                                                    A
+                                                </button>
+                                            </li>
+                                     <li class="no-border setting-lang-select">
+                                                <div class="dropdown">
+                                                             <button tabindex="1" aria-expanded="false" aria-haspopup="true"
+                                                        class="btn dropdown-toggle" data-toggle="dropdown"
+                                                        id="dropdownMenuButton" title="Language網站語言選擇"
+                                                        type="button"><span class="icon"><i
+                                                        class="kyicon-icon_worldwide1"></i></span>繁體中文</button>
+
+                                                    <div aria-labelledby="dropdownMenuButton" class="dropdown-menu">
+                                                        <a class="dropdown-item" href="https://www.thsrc.com.tw" title="繁體中文網站" tabindex="1">繁體中文</a><a class="dropdown-item" href="https://en.thsrc.com.tw" title="English website" tabindex="1">English</a> <a class="dropdown-item" href="https://jp.thsrc.com.tw" title="日本語 website" tabindex="1">日本語</a><a class="dropdown-item" href="https://ko.thsrc.com.tw" title="한국어 website" tabindex="1">한국어</a>
+                                                    </div>
+                                                </div>
+                                            </li></ul> </div>
+</div>
+</div>
+</div>
+
+<div class="xs-menu-toggle" id="xs-menu-toggle"><i class="kyicon-icon_navtoggle"></i></div>
+
+<div class="xs-menu-toggle-02" id="xs-menu-toggle-02"><i class="kyicon-icon_4grid"></i><i class="kyicon-close"></i></div>
+</div>
+</div>
+</div>
+</header><style type="text/css">.btn-font-size {
+    line-height: 30px;
+}
+</style>
+        <div class="header-sub-block train-alert"><div class="container position-relative"><iframe tabindex= "-1" id="famOperation" src="/ArticleContent/f7f05113-cd27-4dd9-8edc-014f4e920212" title="導向google錯誤頁面"></iframe></div></div>
+        <div class="fixed-func backToTop mb-2 mr-4"> <a href="#top" class="gotopbutton" title="回最上面"><i class="func-arrow-upward" aria-label="回最上面"></i><p class="hidden">TOP</p> </a> </div>
+        <div class="main" id="content">
+            <a accesskey="C" href="#main-content" title="主要內容區" id="main-content">:::</a>
+            
+                <section class='breadcrumb-section'>
+                    <div class='container'>
+                        <nav aria-label='breadcrumb'>
+                            <ol class='breadcrumb'>
+                                <li class='breadcrumb-item'><a href='/ArticleContent/5b93cc99-3a1e-4000-a545-aa5dfe375708' title='首頁'>首頁</a></li>
+                                 <li class='breadcrumb-item'><a href='#' title='購票資訊' id='breadcrubDeep0'>購票資訊</a></li>
+ <li class='breadcrumb-item'><a href='#' title='快速查詢' id='breadcrubDeep1'>快速查詢</a></li>
+<li class='breadcrumb-item active' aria-current='page' title='時刻表與票價查詢' id='breadcrubDeep2'>時刻表與票價查詢</li>
+
+                            </ol>
+                            <button class='btn btn-print hidden-s' title='列印本頁' id='btnPrintPage'>
+                                <i class='kyicon-icon_printer'></i>列印本頁
+                            </button>
+                        </nav>
+                    </div>
+                </section>
+
+            <section class="timetable-header">
+                <h2 class="title-01 h3">時刻表與票價查詢</h2>
+            </section>
+            <section class="timetable-search-frame bg-grey">
+                <div class="container">
+                    <div class="download-ttable">
+                        <a id="scheduleDownload-link" href="#scheduleDownload" title="時刻表下載" aria-label="時刻表下載" class="btn">
+                            <i class="kyicon-icon_timetable" aria-hidden="true"></i>時刻表下載
+                        </a>
+                    </div>
+                    <div class="ha-nav-content">
+                        <div class="tt-search-panel">
+                            <div class="tt-col">
+                                <div class="inline-input-group row">
+                                    <div class="col-input col-5">
+                                        <label class="input-smalllabel" for="select_location01">出發站</label>
+                                        <select id="select_location01" class="form-control mt-0 select-type01" title="出發站">
+                                                <option value="NanGang">南港</option>
+                                                <option value="TaiPei">台北</option>
+                                                <option value="BanQiao">板橋</option>
+                                                <option value="TaoYuan">桃園</option>
+                                                <option value="XinZhu">新竹</option>
+                                                <option value="MiaoLi">苗栗</option>
+                                                <option value="TaiZhong">台中</option>
+                                                <option value="ZhangHua">彰化</option>
+                                                <option value="YunLin">雲林</option>
+                                                <option value="JiaYi">嘉義</option>
+                                                <option value="TaiNan">台南</option>
+                                                <option value="ZuoYing">左營</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-input col-2 justify-bottom">
+                                        <button type="button" class="btn-switch" aria-label="交換">
+                                            <i class="kyicon-icon_switch" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-input col-5">
+                                        <label class="input-smalllabel" for="select_location02">到達站</label>
+                                        <select id="select_location02" class="form-control mt-0 select-type01" title="到達站">
+                                                <option value="NanGang">南港</option>
+                                                <option value="TaiPei">台北</option>
+                                                <option value="BanQiao">板橋</option>
+                                                <option value="TaoYuan">桃園</option>
+                                                <option value="XinZhu">新竹</option>
+                                                <option value="MiaoLi">苗栗</option>
+                                                <option value="TaiZhong">台中</option>
+                                                <option value="ZhangHua">彰化</option>
+                                                <option value="YunLin">雲林</option>
+                                                <option value="JiaYi">嘉義</option>
+                                                <option value="TaiNan">台南</option>
+                                                <option value="ZuoYing">左營</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tt-col">
+                                <div class="inline-input-group row" id="tot-1">
+                                    <div class="col-input col-12">
+                                        <label class="input-smalllabel typesofticket" for="typesofticket">票種</label>
+                                        <select class="form-control mt-0 select-type01" title="票種" id="typesofticket">
+                                            <option value="tot-1">單程</option>
+                                            <option value="tot-2" selected="">去回程</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tt-col">
+                                <div class="inline-input-group row" id="tot-1">
+                                    <div class="col-input col-6">
+                                        <label class="input-smalllabel" for="Departdate03">出發日期</label>
+                                        <input id="Departdate03" type="text" class="form_date form-control" onkeydown="return AllowTab(event)">
+                                    </div>
+                                    <div class="col-input col-6">
+                                        <label class="input-smalllabel" for="outWardTime">出發時間</label>
+                                        <input id="outWardTime" type="text" placeholder="出發時間" class="form_time form-control" onkeydown="return AllowTab(event)">
+                                    </div>
+                                </div>
+                                <div class="inline-input-group row" id="tot-2">
+                                    <div class="col-input col-6">
+                                        <label class="input-smalllabel" for="Returndate03">回程日期</label>
+                                        <input id="Returndate03" type="text" class="form_date form-control" onkeydown="return AllowTab(event)">
+                                    </div>
+                                    <div class="col-input col-6">
+                                        <label class="input-smalllabel" for="returnTime">回程時間</label>
+                                        <input id="returnTime" type="text" value="" placeholder="回程時間" class="form_time form-control" onkeydown="return AllowTab(event)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tt-col">
+                                <label class="input-smalllabel" for="offer">適用優惠</label>
+                                <select class="select-picker form-control init-select" data-selected-text-format="count"
+                                        title="適用優惠" id="offer">
+                                    <option hidden></option>
+                                        <option value="e1b4c4d9-98d7-4c8c-9834-e1d2528750f1" name="discountType">早鳥</option>
+                                        <option value="68d9fc7b-7330-44c2-962a-74bc47d2ee8a" name="discountType">大學生</option>
+                                        <option value="40863ff1-a16c-4da1-8af7-c1f8991627f3" name="discountType">校外教學團體</option>
+                                        <option value="72701879-e8a3-4abe-a22a-92a2955002ba" name="discountType">指定車次團體</option>
+                                        <option value="9973b559-8279-4bf4-90be-601f7973a39f" name="discountType">指定區間團體</option>
+                                </select>
+                            </div>
+                            <div class="tt-col">
+                                <button type="button" title="查詢" class="btn btn-orange btn-full inlineM mt-3"
+                                        id="start-search">
+                                    查詢
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="time-result-section">
+                <div class="container">
+                    <div class="t-result-frame">
+                        <div class="xs-tab-panel">
+                            <ul>
+                                <li class="active"><a href="#ttab-01" title="去程">去程</a></li>
+                                <li><a href="#ttab-02" title="回程">回程</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div id="search-loading" style="display: none;">
+                                <div class="loading-container">
+                                    <div class="loading-icon"><i></i><i></i><i></i><i></i></div>
+                                </div>
+                            </div>
+                            <div class="tab-frame" id="ttab-01">
+                            </div>
+                            <div class="tab-frame" id="ttab-02">
+                            </div>
+                            <hr class="ticket-tb-scroll-end">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fixed-function-panel time-result-panel">
+                <div class="container">
+                    <div class="order-panel">
+                        <div class="oreder-item" id="selected-from">
+                        </div>
+                        <div class="oreder-item" id="selected-to">
+                        </div>
+                        <div class="action-item">
+                            <div class="button-item research">
+                                <button type="button" title="重新搜尋" aria-label="重新搜尋"
+                                        class="btn btn-orange btn-full inlineM mt-3" id="research">
+                                    <i class="kyicon-search1 mr-1" aria-hidden="true"></i>重新搜尋
+                                </button>
+                            </div>
+                                <div class="button-item order">
+                                    <button type="button" title="立即訂購"
+                                            class="btn btn-orange btn-full inlineM mt-3" id="order">
+                                        立即訂購
+                                    </button>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ticket-cost" id="sePriceTable">
+                <h2 class="title-01 h3">車廂票價參考</h2>
+                <div class="container">
+                    <div class="table-responsive">
+                        <table class="table color-02" id="priceTable" summary="票種與車廂票價一覽表。檢視方式為選擇上欄票種後，再選擇搭乘車廂，交集處及為計算後票價"></table>
+                    </div>
+                </div>
+            </section>
+            <section class="timetable-others-info " id="scheduleDownload">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="title-03 thsr-h5 h5">公告事項說明</div>
+                            <ul class="ul-01">
+                                <li>上述車廂票價為折扣後之價格；優惠折扣仍需以購票系統實際查詢之折扣為主。</li>
+                                <li>早鳥優惠採記名制並限量銷售。各專案優惠票價之詳細規定，敬請參考 <a href="https://www.thsrc.com.tw/ArticleContent/caa6fac8-b875-4ad6-b1e6-96c2902d12a6" class="orange" title="票價產品一覽表">票價產品一覽表</a>。</li>
+                                <li>南港─台北、南港─板橋、台北─板橋區間恕不發售商務車廂車票及團體票。</li>
+                                <li>點選車次可瀏覽列車停靠站資訊。停靠說明所示為出發時間，唯於終點站為抵達時間。</li>
+                                <li>
+                                    本系統僅提供時刻表及票價查詢功能，如欲訂位，請至<a href="https://irs.thsrc.com.tw/IMINT/?locale=tw" class="orange" target="_blank"
+                                                               title="台灣高鐵網路訂票系統[另開新視窗]">台灣高鐵網路訂票系統</a>進行線上訂位及付款；如欲團體訂位，請至<a href="https://grp.thsrc.com.tw/tkcs_b2c/home?language=zh_TW" class="orange" target="_blank"
+                                                                                                                                                                title="台灣高鐵團體訂位及查詢服務[另開新視窗]">台灣高鐵團體訂位及查詢服務</a>進行訂位及付款。
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="title-03 thsr-h5 h5">
+                                <i class="kyicon-icon_timetable orange font-11x inline-block mr-10" aria-hidden="true"></i>時刻表下載
+                            </div>
+                            <ul class="ul-02" id="ulPDF">
+                                        <li>
+                                            <a target="_blank" href="/Attachment/Download?pageID=a3b630bb-1066-4352-a1ef-58c7b4e8ef7c&id=68cec434-b43c-431f-851f-6f2735fabc8f" title="2027元旦疏運時刻表.pdf[另開新視窗]" aria-label="時刻表下載"><i class="kyicon-icon_download orange mr-10 font-12x" aria-hidden="true"></i>2027元旦疏運時刻表</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/Attachment/Download?pageID=a3b630bb-1066-4352-a1ef-58c7b4e8ef7c&id=74ded2e7-a35d-4a09-8f7b-1d074b044b84" title="2026行憲紀念日疏運時刻表.pdf[另開新視窗]" aria-label="時刻表下載"><i class="kyicon-icon_download orange mr-10 font-12x" aria-hidden="true"></i>2026行憲紀念日疏運時刻表</a>
+                                        </li>
+                                        <li>
+                                            <a target="_blank" href="/Attachment/Download?pageID=a3b630bb-1066-4352-a1ef-58c7b4e8ef7c&id=b5e78f70-fa6d-4f75-8f31-a13387d7ea88" title="2026/2/2起適用時刻表.pdf[另開新視窗]" aria-label="時刻表下載"><i class="kyicon-icon_download orange mr-10 font-12x" aria-hidden="true"></i>2026/2/2起適用時刻表</a>
+                                        </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <script>
+/*列車運行狀態頁新增班表連結
+if (window.location.href.includes("/ArticleContent/3EC1C04F-D3DE-45B1-BECC-CBA412D55123")) {
+  const target = document.querySelector("#content > section.trafficstatus-container > div > div.row > div > div.status-detail > p");
+
+  const timetableUrl = "<p></p>最新營運班表請參考：<a href='https://www.thsrc.com.tw/ArticleContent/3264efc9-ae6b-42fc-9c40-763676323d4d' target='_blank' class='orange'>台灣高鐵調整營運班表 2026/7/11</a>";
+
+
+    target.insertAdjacentHTML(
+      "beforeend",
+      timetableUrl
+    );
+  }
+*/  
+</script><footer><a accesskey="B" href="#footer-content" id="footer-content" title="底部網頁導覽區">:::</a>
+<div class="footer-top">
+<div class="container">
+<div class="footer-top-frame">
+<div class="footer-service">
+<ul>
+	<li><a href="/ArticleContent/F00BD7D4-7C62-44EC-9758-053934AE06E0" onclick="gtag('event', 'Click', {'event_category':'Footer_FAQ','event_label':'[常見問題]'})" title="常見問題"><i class="kyicon-icon_qa"></i> 常見問題 </a></li>
+	<li><a href="/ArticleContent/83CBC68F-D82A-4B6E-9540-82A885F8E512" onclick="gtag('event', 'Click', {'event_category':'Footer_Lost&amp;Found','event_label':'[遺失物查詢]'})" title="遺失物查詢"><i class="kyicon-questionMark"></i> 遺失物查詢 </a></li>
+	<li><a href="/ArticleContent/AFAC38BD-AC68-419A-9B7F-E5C0EBCE3CE8" onclick="gtag('event', 'Click', {'event_category':'Footer_Contactus','event_label':'[聯絡我們]'})" title="聯絡我們"><i class="kyicon-headphones"></i> 聯絡我們 </a></li>
+</ul>
+</div>
+
+<div class="footer-social">
+<div class="follow">
+<ul>
+	<li><a aria-label="facebook連結[另開新視窗]" href="https://www.facebook.com/thsrco" onclick="gtag('event', 'Click', {'event_category':'Footer_Facebook','event_label':'[facebook 連結]'})" target="_blank" title="facebook連結[另開新視窗]"><i class="kyicon-social_fb" aria-hidden="true"></i><span class="hidden">Facebook</span></a></li>
+	<li><a aria-label="youtube連結[另開新視窗]" href="https://www.youtube.com/user/THSRFan" onclick="gtag('event', 'Click', {'event_category':'Footer_Youtube','event_label':'[youtube 連結]'})" target="_blank" title="youtube連結[另開新視窗]"><i class="kyicon-social_youtube" aria-hidden="true"></i><span class="hidden">youtube</span></a></li>
+</ul>
+</div>
+
+<div class="aa-mark"><a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20240320114543" target="_blank" title="本網站通過AA無障礙網頁檢測[另開新視窗]"><img alt="通過AA無障礙網頁檢測" border="0" height="39" src="https://www.thsrc.com.tw/event/handicap-free.webp" width="110"> </a></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="footer-sitemap">
+<div class="container">
+<div class="thsr-h5 h5"><!-- 網站導覽 --><button class="sitemap-toggle" id="sitemap-toggle" title="網站導覽開合按鈕" type="button"><span>網站導覽</span><i class="kyicon-keyboard_arrow_down"></i></button></div>
+<ul class='sitemap-list'><li><div class='thsr-h6 h6 title'>購票資訊</div><ul><li><p class='mb-0' title='票種說明'>票種說明</p><button type='button' title='收合票種說明' aria-label='收合票種說明' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/caa6fac8-b875-4ad6-b1e6-96c2902d12a6' title='票價產品一覽表' target='_self'>票價產品一覽表</a></li><li><a href='/ArticleContent/7039d17d-1463-4c14-ad93-4d491dedcad5' title='早鳥優惠' target='_self'>早鳥優惠</a></li><li><a href='/ArticleContent/566d6bff-4427-461d-8b88-b6c4868f75c9' title='信用卡優惠' target='_self'>信用卡優惠</a></li><li><a href='/ArticleContent/530e869c-479d-441a-a4b4-61a8166827e9' title='大學生優惠' target='_self'>大學生優惠</a></li><li><a href='/ArticleContent/fe34c4a1-d274-48ae-bcbe-f8eff4c2faf3' title='定期票優惠' target='_self'>定期票優惠</a></li></ul></li><li><p class='mb-0' title='如何購票'>如何購票</p><button type='button' title='收合如何購票' aria-label='收合如何購票' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/dea241a9-fe69-4e9d-b9a5-6caed6e486d6' title='網路訂票' target='_self'>網路訂票</a></li><li><a href='/ArticleContent/4d262503-84bc-4963-a58e-4ca1a6453ad3' title='T-EX 行動購票 App' target='_self'>T-EX 行動購票 App</a></li><li><a href='/ArticleContent/baba745a-d802-440c-b762-3eef37b96b60' title='便利商店購票' target='_self'>便利商店購票</a></li><li><a href='/ArticleContent/6be4173c-91dc-4d06-ae3e-a19de420a237' title='自動售票機購票' target='_self'>自動售票機購票</a></li><li><a href='/ArticleContent/43d5e5e2-3777-46b9-bc8f-8b5b579b50ed' title='車站窗口購票' target='_self'>車站窗口購票</a></li><li><a href='/ArticleContent/27bf64ed-5a99-4c0f-9021-dbe609998cdb' title='悠遊聯名卡乘車' target='_self'>悠遊聯名卡乘車</a></li><li><a href='/ArticleContent/ef3cff71-345c-4768-8d79-fdb75c956bbe' title='一卡通聯名卡乘車' target='_self'>一卡通聯名卡乘車</a></li><li><a href='/ArticleContent/dba4ecd0-5ef0-45d2-aa64-bcecdf7d5fde' title='無障礙服務' target='_self'>無障礙服務</a></li><li><a href='/ArticleContent/d4b49835-e43b-4be8-bc4d-0a1fe74143ff' title='對號座訂位開放時程' target='_self'>對號座訂位開放時程</a></li><li><a href='/ArticleContent/58764cad-504a-486c-b1dc-f42aaa4f3552' title='T-EX App 操作流程' target='_self'>T-EX App 操作流程</a></li></ul></li><li><p class='mb-0' title='快速查詢'>快速查詢</p><button type='button' title='收合快速查詢' aria-label='收合快速查詢' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c' title='時刻表與票價查詢' target='_self'>時刻表與票價查詢</a></li><li><a href='/ArticleContent/60dbfb79-ac20-4280-8ffb-b09e7c94f043' title='疏運日程表' target='_self'>疏運日程表</a></li><li><a href='/ArticleContent/89c627b2-e4a4-4b6b-9c9b-150197fdc1db' title='疏運期間對號座銷售資訊' target='_self'>疏運期間對號座銷售資訊</a></li></ul></li><li><p class='mb-0' title='交易搭乘紀錄/票券'>交易搭乘紀錄/票券</p><button type='button' title='收合交易搭乘紀錄/票券' aria-label='收合交易搭乘紀錄/票券' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='https://ptis.thsrc.com.tw/ptis/' title='各式票證交易/搭乘紀錄查詢系統[另開新視窗]' target='_blank'>各式票證交易/搭乘紀錄查詢系統</a></li></ul></li><li><p class='mb-0' title='相關資訊'>相關資訊</p><button type='button' title='收合相關資訊' aria-label='收合相關資訊' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/7de57796-db08-4d94-b183-bd62618859db?breadcrumbs=da8bb2bd-a668-4c31-a2f7-ea2bb1ae0203' title='旅客運送相關法規' target='_self'>旅客運送相關法規</a></li></ul></li></ul></li><li><div class='thsr-h6 h6 title'>乘車指南</div><ul><li><p class='mb-0' title='車站資訊'>車站資訊</p><button type='button' title='收合車站資訊' aria-label='收合車站資訊' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/2f940836-cedc-41ef-8e28-c2336ac8fe68' title='南港站' target='_self'>南港站</a></li><li><a href='/ArticleContent/977abb69-413a-4ccf-a109-0272c24fd490' title='台北站' target='_self'>台北站</a></li><li><a href='/ArticleContent/e6e26e66-7dc1-458f-b2f3-71ce65fdc95f' title='板橋站' target='_self'>板橋站</a></li><li><a href='/ArticleContent/fbd828d8-b1da-4b06-a3bd-680cdca4d2cd' title='桃園站' target='_self'>桃園站</a></li><li><a href='/ArticleContent/a7a04c89-900b-4798-95a3-c01c455622f4' title='新竹站' target='_self'>新竹站</a></li><li><a href='/ArticleContent/e8fc2123-2aaf-46ff-ad79-51d4002a1ef3' title='苗栗站' target='_self'>苗栗站</a></li><li><a href='/ArticleContent/3301e395-46b8-47aa-aa37-139e15708779' title='台中站' target='_self'>台中站</a></li><li><a href='/ArticleContent/38b8c40b-aef0-4d66-b257-da96ec51620e' title='彰化站' target='_self'>彰化站</a></li><li><a href='/ArticleContent/5f4c7bb0-c676-4e39-8d3c-f12fc188ee5f' title='雲林站' target='_self'>雲林站</a></li><li><a href='/ArticleContent/60831846-f0e4-47f6-9b5b-46323ebdcef7' title='嘉義站' target='_self'>嘉義站</a></li><li><a href='/ArticleContent/9c5ac6ca-ec89-48f8-aab0-41b738cb1814' title='台南站' target='_self'>台南站</a></li><li><a href='/ArticleContent/f2519629-5973-4d08-913b-479cce78a356' title='左營站' target='_self'>左營站</a></li></ul></li><li><p class='mb-0' title='轉乘服務'>轉乘服務</p><button type='button' title='收合轉乘服務' aria-label='收合轉乘服務' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/99e64de4-a5eb-4081-ad3c-c3596b4f307f' title='轉乘服務總覽' target='_self'>轉乘服務總覽</a></li></ul></li><li><p class='mb-0' title='服務與設施'>服務與設施</p><button type='button' title='收合服務與設施' aria-label='收合服務與設施' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/9915abee-dc70-4ba3-9f6d-c425873c3475' title='服務與設施總覽' target='_self'>服務與設施總覽</a></li><li><a href='https://www.thsrc.com.tw/ArticleContent/dba4ecd0-5ef0-45d2-aa64-bcecdf7d5fde#accessibility' title='無障礙服務' target='_self'>無障礙服務</a></li><li><a href='/ArticleContent/52ffe06e-3e38-4352-8170-93a768905dbd' title='車廂設施' target='_self'>車廂設施</a></li><li><a href='/ArticleContent/feb91116-8a73-46b7-a6b7-f115a3137ccf' title='車廂服務' target='_self'>車廂服務</a></li><li><a href='/ArticleContent/4f77e9e6-f337-4af4-8f60-fbd6054e608f' title='驗票閘門及通關' target='_self'>驗票閘門及通關</a></li><li><a href='/ArticleContent/55ec2deb-342e-4bac-bb0c-02fecfae7273' title='列車販售' target='_self'>列車販售</a></li><li><a href='https://grpmeal.thsrc.com.tw' title='團體訂便當[另開新視窗]' target='_blank'>團體訂便當</a></li><li><a href='/ArticleContent/2cc958af-c283-4efa-b6e6-22bb84ac5bab' title='TLife 車上刊物' target='_self'>TLife 車上刊物</a></li><li><a href='https://www.thsrc.com.tw/ArticleContent/c16dcbbe-00f8-42cb-a3c8-c58f7eb83cac' title='台灣高鐵 App' target='_self'>台灣高鐵 App</a></li><li><a href='/ArticleContent/347fa4fb-479d-4a90-b5aa-e0ba9b22ed41' title='多功能會議室' target='_self'>多功能會議室</a></li></ul></li><li><a href='/ArticleContent/87235918-09b8-45ff-a3d6-eedeaac294fe?breadcrumbs=c25add8c-544c-4d4d-990a-7cb19bc65bfd' title='高鐵選品' target='_self'>高鐵選品</a><button type='button' title='收合高鐵選品' aria-label='收合高鐵選品' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/87235918-09b8-45ff-a3d6-eedeaac294fe?breadcrumbs=fc3ddf90-4a8a-45c0-a9b8-b0c64f351957' title='紀念商品' target='_self'>紀念商品</a></li><li><a href='/ArticleContent/66859aa5-8520-4798-b11d-04ddd8902165' title='高鐵700T列車模型' target='_self'>高鐵700T列車模型</a></li></ul></li><li><p class='mb-0' title='乘車安全'>乘車安全</p><button type='button' title='收合乘車安全' aria-label='收合乘車安全' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/c690cfa7-597a-4f27-917e-00ca68de01e7' title='災害預防' target='_self'>災害預防</a></li><li><a href='/ArticleContent/33741541-0f76-4397-a3f7-44367240a344' title='列車安全' target='_self'>列車安全</a></li><li><a href='/ArticleContent/e956317d-92bf-47fd-b2a8-87ca4173da1a' title='車站安全' target='_self'>車站安全</a></li><li><a href='/ArticleContent/69240266-e341-490d-bed8-f495280731d6' title='路線安全' target='_self'>路線安全</a></li></ul></li><li><p class='mb-0' title='注意事項'>注意事項</p><button type='button' title='收合注意事項' aria-label='收合注意事項' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/2f73bfbb-d9bb-400e-b806-f6c5ba539368' title='乘車須知' target='_self'>乘車須知</a></li><li><a href='https://www.thsrc.com.tw/ArticleContent/57f4a958-ce01-4c86-a69a-dcf1da0aab77' title='嚴重特殊傳染性肺炎(COVID-19) 防疫專區' target='_self'>嚴重特殊傳染性肺炎(COVID-19) 防疫專區</a></li></ul></li></ul></li><li><div class='thsr-h6 h6 title'>搭高鐵・遊台灣</div><ul><li><a href='https://tholiday.thsrc.com.tw/' title='高鐵假期[另開新視窗]' target='_blank'>高鐵假期</a></li><li><a href='/ArticleContent/341a5f62-7678-42bb-bd9e-0be634ea3660?breadcrumbs=0f6a345e-537d-4e83-94e6-ac3eaa7e7a6c' title='飯店聯票' target='_self'>飯店聯票</a></li><li><a href='/ArticleContent/f08fe31f-51e1-47c1-a1a1-3dd35cee0b02?breadcrumbs=655fa8a3-21f1-48a3-99f4-71b4368e7cb2' title='國旅聯票' target='_self'>國旅聯票</a></li><li><a href='/ArticleContent/9af315f4-9750-400a-84a3-30cd1f7e1d4b?breadcrumbs=9f26347e-3e4d-4ab7-ad86-e1234ef00c5b' title='航空聯票' target='_self'>航空聯票</a><button type='button' title='收合航空聯票' aria-label='收合航空聯票' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/9af315f4-9750-400a-84a3-30cd1f7e1d4b?breadcrumbs=8ed79df8-7403-4ac7-a4dc-30d3760b216f' title='高鐵＋機票' target='_self'>高鐵＋機票</a></li></ul></li></ul></li><li><div class='thsr-h6 h6 title'>關於高鐵</div><ul><li><p class='mb-0' title='企業資訊'>企業資訊</p><button type='button' title='收合企業資訊' aria-label='收合企業資訊' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/605d1cb2-2d98-4d73-9586-7e8363ee44e3' title='企業識別' target='_self'>企業識別</a></li><li><a href='/ArticleContent/34d8a763-9a98-4478-919c-6b88d07fecaa' title='環保支出與工安資訊' target='_self'>環保支出與工安資訊</a></li><li><a href='/ArticleContent/5a1f4c72-b564-4706-bcdd-efbda93c3d93' title='高速鐵路運輸服務碳足跡' target='_self'>高速鐵路運輸服務碳足跡</a></li><li><a href='https://www.thsrc.com.tw/event/Governance/THSRC_Introduction.pdf' title='台灣高鐵簡介[另開新視窗]' target='_blank'>台灣高鐵簡介</a></li><li><a href='https://corp.thsrc.com.tw/corp/CSR' title='企業永續發展[另開新視窗]' target='_blank'>企業永續發展</a></li><li><a href='https://corp.thsrc.com.tw/corp/investor' title='投資人關係[另開新視窗]' target='_blank'>投資人關係</a></li><li><a href='https://corp.thsrc.com.tw/corp/governance' title='公司治理[另開新視窗]' target='_blank'>公司治理</a></li></ul></li><li><p class='mb-0' title='政策法規'>政策法規</p><button type='button' title='收合政策法規' aria-label='收合政策法規' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/291d80fe-080f-4442-90d0-9a9b82f119e5' title='線上購票交易注意事項' target='_self'>線上購票交易注意事項</a></li><li><a href='/ArticleContent/d1fa3bcb-a016-47e2-88c6-7b7cbed00ed5' title='個人資料保護專區' target='_self'>個人資料保護專區</a></li><li><a href='/ArticleContent/7de57796-db08-4d94-b183-bd62618859db?breadcrumbs=20edf2ae-6704-407a-90d6-bac1d494874b' title='旅客運送相關法規' target='_self'>旅客運送相關法規</a></li><li><a href='/ArticleContent/766ccfd7-089d-4619-9374-90e3ff84ebbe' title='安全衛生政策' target='_self'>安全衛生政策</a></li><li><a href='/ArticleContent/6e4411e2-0ebe-4cec-9bda-982a5fd8da75' title='資訊安全政策' target='_self'>資訊安全政策</a></li><li><a href='/ArticleContent/dc9df5f7-19fc-4402-84ec-d26352969c72' title='公司品質政策' target='_self'>公司品質政策</a></li><li><a href='/ArticleContent/65de7ca9-4c3a-4f94-bb69-70227473ea1f' title='環境政策' target='_self'>環境政策</a></li><li><a href='/ArticleContent/0bea2078-76c7-4dd0-b243-2f027b5f2429' title='人權政策' target='_self'>人權政策</a></li><li><a href='/ArticleContent/45df6e2c-eacc-453e-a521-938b3f2b8c50' title='風險管理政策' target='_self'>風險管理政策</a></li><li><a href='/ArticleContent/63742de2-289d-4ee6-aac3-d9a375f938b1' title='供應鏈管理政策' target='_self'>供應鏈管理政策</a></li></ul></li><li><p class='mb-0' title='合作夥伴'>合作夥伴</p><button type='button' title='收合合作夥伴' aria-label='收合合作夥伴' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/4efcd63f-6d07-4363-8a52-26a4a4f462cb' title='業務申辦' target='_self'>業務申辦</a></li><li><a href='/ArticleContent/8678fe70-6262-461d-889d-262a05441164' title='廠商安全訓練' target='_self'>廠商安全訓練</a></li><li><a href='https://csh.thsrc.com.tw/manager/Login/sup' title='承攬商職安衛管理系統[另開新視窗]' target='_blank'>承攬商職安衛管理系統</a></li></ul></li><li><p class='mb-0' title='相關活動'>相關活動</p><button type='button' title='收合相關活動' aria-label='收合相關活動' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/b718efb0-f9ff-49d3-9961-6a4d58982d8e' title='台灣高鐵藝術計畫' target='_self'>台灣高鐵藝術計畫</a></li><li><a href='https://tdiscovery.thsrc.com.tw' title='台灣高鐵探索館[另開新視窗]' target='_blank'>台灣高鐵探索館</a></li><li><a href='/ArticleContent/d9eee6e4-3bc9-4c1b-8e5c-f471fd0b7539' title='「藝」起來高鐵' target='_self'>「藝」起來高鐵</a></li><li><a href='https://tcamp.thsrc.com.tw/' title='台灣高鐵營隊活動[另開新視窗]' target='_blank'>台灣高鐵營隊活動</a></li></ul></li><li><p class='mb-0' title='加入高鐵'>加入高鐵</p><button type='button' title='收合加入高鐵' aria-label='收合加入高鐵' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/91918831-5417-459a-9774-312f31a66ca2' title='幸福高鐵' target='_self'>幸福高鐵</a></li><li><a href='/ArticleContent/923049a0-10dd-4c2f-927b-66e470c9c16e' title='甄選流程' target='_self'>甄選流程</a></li><li><a href='https://ehrweb.104.com.tw/job.do?uno=16446274' title='我要應徵[另開新視窗]' target='_blank'>我要應徵</a></li></ul></li><li><a href='/ArticleContent/0ad185aa-1f31-4954-b9f4-5bfec86f0305?breadcrumbs=812626d2-6947-4552-b3a4-d0ba84f4337c' title='招標資訊' target='_self'>招標資訊</a><button type='button' title='收合招標資訊' aria-label='收合招標資訊' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='https://pms.thsrc.com.tw' title='高鐵採購網[另開新視窗]' target='_blank'>高鐵採購網</a></li><li><a href='/ArticleContent/0ad185aa-1f31-4954-b9f4-5bfec86f0305?breadcrumbs=7b61ec8b-76a3-4247-9c0c-a530f79c38ef' title='專案採購' target='_self'>專案採購</a></li></ul></li><li><p class='mb-0' title='台灣軌道工業本土化'>台灣軌道工業本土化</p><button type='button' title='收合台灣軌道工業本土化' aria-label='收合台灣軌道工業本土化' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/6fea78e0-fb14-4e81-9868-debf20865896' title='品項清單與提問' target='_self'>品項清單與提問</a></li></ul></li><li><p class='mb-0' title='最新公告'>最新公告</p><button type='button' title='收合最新公告' aria-label='收合最新公告' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='/ArticleContent/6f0648a4-2e78-4a57-b669-44acd8e2daea' title='最新消息' target='_self'>最新消息</a></li><li><a href='/ArticleContent/3ec1c04f-d3de-45b1-becc-cba412d55123' title='列車運行狀況' target='_self'>列車運行狀況</a></li></ul></li></ul></li><li><div class='thsr-h6 h6 title'>顧客服務</div><ul><li><a href='/ArticleContent/f00bd7d4-7c62-44ec-9758-053934ae06e0' title='常見問題' target='_self'>常見問題</a></li><li><a href='/ArticleContent/83cbc68f-d82a-4b6e-9540-82a885f8e512' title='遺失物查詢' target='_self'>遺失物查詢</a></li><li><a href='/ArticleContent/afac38bd-ac68-419a-9b7f-e5c0ebce3ce8' title='聯絡我們' target='_self'>聯絡我們</a></li></ul></li><li><div class='thsr-h6 h6 title'>會員專區</div><ul><li><a href='https://tgo.thsrc.com.tw/index.html' title='TGo 會員[另開新視窗]' target='_blank'>TGo 會員</a><button type='button' title='收合TGo 會員' aria-label='收合TGo 會員' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='https://www.thsrc.com.tw/ArticleContent/b8cedefe-62fa-459e-9d1e-aac0e0f754a2' title='會員權益' target='_self'>會員權益</a></li><li><a href='https://tgo.thsrc.com.tw/login.html?returnurl=ptexpire' title='點數查詢[另開新視窗]' target='_blank'>點數查詢</a></li><li><a href='https://tgo.thsrc.com.tw/login.html?returnurl=redeem' title='兌換車票[另開新視窗]' target='_blank'>兌換車票</a></li><li><a href='https://tgopoints.thsrc.com.tw/' title='兌換商品[另開新視窗]' target='_blank'>兌換商品</a></li><li><a href='https://www.thsrc.com.tw/ArticleContent/4855f826-82ae-42ff-9450-a2f40f80bb8c' title='點數轉換' target='_self'>點數轉換</a></li><li><a href='/ArticleContent/c16dcbbe-00f8-42cb-a3c8-c58f7eb83cac' title='會員行動服務' target='_self'>會員行動服務</a></li></ul></li><li><a href='https://www.thsrc.com.tw/ArticleContent/b8cedefe-62fa-459e-9d1e-aac0e0f754a2#cmbr' title='企業會員' target='_self'>企業會員</a><button type='button' title='收合企業會員' aria-label='收合企業會員' class='lv3toggle'><i class='kyicon-keyboard_arrow_down' aria-hidden='true'></i></button><ul class='lv3'><li><a href='https://www.thsrc.com.tw/ArticleContent/b8cedefe-62fa-459e-9d1e-aac0e0f754a2#cmbr' title='會員權益' target='_self'>會員權益</a></li><li><a href='https://cmbr.thsrc.com.tw/emms' title='搭乘金額查詢[另開新視窗]' target='_blank'>搭乘金額查詢</a></li></ul></li></ul></li></ul> </div>
+</div>
+
+<div class="footer-bottom text-center">
+<div class="container">
+<div class="footer-link">
+<ul>
+	<li><a href="https://www.thsrc.com.tw/ArticleContent/d1fa3bcb-a016-47e2-88c6-7b7cbed00ed5" title="個人資料保護專區">個人資料保護專區</a></li>
+	<li><a href="https://www.thsrc.com.tw/ArticleContent/b9dcb8ea-02ab-4726-b71d-335904dbd86b" title="智慧財產權及免責條款宣告">智慧財產權及免責條款宣告</a></li>
+	<li><a href="https://www.thsrc.com.tw/ArticleContent/291d80fe-080f-4442-90d0-9a9b82f119e5" title="交易注意事項">交易注意事項</a></li>
+	<li><a href="https://www.thsrc.com.tw/event/regulations/ThsrcPassengerTransportationContract.pdf" target="_blank" title="旅客運送契約PDF[另開新視窗]">旅客運送契約</a></li>
+</ul>
+</div>
+
+<div class="footer-right">
+<p>台灣高速鐵路股份有限公司 © Taiwan High Speed Rail Corporation. All Rights Reserved.</p>
+</div>
+</div>
+</div>
+</footer><script>
+
+//南港左營時刻表
+let queryString= window.location.search;
+let params = new URLSearchParams(queryString);
+let station_name = params.get('station'); 
+if(station_name=="nangang" || station_name=="zuoying"){document.querySelector(".nav-bound").style.display="none";}
+
+</script><style type="text/css">.func-arrow-upward {border-radius: 50px;}
+/*調整熱門服務顯示start*/
+.backtopbutton {display: block !important;}
+.fixed-service {
+    top: calc(100% - 400px) !important;
+    z-index:200;
+}
+@media (min-width: 1200px){
+section.fixed-service.active {
+    bottom: 0px !important;
+    top: auto !important;
+    height: 35px;
+}
+.fixed-service {
+    height: fit-content;
+}
+ .fixed-service .fservice-list li .icon img {
+    margin-left: -5px;
+}
+}/*調整熱門服務顯示end*/
+/*紀念商品箭頭start*/
+/*列表頁*/
+.slick-prev:before, .slick-next:before {transform: scale(0.7);}
+.slick-prev, .slick-next {width: 30px !important;}
+.slick-next:before {right: -10px !important;}
+
+.sourvenirlist-section .type-2 .slick-next:before {transform: scale(0.7);}
+.slick-next:before {right: -15px !important;}
+
+.sourvenirlist-section .type-2 .slick-prev:before { transform: scale(0.7);}
+.slick-prev:before {left: -15px !important;}
+
+/*內頁推薦商品*/
+.product-detail-section .slick-next:before {transform: scale(0.7);}
+.product-detail-section .slick-prev:before {transform: scale(0.7);}
+/*紀念商品箭頭end*/
+/*AA無障礙標章*/
+.aa-mark {padding-left: 15px;}
+/*footer樣式*/
+.footer-sitemap.opened .sitemap-list {
+    padding-top: 25px;
+}
+.sitemap-list >li{
+margin-right: 1%;
+border-top-width: 0px!important;
+padding-top: 0px !important;
+}
+.sitemap-list >li ul:before {
+    content: "_";
+    border-top: 3px solid #999;
+    display: block;
+    color: #f0f0f0;
+    width: 30px;
+    height: 10px;
+    margin-top: -11px;
+}
+.sitemap-list >li .thsr-h6 {
+    border-bottom: 1px solid #d7d7d7;
+    padding-bottom: 10px;
+}
+.footer-sitemap .sitemap-list >li .lv3toggle {
+    padding-right: 0;
+}
+.kyicon-keyboard_arrow_down:before {
+    color: #999;
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+/* IE10+ CSS styles go here */
+
+.st-frame{display:inline !important;flex-direction: column;}
+.st-frame .st-slider ul li .item .pic{max-width:1200px;}
+.st-frame .st-slider ul li .item .text{max-width:100%;}
+.see-taiwan .st-frame .st-slider{max-width:1200px;padding-bottom: 20px;}}
+</style>
+        </div>
+        <!-- fancybox -->
+        <!-- End fancybox -->
+        <!-- JS -->
+        <script type="text/javascript" charset="utf-8" src="/Common/assets/js/jquery-3.7.0.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/Common/assets/js/jquery-migrate-1.4.1.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/Common/assets/js/purify.min.js"></script>
+        <script type="text/javascript" charset="utf-8"
+                src="/Common/assets/plugins/bootstrap413/js/bootstrap.bundle.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/Common/assets/js/plugins.min.js"></script>
+        <!-- JS Setting -->
+        <script type="text/javascript" charset="utf-8" src="/Common/assets/js/ui-setting.js?version=20261112"></script>
+        <script type="text/javascript" charset="utf-8" src="/Scripts/custom-function.js?version=20261112"></script> <!--20190923 Added by Cecil: 供「站內搜尋」用的js-->
+        <script type="text/javascript" charset="utf-8" src="/Scripts/jsrender.min.js"></script>
+        <!--Gdpr-->
+        <script type="text/javascript" charset="utf-8" src="/Scripts/gdpr.js?version=20261112"></script>
+        <script type="text/javascript" charset="utf-8" src="/Scripts/sweetalert2.all.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/Scripts/promise.min.js"></script>
+        <script type="text/javascript" charset="utf-8" src="/Scripts/js-cookie/js.cookie.min.js"></script>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-1FDVRGS3MR"></script>
+
+        <script>
+
+            window.dataLayer = window.dataLayer || [];
+
+            function gtag() { dataLayer.push(arguments); }
+
+            gtag('js', new Date());
+
+            gtag('config', 'G-1FDVRGS3MR');
+        </script>
+
+        <script id="tempSelected" type="text/x-jsrender">
+            <div class="thsr-h6 h6">{{>Travel}} {{>Title.TitleSplit2}} {{>TrainItem.TrainNumber}}</div>
+            <div class="station-info" data-seq="{{>Seq}}">
+                <div class="si-text">{{>Title.StartStationName}}<span>{{>TrainItem.DepartureTime}}</span></div>
+                <div class="arrow"><span></span></div>
+                <div class="si-text">{{>Title.EndStationName}}<span>{{>TrainItem.DestinationTime}}</span></div>
+                {{for TrainItem.Discount}}
+                <input class="selectedDiscountType" type="hidden" value="{{>Id}}" />
+                {{/for}}
+            </div>
+        </script>
+
+        <script id="tempPriceTable" type="text/x-jsrender">
+            <thead>
+                <tr>
+                    {{for dicountNames}}
+                    <th class="text-center nowrap" scope="col">{{>discountName}}</th>
+                    {{/for}}
+                </tr>
+            </thead>
+            <tbody>
+                {{for carTypes}}
+                <tr>
+                    <th class="text-center nowrap" scope="row">{{>carTypeName}}</th>
+                    {{for prices}}
+                    <td class="text-center">{{>price}}</td>
+                    {{/for}}
+                </tr>
+                {{/for}}
+            </tbody>
+        </script>
+
+        <script id="tempTimeTable" type="text/x-jsrender">
+            <div class="tr-nav-head">
+                <div class="trn-title">
+                    <div class="from">{{>Title.StartStationName}}</div>
+                    <div class="arrow"><span>{{>Travel}}</span></div>
+                    <div class="to">{{>Title.EndStationName}}</div>
+                </div>
+
+                <div class="trn-datetime">
+                    {{>Title.TitleSplit1}}
+                </div>
+
+                <div class="trn-button">
+                    <a href="" title="" id="{{>TableName}}_prevPage" name="changePage">
+                        <i class="kyicon-arrow_back"></i>
+                        <p class="mb-0 mt-0">較早<span class="hidden-s">班次</span></p>
+                    </a>
+                    <a href="" title="" id="{{>TableName}}_nextPage" name="changePage">
+                        <p class="mb-0 mt-0">較晚<span class="hidden-s">班次</span></p><i class="kyicon-arrow_forward"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="tr-table">
+                <!-- selected -->
+                <div class="tr-thead">
+                    <div class="tr-td">
+                        <span class="hidden-s">出發時間</span>
+                    </div>
+                    <div class="tr-td">
+                        <span class="hidden-s">行車時間</span>
+                    </div>
+                    <div class="tr-td">
+                        <span class="hidden-s">抵達時間</span>
+                    </div>
+                    <div class="tr-td">
+                        車次
+                    </div>
+                    <div class="tr-td">
+                        自由座<span class="hidden-s">車廂</span>
+                    </div>
+                    {{for DiscountTypeNames}}
+                    <div class="tr-td hidden-s">
+                        {{>DiscountTypeName}}
+                    </div>
+                    {{/for}}
+                    <div class="tr-td hidden-s">
+                        備註
+                    </div>
+                </div>
+                <div class="tr-tbody" id="timeTableTrain_{{>GoWay}}">
+                    {{for TrainItem}}
+                    {{if IsCrossNight == true}}
+                    <a href="" title="車票班次" class="tr-row" name="timeTable" data-seq="{{>Sequence}}">
+                        <div class="tr-td">
+                            {{if DepartureDate != ''}}
+                            <span class="font-09x orange">{{>DepartureDate}}</span>
+                            {{/if}}
+                            <span class="font-16r darkgray">{{>DepartureTime}}</span>
+                        </div>
+                        <div class="tr-td">
+                            <div class="traffic-time">
+                                <p>{{>Duration}}</p>
+                            </div>
+                        </div>
+                        <div class="tr-td">
+                            {{if DestinationDate != ''}}
+                            <span class="font-09x orange">{{>DestinationDate}}</span>
+                            {{/if}}
+                            <span class="font-16r darkgray">{{>DestinationTime}}</span>
+                        </div>
+                        <div class="tr-td train">
+                            {{>TrainNumber}}
+                        </div>
+                        <div class="tr-td car">
+                            {{if IsNonReservedDesignated == true}}
+                            {{>NonReservedCar}}
+                            <br />(指定車次)
+                            {{else}}
+                            {{>NonReservedCar}}
+                            {{/if}}
+                        </div>
+                        {{for Discounts}}
+                        <div class="tr-td hidden-s">
+                            {{if DisountNumber == ''}}
+                            <p class="toffer-text"><span></span></p>
+                            {{else}}
+                            <p class="toffer-text" style="color:{{>Color}};"><span>{{>DisountText}}</span></p>
+                            {{/if}}
+                        </div>
+                        {{/for}}
+                        
+                        <div class="tr-td hidden-s">
+                            {{>Note}}
+                        </div>
+                        <div class="xs-ticket-info">
+                            
+                            {{:DiscountWord}}
+                        </div>
+                        <div class="tr-station">
+                            <div class="station-container">
+                                <ul class="">
+                                    {{for StationInfo}}
+                                    <li class="">
+                                        {{if DepartureTime != ""}}
+                                        <div class="thsr-h6 h6">{{>StationName}}</div>
+                                        <span class="dot"></span>
+                                        <p>{{>DepartureTime}}</p>
+                                        {{/if}}
+                                    </li>
+                                    {{/for}}
+                                </ul>
+                            </div>
+                        </div>
+                    </a>
+
+                    {{else}}
+                    <a href="" title="車票班次" class="tr-row" name="timeTable" data-seq="{{>Sequence}}">
+                        <div class="tr-td">
+                            {{if DepartureDate != ''}}
+                            <span class="font-09x orange">{{>DepartureDate}}</span>
+                            {{/if}}
+                            <span class="font-16r darkgray">{{>DepartureTime}}</span>
+                        </div>
+                        <div class="tr-td">
+                            <div class="traffic-time">
+                                <p>{{>Duration}}</p>
+                            </div>
+                        </div>
+                        <div class="tr-td">
+                            {{if DestinationDate != ''}}
+                            <span class="font-09x orange">{{>DestinationDate}}</span>
+                            {{/if}}
+                            <span class="font-16r darkgray">{{>DestinationTime}}</span>
+                        </div>
+                        <div class="tr-td train">
+                            {{>TrainNumber}}
+                        </div>
+                        <div class="tr-td car">
+                            {{if IsNonReservedDesignated == true}}
+                            {{>NonReservedCar}}
+                            <br />(指定車次)
+                            {{else}}
+                            {{>NonReservedCar}}
+                            {{/if}}
+                        </div>
+                        {{for Discounts}}
+                        <div class="tr-td hidden-s">
+                            {{if DisountNumber == ''}}
+                            <p class="toffer-text"><span></span></p>
+                            {{else}}
+                            <p class="toffer-text" style="color:{{>Color}};"><span>{{>DisountText}}</span></p>
+                            {{/if}}
+                        </div>
+                        {{/for}}
+                        
+                        <div class="tr-td hidden-s">
+                            {{>Note}}
+                        </div>
+                        <div class="xs-ticket-info">
+                            
+                            {{:DiscountWord}}
+                        </div>
+                        <div class="tr-station">
+                            <div class="station-container">
+                                <ul class="">
+                                    {{for StationInfo}}
+                                    <li class="">
+                                        {{if DepartureTime != ""}}
+                                        <div class="thsr-h6 h6">{{>StationName}}</div>
+                                        <span class="dot"></span>
+                                        <p>{{>DepartureTime}}</p>
+                                        {{/if}}
+                                    </li>
+                                    {{/for}}
+                                </ul>
+                            </div>
+                        </div>
+                    </a>
+                    {{/if}}
+                    {{/for}}
+                </div>
+            </div>
+        </script>
+
+        <script type="text/javascript">
+            function AllowTab(e) {
+                if (event.keyCode == 9) {
+                    //TAB is pressed keyCode = 9 for TAB key
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+
+            var app = function () {
+                var timetableData;
+                var pageSize;
+                var goTrip_CurrentSequence = 0;
+                var goTrip_MaxSequence = 0;
+                var backTrip_CurrentSequence = 0;
+                var backTrip_MaxSequence = 0;
+                const searchTypes = {
+                    single: "tot-1",
+                    return: "tot-2"
+                };
+
+                return {
+                    getSearchType: function () {
+                        let searchType = searchTypes.single;
+                        if ($('#typesofticket').val()) {
+                            searchType = $('#typesofticket').val();
+                        }
+                        return searchType;
+                    },
+                    timeTable_OutWard:function (table) {
+                        if (table != undefined) {
+                            $('#ttab-01').empty();
+                            table.Travel = '去程';
+                            table.TableName = 'ttab-01';
+                            table = app.setTimeTableModel(table);
+
+                            $('#ttab-01').append($.templates('#tempTimeTable').render(table));
+                        }
+                    },
+                    timeTable_Return:function (table) {
+                        if (table != undefined) {
+                            $('#ttab-02').empty();
+                            table.Travel = '回程';
+                            table.TableName = 'ttab-02';
+                            table = app.setTimeTableModel(table);
+
+                            $('#ttab-02').append($.templates('#tempTimeTable').render(table));
+                        }
+                    },
+                    setTimeTableModel:function (table) {
+                        //設定thaed欄位
+                        table.DiscountTypeNames = [];
+                        if ($('#offer').val().length == 0) { // 未選擇優惠類型時，預設只顯示早鳥
+                            var earlyBird = {};
+                            var earlyBirdId = 'E1B4C4D9-98D7-4C8C-9834-E1D2528750F1';
+                            earlyBird.DiscountTypeName = $('option[name="discountType"][value="' + earlyBirdId.toLowerCase() + '"]').text();
+                            earlyBird.DiscountTypeID = earlyBirdId;
+                            // 20260310 調整為不預設顯示早鳥優惠
+                            //table.DiscountTypeNames.push(earlyBird);
+                            var superEarlyBird = {};
+                            var superEarlyBirdId = '4E0436FC-270A-4BC9-AFA5-D378CD5C4CC2';
+                            superEarlyBird.DiscountTypeName = $('option[name="discountType"][value="' + superEarlyBirdId.toLowerCase() + '"]').text();
+                            superEarlyBird.DiscountTypeID = superEarlyBirdId;
+                            if (typeof superEarlyBird.DiscountTypeName != typeof undefined && superEarlyBird.DiscountTypeName != "") {
+                                //table.DiscountTypeNames.push(superEarlyBird);
+                            }
+                        } else {
+                            $.each($('#offer').val(), function (index, val) {
+                                var discount = {};
+                                discount.DiscountTypeID = val;
+                                discount.DiscountTypeName = $('option[name="discountType"][value="' + val +'"]').text();
+                                table.DiscountTypeNames.push(discount);
+                            });
+                        }
+                        //設定 相關Discount欄位折數
+                        $.each(table.TrainItem, function (index, val) {
+                            val.Discounts = [];
+                            val.DiscountWord = '';
+                            if ($('#offer').val().length == 0) { // 未選擇優惠類型時，預設只顯示早鳥
+                                $.each(table.DiscountTypeNames, function (dis_index, dis_val) {
+                                    var discountNumber = { 'DisountNumber': '' };
+                                    for (var i = 0; i < val.Discount.length; i++) {
+                                        if (val.Discount[i].Id.toUpperCase() == dis_val.DiscountTypeID) {
+                                            app.setDiscountText(val.Discount[i], discountNumber);
+                                        }
+                                    }
+                                    val.Discounts.push(discountNumber);
+                                    if (discountNumber.DisountNumber != '') {
+                                        if (val.DiscountWord == '') {
+                                            val.DiscountWord = '適用優惠:';
+                                        }
+                                        if (dis_val.DiscountTypeName == '早鳥') {
+                                            val.DiscountWord = val.DiscountWord + '<span>' + dis_val.DiscountTypeName + '價' + discountNumber.DisountNumber + '折起' + '</span>';
+                                        }
+                                        else{
+                                            val.DiscountWord = val.DiscountWord + '<span>' + dis_val.DiscountTypeName + discountNumber.DisountText + '</span>';
+                                        }
+
+                                    }
+                                });
+                            } else {
+                                $.each(table.DiscountTypeNames, function (dis_index, dis_val) {
+                                    var discountNumber = { 'DisountNumber': '' };
+                                    //var findIndex = val.Discount.findIndex(x => x.Id.toUpperCase() == dis_val.DiscountTypeID.toUpperCase());
+                                    var findIndex = -1;
+                                    for (var i = 0; i < val.Discount.length; i++) {
+                                        if (val.Discount[i].Id.toUpperCase() == dis_val.DiscountTypeID.toUpperCase()) {
+                                            findIndex = i;
+                                        }
+                                    }
+                                    if (findIndex != -1)
+                                    {
+                                        app.setDiscountText(val.Discount[findIndex], discountNumber);
+                                    }
+                                    val.Discounts.push(discountNumber);
+                                    if (discountNumber.DisountNumber != '') {
+                                        if (val.DiscountWord == '') {
+                                            val.DiscountWord = '適用優惠:';
+                                        }
+                                        if (dis_val.DiscountTypeName == '早鳥') {
+                                            val.DiscountWord = val.DiscountWord + '<span>' + dis_val.DiscountTypeName + '價' + discountNumber.DisountNumber + '折起' + '</span>';
+                                        }
+                                        else {
+                                            val.DiscountWord = val.DiscountWord + '<span>' + dis_val.DiscountTypeName + discountNumber.DisountText + '</span>';
+                                        }
+
+                                    }
+                                });
+                            }
+
+                            //StationInfo 的 DepartureTime
+                            $.each(val.StationInfo, function (st_index, st_val) {
+                                if (!app.isMatchDepartureTime(st_val.DepartureTime)) {
+                                    st_val.DepartureTime = '';
+                                }
+                            });
+                        });
+                        return table;
+                    },
+                    setDiscountText: function (discount, obj) {
+                        obj.DisountText = discount.Value;
+                        obj.DisountNumber = app.getNumberInString(discount.Value, true);
+                        obj.Color = discount.Color;
+                    },
+                    getNumberInString: function (str, isNumber /*文字 或 數字*/) {
+                        var result = '';
+                        if (isNumber) {
+                            for (var i = 0; i < str.length ; i++) {
+                                if (str[i].match(/\d+|\//)) {
+                                    result = result + str[i];
+                                }
+                            }
+                        } else {
+                            for (var i = 0; i < str.length; i++) {
+                                if (!str[i].match(/\d+|\//)) {
+                                    result = result + str[i];
+                                }
+                            }
+                        }
+                        return result;
+                    },
+                    isMatchDepartureTime:function (time) {
+                        return time.match(/[0-9][0-9]:[0-9][0-9]/);
+                    },
+                    prevPage: function (tableName) {
+
+                        //$('#' + tableName + '_PageBtnSplit').hide();
+                        $('#' + tableName).empty();
+                        var dataObj = {
+                            'Title': {},
+                            'TrainItem': []
+                        };
+
+                        if (tableName == 'ttab-01') {
+                            dataObj.Title = app.timetableData.DepartureTable.Title;
+                            dataObj.TrainItem = $.grep(app.timetableData.DepartureTable.TrainItem, function (e, i) {
+                                if (app.timetableData.DepartureTable.TrainItem.length > app.pageSize) { //若小於一頁筆數直接顯示
+                                    return e.Sequence <= app.goTrip_CurrentSequence - app.pageSize + 1 && e.Sequence >= app.goTrip_CurrentSequence - (app.pageSize - 1) * 2;
+                                } else {
+                                    return e;
+                                }
+                            });
+                            app.timeTable_OutWard(dataObj);
+                        }
+                        else {
+                            dataObj.Title = app.timetableData.DestinationTable.Title;
+                            dataObj.TrainItem = $.grep(app.timetableData.DestinationTable.TrainItem, function (e, i) {
+                                if (app.timetableData.DestinationTable.TrainItem.length > app.pageSize) {//若小於一頁筆數直接顯示
+                                    return e.Sequence <= app.backTrip_CurrentSequence - app.pageSize + 1 && e.Sequence >= app.backTrip_CurrentSequence - (app.pageSize - 1) * 2;
+                                } else {
+                                    return e;
+                                }
+                            });
+                            app.timeTable_Return(dataObj);
+                        }
+
+                        //$.each(filterTable, function (i, e) {
+                        //    $('#' + tableName + '_train').append(trainItemTemplate(e));
+                        //});
+
+                        var ms = 0;
+                        if (tableName == 'ttab-01') {
+                            ms = app.goTrip_MaxSequence;
+                        }
+                        else {
+                            ms = app.backTrip_MaxSequence;
+                        }
+
+                        if (dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence < ms) {
+                            $('#' + tableName + '_nextPage').css("visibility", "visible");
+                        }
+                        else {
+                            $('#' + tableName + '_nextPage').css("visibility", "hidden");
+                        }
+
+                        $('#' + tableName + '_prevPage').css("visibility", "hidden");
+
+                        if (tableName == 'ttab-01') {
+                            app.goTrip_CurrentSequence = dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence;
+                        }
+                        else {
+                            app.backTrip_CurrentSequence = dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence;
+                        }
+
+                        if (dataObj.TrainItem[0].Sequence > 0) {
+                            $('#' + tableName + '_prevPage').css("visibility", "visible");
+                        }
+
+                        //if (filterTable[0].Sequence > 0 && filterTable[filterTable.length - 1].Sequence < ms) {
+                        //    $('#' + tableName + '_PageBtnSplit').show();
+                        //}
+
+                        //checkControlButton();
+                        //discountColumnControl();
+                    },
+                    nextPage: function (tableName) {
+
+                        $('#' + tableName).empty();
+                        var dataObj = {
+                            'Title': {},
+                            'TrainItem': []
+                        };
+
+                        if (tableName == 'ttab-01') {
+                            dataObj.Title = app.timetableData.DepartureTable.Title;
+                            dataObj.TrainItem = $.grep(app.timetableData.DepartureTable.TrainItem, function (e, i) {
+                                if (app.timetableData.DepartureTable.TrainItem.length > app.pageSize) {
+                                    return e.Sequence >= app.goTrip_CurrentSequence && e.Sequence <= app.goTrip_CurrentSequence + app.pageSize - 1;
+                                } else {
+                                    return e;
+                                }
+                            });
+                            app.timeTable_OutWard(dataObj);
+                        }
+                        else {
+                            dataObj.Title = app.timetableData.DestinationTable.Title;
+                            dataObj.TrainItem = $.grep(app.timetableData.DestinationTable.TrainItem, function (e, i) {
+                                if (app.timetableData.DestinationTable.TrainItem.length) {
+                                    return e.Sequence >= app.backTrip_CurrentSequence && e.Sequence <= app.backTrip_CurrentSequence + app.pageSize - 1;
+                                } else {
+                                    return e;
+                                }
+                            });
+                            app.timeTable_Return(dataObj);
+                        }
+
+                        var ms = 0;
+                        if (tableName == 'ttab-01') {
+                            ms = app.goTrip_MaxSequence;
+                        }
+                        else {
+                            ms = app.backTrip_MaxSequence;
+                        }
+
+                        if (dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence < ms) {
+                            $('#' + tableName + '_nextPage').css("visibility", "visible");
+                        }
+                        else {
+                            $('#' + tableName + '_nextPage').css("visibility", "hidden");
+                        }
+
+                        $('#' + tableName + '_prevPage').css("visibility", "hidden");
+
+                        if (tableName == 'ttab-01') {
+                            app.goTrip_CurrentSequence = dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence;
+                        }
+                        else {
+                            app.backTrip_CurrentSequence = dataObj.TrainItem[dataObj.TrainItem.length - 1].Sequence;
+                        }
+
+                        if (dataObj.TrainItem[0].Sequence > 0) {
+                            $('#' + tableName + '_prevPage').css("visibility", "visible");
+                        }
+
+                        //if (filterTable[0].Sequence > 0 && filterTable[filterTable.length - 1].Sequence < ms) {
+                        //    $('#' + tableName + '_PageBtnSplit').show();
+                        //}
+
+                        //checkControlButton();
+                        //discountColumnControl();
+                    },
+                    resetSelect: function () {
+                        $('.fixed-function-panel').removeClass('open');
+                        $('#selected-from').removeClass('choose');
+                        $('#selected-to').removeClass('choose');
+                        $('#selected-from').empty();
+                        $('#selected-to').empty();
+                    },
+                    reset: function () {
+
+                        $('#select_location01').val('');
+                        $('#select_location02').val('');
+                        $('#Departdate03').val('');
+                        $('#Returndate03').val('');
+                        $('#outWardTime').val('');
+                        $('#returnTime').val('');
+                        $('#typesofticket').val('ttab-01');
+
+                        //$('input[name="DiscountType"]').each(function (i, e) {
+                        //    $(e).prop("checked", false);
+                        //});
+
+                        $('#ttab-01').hide();
+                        $('#ttab-02').hide();
+                        $('#sePriceTable').hide();
+
+                        //app.searchTypeChange();
+
+                        $('html, body').scrollTop(0);
+                    },
+                    getTrainItem: function (seq, isDeparture) {
+                        var trainItem = {};
+                        if (seq != undefined) {
+                            if (isDeparture) {
+                                //var index = app.timetableData.DepartureTable.TrainItem.findIndex(x => x.Sequence == seq);
+                                var index = - 1;
+                                for (var i = 0; i < app.timetableData.DepartureTable.TrainItem.length; i++) {
+                                    if (app.timetableData.DepartureTable.TrainItem[i].Sequence == seq) {
+                                        index = i;
+                                    }
+                                }
+                                if (index != -1) {
+                                    trainItem = app.timetableData.DepartureTable.TrainItem[index];
+                                }
+                            } else {
+                                //var index = app.timetableData.DestinationTable.TrainItem.findIndex(x => x.Sequence == seq);
+                                var index = -1;
+                                for (var i = 0; i < app.timetableData.DestinationTable.TrainItem.length; i++) {
+                                    if (app.timetableData.DestinationTable.TrainItem[i].Sequence == seq) {
+                                        index = i;
+                                    }
+                                }
+                                if (index != -1) {
+                                    trainItem = app.timetableData.DestinationTable.TrainItem[index];
+                                }
+                            }
+                        }
+
+                        return trainItem;
+                    },
+                    irsTransform: function () {
+                        var departureTrain = {};
+                        var destinationTrain = {};
+                        var checkTimeDiff = true;
+
+                        let startStation = $('#select_location01').val();
+                        let endStation = $('#select_location02').val();
+                        let departueSearchDate = $('#Departdate03').val();
+                        let destinationSearchDate = $('#Returndate03').val();
+                        let $activeDeparture = $('#selected-from.choose .station-info');
+                        let $activeDestination = $('#selected-to.choose .station-info');
+                        let isDeparturePicked = $activeDeparture.length === 1;
+                        let isDestinationPicked = $activeDestination.length === 1;
+
+                        
+
+                        //去程
+                        if (isDeparturePicked) {
+                            let departureSeq = $activeDeparture.eq(0).data("seq");
+                            departureTrain = app.getTrainItem(departureSeq, true);
+                        }
+
+                        // 選擇去回程
+                        if (this.getSearchType() === searchTypes.return) {
+                            if (isDestinationPicked) {
+                                let destinationSeq = $activeDestination.eq(0).data("seq");
+                                destinationTrain = app.getTrainItem(destinationSeq, false);
+                            }
+
+                            if (isDeparturePicked && isDestinationPicked) {
+                                // 檢查去回程時間差
+                                if (checkTimeDiff) {
+                                    let departureArrivalTime = Date.parse(departureTrain.RunDate + " " + departureTrain.DestinationTime)
+                                    let destinationStartTime = Date.parse(destinationTrain.RunDate + " " + destinationTrain.DepartureTime);
+
+                                    if (!departureArrivalTime || !destinationStartTime) {
+                                        return;
+                                    }
+
+                                    if (destinationTrain.IsCrossNight) { // 若到達時間為跨日班須將天數加1
+                                        destinationStartTime += 24 * 60 * 60 * 1000;
+                                    }
+
+                                    var diff = (destinationStartTime - departureArrivalTime) / 1000;
+                                    if (diff <= 1500) {
+                                        alert('回程出發時間不可早於去程抵達時間，或是相距過近');
+                                        return;
+                                    }
+                                }
+                            } else if (!isDeparturePicked && isDestinationPicked) {
+                                //只選擇回程時，視為選擇單程的去程
+                                departureTrain = destinationTrain;
+                                startStation = $('#select_location02').val();
+                                endStation = $('#select_location01').val();
+                                departueSearchDate = $('#Returndate03').val();
+                                destinationSearchDate = '';
+                                destinationTrain = {};
+                            }
+                        }
+
+                        let disconutTypes = $('#offer').val().join(',');
+                        let searchType = (this.getSearchType() === searchTypes.return) && isDeparturePicked  && isDestinationPicked
+                                            ? "R" : "S";
+
+                        let obj = {
+                            Lang: 'TW',
+                            SearchType: searchType,
+                            StartStation: startStation,
+                            EndStation: endStation,
+                            DepartueTrainCode: departureTrain.TrainNumber,
+                            DestinationTrainCode: destinationTrain.TrainNumber,
+                            DepartueSearchDate: departueSearchDate,
+                            DestinationSearchDate: destinationSearchDate,
+                            DiscountType: disconutTypes,
+                            IsCrossNight_Departure: departureTrain.IsCrossNight,
+                            IsCrossNight_Destination: destinationTrain.IsCrossNight,
+                            RunDate_Desparture: departureTrain.RunDate,
+                            RunDate_Destination: destinationTrain.RunDate,
+                        };
+                        //20201208 避免 window.open 被 safari browser 阻擋
+                        var mywin = window.open('about:blank', 'redirect');
+                        var openWindow = function (url) {
+                            mywin.open(url, 'redirect');
+                        };
+                        $.ajax({
+                            url: '/TimeTable/IrsTrans',
+                            data: obj,
+                            type: 'post',
+                            dataType: 'json',
+                            success: function (data) {
+                                if (data.success == true) {
+                                    openWindow(data.url);
+                                }
+                            }
+                        });
+                    },
+                    //searchTypeChange: function () {
+
+                    //    if ($('#SearchType').val() == 'R') {
+                    //        $('#backDateSelect').show();
+                    //        $('#backTimeSelect').show();
+                    //    }
+                    //    else {
+                    //        $('#backDateSelect').hide();
+                    //        $('#backTimeSelect').hide();
+                    //    }
+
+                    //},
+
+
+
+                    hasEarlyBirdDiscount: function (discounts) {
+                        var hasEarlyBird = false;
+                        for (var i = 0; i < discounts.length; i++) {
+                            if (discounts[i].Id != undefined && discounts[i].Id.toUpperCase() === 'E1B4C4D9-98D7-4C8C-9834-E1D2528750F1') {
+                                hasEarlyBird = true;
+                                break;
+                            }
+                        }
+
+                        return hasEarlyBird;
+                    },
+
+                    isSelectedEarlyBirdDiscount: function (discounts, isDeparture) {
+                        if (app.hasEarlyBirdDiscount(discounts)){
+                            if (isDeparture) {
+                                //檢查是否已有選擇回程
+                                return $('#selected-to.choose').length > 0;
+                            } else {
+                                //檢查是否已有選擇去程
+                                return $('#selected-from.choose').length > 0;
+                            }
+                        }else{
+                            //檢查是否已有選擇早鳥
+                            var earlyBirdId = 'E1B4C4D9-98D7-4C8C-9834-E1D2528750F1';
+                            if (isDeparture) {
+                                return $('#selected-to.choose .selectedDiscountType[value="' + earlyBirdId.toLowerCase() + '"]').length > 0;
+                            } else {
+                                return $('#selected-from.choose .selectedDiscountType[value="' + earlyBirdId.toLowerCase() +'"]').length > 0;
+                            }
+                        }
+                    },
+
+                    resetEvent:function () {
+                        $('a[name="changePage"]').off('click').on('click', function (event) {
+                            event.preventDefault();
+                            var str = this.id.split('_');
+
+                            if (str[1] == 'nextPage') {
+                                app.nextPage(str[0]);
+                            } else if (str[1] == 'prevPage') {
+                                app.prevPage(str[0]);
+                            }
+                            app.resetEvent(); //重設ttab需再註冊事件
+                        });
+                        $('.tr-table .tr-tbody .tr-row').off('click').on('click', function (event) {
+                            event.preventDefault();
+                            var dataObj = {
+                                'Title': {},
+                                'Travel': '',
+                                'Seq': this.getAttribute('data-seq'),
+                                'TrainItem': { 'TrainNumber': '', 'DepartureTime': '', 'DestinationTime': '' },
+                            };
+                            if ($(this).parents('.tab-frame').attr('id') == "ttab-01") { /*去程選擇*/
+                                dataObj.TrainItem = app.getTrainItem(this.getAttribute('data-seq'), true);
+                                //檢查早鳥優惠
+                                if (app.isSelectedEarlyBirdDiscount(dataObj.TrainItem.Discount, true)) {
+                                    alert('早鳥優惠僅適用單程訂票');
+                                    return;
+                                }
+
+                                if (!$('#ttab-01').find('.tr-row').hasClass('active-station')) {
+                                    $('#selected-from').addClass('choose')
+                                } else {
+
+                                    $('#selected-from').removeClass('choose')
+                                }
+
+                            } else { /*回程選擇*/
+                                dataObj.TrainItem = app.getTrainItem(this.getAttribute('data-seq'), false);
+                                //檢查早鳥優惠
+                                if (app.isSelectedEarlyBirdDiscount(dataObj.TrainItem.Discount, false)) {
+                                     alert('早鳥優惠僅適用單程訂票');
+                                    return;
+                                }
+
+                                if (!$('#ttab-02').find('.tr-row').hasClass('active-station')) {
+                                    $('#selected-to').addClass('choose')
+
+                                } else {
+                                    $('#selected-to').removeClass('choose')
+                                }
+
+                            }
+
+                            if (!$(this).hasClass('active-station')) {
+                                $(this).siblings().removeClass('active-station')
+                                $(this).addClass('active-station')
+                                $('.fixed-function-panel').addClass('open')
+                                $(this).parents('.tr-table').addClass('selected')
+                                $('.order').addClass('active')
+                                if ($(this).parents('.tab-frame').attr('id') == "ttab-01") {
+                                    dataObj.Title = app.timetableData.DepartureTable.Title;
+                                    dataObj.Travel = '去程';
+
+                                    $('#selected-from').addClass('choose')
+                                    $('#selected-from').empty();
+                                    $('#selected-from').append($.templates('#tempSelected').render(dataObj));
+
+                                } else {
+                                    dataObj.Title = app.timetableData.DestinationTable.Title;
+                                    dataObj.Travel = '回程';
+
+                                    $('#selected-to').addClass('choose')
+                                    $('#selected-to').empty();
+                                    $('#selected-to').append($.templates('#tempSelected').render(dataObj));
+                                }
+                            } else {
+                                $(this).removeClass('active-station')
+                                $(this).parents('.tr-table').removeClass('selected')
+                                if ($(this).parents('.tab-frame').attr('id') == "ttab-01") {
+                                    $('#selected-from').removeClass('choose')
+                                } else {
+                                    $('#selected-to').removeClass('choose')
+                                }
+                            }
+
+                            if (!$('.tr-table .tr-tbody .tr-row').hasClass('active-station')) {
+                                $('.fixed-function-panel').removeClass('open')
+                            }
+                        });
+                    },
+
+                    searchResult: function (obj) {
+                        $('#ttab-01').empty();
+                        $('#ttab-02').empty();
+                        app.pageSize = 5;
+                        app.timetableData = obj.data;
+                        app.getPriceTable(obj.data.PriceTable); // 車廂參考票價
+
+                        var filterModel = {
+                            'Title': {},
+                            'TrainItem': []
+                        };
+                        filterModel.Title = obj.data.DepartureTable.Title;
+
+                        var filterDepartureTable = $.grep(obj.data.DepartureTable.TrainItem, function (e, i) {
+
+                            var targetDatetime = new Date('1970-01-02T' + $('#outWardTime').val() + 'Z');
+                            //var eDatetime = new Date('1970-01-01T' + e.DepartureTime + 'Z');
+                            //跨日班正常順序
+                            var eDatetime = new Date('1970-01-02T' + e.DepartureTime_Order + 'Z');
+                            if ((!isNaN(eDatetime) || e.RunDate != $('#Departdate03').val().replace(/\./g, '/')) && !e.IsCrossNight) {
+                                eDatetime = new Date('1970-01-02T' + e.DepartureTime + 'Z');
+                            } else if (e.IsCrossNight && e.RunDate != $('#Departdate03').val().replace(/\./g, '/')) {
+                                eDatetime = new Date('1970-01-01T' + e.DepartureTime + 'Z');
+                            }
+                            else {
+                                eDatetime = new Date('1970-01-03T' + e.DepartureTime + 'Z');
+                            }
+                            return eDatetime >= targetDatetime;
+                        });
+
+                        var goTrip_temp = filterDepartureTable.slice(0, app.pageSize);
+                        if (goTrip_temp.length > 0) {
+                            app.goTrip_CurrentSequence = goTrip_temp[goTrip_temp.length - 1].Sequence;
+                        }
+
+                        if (filterDepartureTable.length > 0) {
+                            app.goTrip_MaxSequence = filterDepartureTable[filterDepartureTable.length - 1].Sequence;
+                        }
+
+                        filterModel.TrainItem = goTrip_temp;
+                        filterModel.GoWay = "S";
+                        app.timeTable_OutWard(filterModel); // 去程
+
+                        if (filterDepartureTable.length > app.pageSize) {
+                            $('#ttab-01_nextPage').css("visibility", "visible");
+                        }
+                        else {
+                            $('#ttab-01_nextPage').css("visibility", "hidden");
+                        }
+
+                        $('#ttab-01_prevPage').css("visibility", "hidden");
+                        if (filterDepartureTable.length > 0 && filterDepartureTable[0].Sequence > 0) {
+                            $('#ttab-01_prevPage').css("visibility", "visible");
+                        }
+
+                        if (filterDepartureTable.length == 0) {
+                            $('#ttab-01_nextPage').css("visibility", "hidden");
+                            $('#ttab-01_prevPage').css("visibility", "hidden");
+                            $('#timeTableTrain_S').empty();
+                            $('#timeTableTrain_S').append('<div class="tt-search-panel row flex"><div class="tt-col"><div class="inline-input-group row"><p class="light-red mb-0">'+'查詢結果無適用車次。'+'</p></div></div></div>');
+                        }
+
+                        if ($('#typesofticket').val() == 'tot-2') { //選擇去回程時才做
+                            var filterReturnModel = {
+                                'Title': {},
+                                'TrainItem': []
+                            };
+                            filterReturnModel.Title = obj.data.DestinationTable.Title;
+
+                            var filterDestinationTable = $.grep(obj.data.DestinationTable.TrainItem, function (e, i) {
+
+                                var targetDatetime = new Date('1970-01-02T' + $('#returnTime').val() + 'Z');
+                                //var eDatetime = new Date('1970-01-01T' + e.DepartureTime + 'Z');
+                                //跨日班正常順序
+                                var eDatetime = new Date('1970-01-02T' + e.DepartureTime_Order + 'Z');
+                                if ((!isNaN(eDatetime) || e.RunDate != $('#Returndate03').val().replace(/\./g, '/')) && !e.IsCrossNight) {
+                                    eDatetime = new Date('1970-01-02T' + e.DepartureTime + 'Z');
+                                } else if (e.IsCrossNight && e.RunDate != $('#Departdate03').val().replace(/\./g, '/')) {
+                                    eDatetime = new Date('1970-01-01T' + e.DepartureTime + 'Z');
+                                }
+                                else {
+                                    eDatetime = new Date('1970-01-03T' + e.DepartureTime + 'Z');
+                                }
+                                return eDatetime >= targetDatetime;
+                            });
+
+                            //$.each(filterDestinationTable.slice(0, app.pageSize), function (i, e) {
+                            //    $('#backTrip_train').append();
+                            //});
+
+                            var backTrip_temp = filterDestinationTable.slice(0, app.pageSize);
+                            if (backTrip_temp.length > 0) {
+                                app.backTrip_CurrentSequence = backTrip_temp[backTrip_temp.length - 1].Sequence;
+                            }
+                            if (filterDestinationTable.length > 0) {
+                                app.backTrip_MaxSequence = filterDestinationTable[filterDestinationTable.length - 1].Sequence;
+                            }
+
+                            filterReturnModel.TrainItem = backTrip_temp;
+                            filterReturnModel.GoWay = "R";
+                            app.timeTable_Return(filterReturnModel); // 回程
+                            if (filterDestinationTable.length > app.pageSize) {
+                                $('#backTrip_nextPage').show();
+                                //$('#backTrip_PageBtnSplit').show();
+                            }
+                            else {
+                                $('#backTrip_nextPage').hide();
+                            }
+
+                            $('#backTrip_prevPage').hide();
+                            if (filterDestinationTable.length > 0 && filterDestinationTable[0].Sequence > 0) {
+                                $('#ttab-02_prevPage').css("visibility", "visible");
+                            }
+
+                            if (filterDestinationTable.length == 0) {
+                                $('#ttab-02_nextPage').css("visibility", "hidden");
+                                $('#ttab-02_prevPage').css("visibility", "hidden");
+                                $('#timeTableTrain_R').empty();
+                                $('#timeTableTrain_R').append('<div class="tt-search-panel row flex"><div class="tt-col"><div class="inline-input-group row"><p class="light-red mb-0">'+'查詢結果無適用車次。'+'</p></div></div></div>');
+                            }
+                        }
+                        app.resetEvent();
+                    },
+                    getPriceTable:function(priceTable) {
+                        $('#priceTable').empty();
+
+                        //預設優惠折數
+                        var defaultDiscountNameList = ['全票', '孩童票/敬老票/愛心票', '團體票'];
+                        var model_Price = {
+                            'dicountNames': [{ 'discountName': '' }]
+                            , 'carTypes': []
+                        };
+                        if (priceTable != undefined && priceTable.Coach != undefined) {
+                            $.each(priceTable.Coach, function (index, val) {
+                                model_Price.dicountNames.push({ 'discountName': defaultDiscountNameList[index] });
+                            });
+                        }
+
+                        if (priceTable.Column != undefined && priceTable.Column.length > 0) {
+                            $.each(priceTable.Column, function (index, val) {
+                                var columnPrice = { 'discountName': val.ColumnName };
+                                model_Price.dicountNames.push(columnPrice);
+                            });
+                        }
+
+                        var coach_Price = { 'carTypeName': '標準車廂', 'prices': [] };
+                        $.each(priceTable.Coach, function (index, val) {
+                            var price = { 'price': val };
+                            coach_Price.prices.push(price);
+                        });
+                        $.each(priceTable.Column, function (index, val) {
+                            var price = { 'price': val.CoachPrice };
+                            coach_Price.prices.push(price);
+                        });
+
+                        var business_Price = { 'carTypeName': '商務車廂', 'prices': [] };
+                        $.each(priceTable.Business, function (index, val) {
+                            var price = { 'price': val };
+                            business_Price.prices.push(price);
+                        });
+                        $.each(priceTable.Column, function (index, val) {
+                            var price = { 'price': val.BusinessPrice };
+                            //20200630 Add By Kira 商務車廂與自由座不顯示 5 折
+                            if (val.Discount == '5' || val.Discount == '50') {
+                                price = { 'price': "-" };
+                            }
+                            business_Price.prices.push(price);
+                        });
+
+                        var unreserved_Price = { 'carTypeName': '自由座車廂', 'prices': [] };
+                        $.each(priceTable.Unreserved, function (index, val) {
+                            var price = { 'price': val };
+                            unreserved_Price.prices.push(price);
+                        });
+                        $.each(priceTable.Column, function (index, val) {
+                            var price = { 'price': val.Unreserved };
+                            //20200630 Add By Kira 商務車廂與自由座不顯示 5 折
+                            if (val.Discount == '5' || val.Discount == '50') {
+                                price = { 'price': "-" };
+                            }
+                            unreserved_Price.prices.push(price);
+                        });
+
+                        model_Price.carTypes.push(coach_Price);
+                        model_Price.carTypes.push(business_Price);
+                        model_Price.carTypes.push(unreserved_Price);
+
+                        $('#priceTable').append($.templates('#tempPriceTable').render(model_Price));
+                    },
+                    checkValidate:function() {
+
+                        if ($('#select_location01').val() == '') {
+                            alert('請選擇出發 / 到達站');
+                            return false;
+                        }
+
+                        if ($('#select_location02').val() == '') {
+                            alert('請選擇出發 / 到達站');
+                            return false;
+                        }
+
+                        if ($('#select_location01').val() == $('#select_location02').val()) {
+                            alert('出發站不可等於到達站');
+                            return false;
+                        }
+
+                        //===================
+
+                        if ($('#Departdate03').val() == '') {
+                            alert('請選擇時間');
+                            return false;
+                        }
+
+                        if ($('#outWardTime').val() == '') {
+                            alert('請選擇時間');
+                            return false;
+                        }
+
+                        var departueDateTime = Date.parse($('#Departdate03').val().replace(/\./g, '/') + " " + $('#outWardTime').val());
+
+                        if ($('#typesofticket').val() == 'tot-2') {
+
+                            if ($('#Returndate03').val() == '') {
+                                alert('請選擇時間');
+                                return false;
+                            }
+
+                            if ($('#returnTime').val() == '') {
+                                alert('請選擇時間');
+                                return false;
+                            }
+
+                            var destinationDateTime = Date.parse($('#Returndate03').val().replace(/\./g, '/') + " " + $('#returnTime').val());
+
+                            if (departueDateTime - destinationDateTime >= 0) {
+                                alert('回程日期/時間不可早於去程');
+                                return false;
+                            }
+                        }
+
+                        
+                        if ($('#offer').val().length > 4) {
+                            alert('單次查詢最多只能檢視四種優惠方案');
+                            return false;
+                        }
+
+                        var now = new Date();
+                        var dateNow = Date.parse(new Date(now.getFullYear(), now.getMonth(), now.getDate())); //不比對時間
+
+                        if (departueDateTime - dateNow < 0) {
+                            alert('去程日期不可早於現在日期');
+                            return false;
+                        }
+
+                        return true;
+                    },
+                    init:function () {
+                        $('#sePriceTable').hide();
+                        $('#ttab-01').hide();
+                        $('#ttab-02').hide();
+                        $('#pNotSupport').hide();
+
+                        //預設 南港到左營 單程
+                        $('#select_location01').val('NanGang');
+                        $('#select_location02').val('ZuoYing');
+                        $('#typesofticket').val('tot-1').change();
+
+                        // 20190724 Added by Cecil: 從首頁帶入加密搜尋條件參數
+                        if (window.location.search) { // 當網址有參數時
+                            var paramsString = window.location.search;
+                            var keyString = "?search=";
+                            var cipherText = paramsString.substring(paramsString.indexOf(keyString) + keyString.length);
+                            $.ajax({
+                                url: '/TimeTable/Decrypt',
+                                type: 'POST',
+                                data: {
+                                    cipherText: cipherText
+                                }
+                            }).done(function (result) {
+                                if (result.success) {
+                                    function getParameterByName(name, url) {
+                                        if (!url) url = window.location.href;
+                                        name = name.replace(/[\[\]]/g, '\\$&');
+                                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                                            results = regex.exec(url);
+                                        if (!results) return null;
+                                        if (!results[2]) return '';
+                                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                                    }
+
+                                    var params = result.plainText;
+                                    $('#select_location01').val(getParameterByName('startStation', params));
+                                    $('#select_location02').val(getParameterByName('endStation', params));
+                                    $('#typesofticket').val(getParameterByName('typesofticket', params)).change();
+                                    $('#Departdate03').val(getParameterByName('outWardDate', params));
+                                    $('#outWardTime').val(getParameterByName('outWardTime', params));
+                                    $('#Returndate03').val(getParameterByName('returnDate', params));
+                                    $('#returnTime').val(getParameterByName('returnTime', params));
+
+                                    var initOffers = [];
+                                    var selectedOffers = getParameterByName('offer', params).split(',');
+                                    for (var i = 0; i < selectedOffers.length; i++) {
+                                        if (selectedOffers[i] !== '') {
+                                            initOffers.push(selectedOffers[i]);
+                                        }
+                                    }
+                                    $('#offer').val(initOffers).change();
+
+                                    $("#start-search").trigger("click");
+                                }
+                            });
+                        }
+                    },
+                    searched: function () {
+                        $('#search-loading').hide();
+                        $('#sePriceTable').show();
+                        $('#ttab-01').show();
+                        $('#ttab-02').show();
+                    },
+                    search: function () {
+                        $('#sePriceTable').hide();
+                        var discountType = $('#offer').val().join(',');
+                        $('#ttab-01').empty();
+                        $('#ttab-02').empty();
+                        $('#search-loading').show();
+
+                        $.ajax({
+                            url: '/TimeTable/Search',
+                            type:'POST',
+                            data: {
+                                SearchType: $('#typesofticket').val().replace('tot-2', 'R').replace('tot-1','S'),
+                                Lang: 'TW',
+                                StartStation: $('#select_location01').val(),
+                                EndStation: $('#select_location02').val(),
+                                //StartStationName: $('#startStation').text(),
+                                //EndStationName: $('#endStation').text(),
+                                OutWardSearchDate: $('#Departdate03').val().replace(/\./g,'/'),
+                                OutWardSearchTime: $('#outWardTime').val(),
+                                ReturnSearchDate: $('#Returndate03').val().replace(/\./g, '/'),
+                                ReturnSearchTime: $('#returnTime').val(),
+                                DiscountType: discountType,
+                            }
+                        }).done(function (result) {
+                            if (result.success) {
+                                app.searchResult(result);
+                                app.searched();
+                            }
+
+                            //20200724 Modified by Eric.Zhuang: 手機板畫面 若為單程 隱藏去程/回程tab
+                            if ($('#typesofticket').val().replace('tot-2', 'R').replace('tot-1', 'S') === 'S') {
+
+                                $(".xs-tab-panel").css('display', 'none');
+                            }
+                            else {
+                                $(".xs-tab-panel").css('display', '');
+                            }
+
+                            $('#ttab-02').css('display', '');
+                        }).fail(function () {
+                            $('#search-loading').hide();
+                        });
+                    }
+                }
+            }();
+
+            $(function () {
+                function setDiscountType() {
+                    $('#offer').removeClass('init-select');
+                    $('#offer').attr('multiple', 'multiple');
+
+                    $('#offer').selectpicker({
+                        countSelectedText: function (num, total) {
+                            if (num == 1) {
+                                return "{0} item selected";
+                            } else {
+                                var _count = num - 1;
+                                return $('#offer').find('option:selected:first').text() + " +" + _count;
+                            }
+                        }
+
+                    });
+                    $('#offer').val([]);
+                    typesofticket();
+                }
+
+                setDiscountType();
+
+                function typesofticket() {
+                    if ($('#typesofticket').val() == 'tot-2') {
+                        $('#' + $('#typesofticket').val()).addClass('active')
+                    } else {
+
+                        $('#tot-2').removeClass('active')
+                    }
+                }
+                $('#typesofticket').change(function (event) {
+
+                    typesofticket()
+
+                });
+
+                $('#start-search').click(function (event) {
+                    if (app.checkValidate()) { //HYT 補
+                        app.goTrip_CurrentSequence = 0;
+                        app.goTrip_MaxSequence = 0;
+                        app.backTrip_CurrentSequence = 0;
+                        app.backTrip_MaxSequence = 0;
+                        app.resetSelect();
+                        app.search();
+
+                        $('.time-result-section').addClass('active-result')
+
+                        $('#ttab-01').addClass('active')
+                        $('#ttab-02').removeClass('active')
+                        if ($(window).outerWidth() < 992) {
+                            $('.fixed-function-panel').addClass('open')
+                            $('.xs-tab-panel').addClass('fixed')
+                            //$('.tr-nav-head').addClass('fixed')
+                            //$('.tr-table .tr-thead').addClass('fixed')
+                            $('body').addClass('fixed-timetable')
+                            $('.header-sub-block.train-alert').hide()
+                            $('.breadcrumb-section').hide()
+                            $('.timetable-header').hide()
+                            //$('.ticket-cost').hide()
+                            $('.timetable-others-info').hide()
+                            $("html, body").animate({
+                                scrollTop: $(".time-result-section").offset().top - 840
+                            }, 700);
+                            $('.timetable-search-frame').hide('600');
+                        }
+                    }
+                });
+                $('.backtopbutton').click(function (event) {
+                    $('.timetable-search-frame').show('600')
+                    $('.tr-table .tr-tbody .tr-row').removeClass('active-station')
+                    $('.tr-table').removeClass('selected')
+                    $(this).parents('.fixed-function-panel').removeClass('open')
+                    $('.time-result-section').removeClass('active-result')
+                    $('body').removeClass('fixed-timetable')
+                    $("html, body").animate({
+                        scrollTop: 0
+                    }, 600);
+
+                });
+
+                $('.tr-table .tr-tbody .tr-row').click(function (event) {
+                    event.preventDefault();
+                    if ($(this).parents('.tab-frame').attr('id') == "ttab-01") { /*去程選擇*/
+                        if (!$('#ttab-01').find('.tr-row').hasClass('active-station')) {
+                            $('#selected-from').addClass('choose')
+                        } else {
+
+                            $('#selected-from').removeClass('choose')
+                        }
+
+                    } else { /*回程選擇*/
+                        if (!$('#ttab-02').find('.tr-row').hasClass('active-station')) {
+                            $('#selected-to').addClass('choose')
+                        } else {
+                            $('#selected-to').removeClass('choose')
+                        }
+
+                    }
+
+                    if (!$(this).hasClass('active-station')) {
+                        $(this).siblings().removeClass('active-station')
+                        $(this).addClass('active-station')
+                        $('.fixed-function-panel').addClass('open')
+                        $(this).parents('.tr-table').addClass('selected')
+                        $('.order').addClass('active')
+                        if ($(this).parents('.tab-frame').attr('id') == "ttab-01") {
+                            $('#selected-from').addClass('choose')
+                        } else {
+                            $('#selected-to').addClass('choose')
+                        }
+                    } else {
+                        $(this).removeClass('active-station')
+                        $(this).parents('.tr-table').removeClass('selected')
+                        if ($(this).parents('.tab-frame').attr('id') == "ttab-01") {
+                            $('#selected-from').removeClass('choose')
+                        } else {
+                            $('#selected-to').removeClass('choose')
+                        }
+
+                    }
+
+                    if (!$('.tr-table .tr-tbody .tr-row').hasClass('active-station')) {
+                        $('.order').removeClass('active');
+                        if ($(window).outerWidth() > 992) {
+                            $('.fixed-function-panel').removeClass('open')
+                        }
+                    }
+                });
+
+                $('.xs-tab-panel a').click(function (event) {
+                    event.preventDefault();
+                    var _tab_id = $(this).attr('href')
+                    $(this).parents('li').addClass('active')
+                    $(this).parents('li').siblings().removeClass('active')
+                    $(_tab_id).addClass('active')
+                    $(_tab_id).siblings().removeClass('active')
+                });
+
+                $('#research').click(function (event) {
+                    app.resetSelect();
+                    $('.timetable-search-frame').show('600')
+                    $('.tr-table .tr-tbody .tr-row').removeClass('active-station')
+                    $('.tr-table').removeClass('selected')
+                    $('.time-result-section').removeClass('active-result')
+                    $('body').removeClass('fixed-timetable')
+                    $('.timetable-others-info').show()
+                    $("html, body").animate({
+                        scrollTop: 0
+                    }, 600);
+
+                });
+
+                var animationEnd = (function (el) {
+                    var animations = {
+                        animation: 'animationend',
+                        OAnimation: 'oAnimationEnd',
+                        MozAnimation: 'mozAnimationEnd',
+                        WebkitAnimation: 'webkitAnimationEnd',
+                    };
+
+                    for (var t in animations) {
+                        if (el.style[t] !== undefined) {
+                            return animations[t];
+                        }
+                    }
+                })(document.createElement('div'));
+                $(window).scroll(function (event) {
+                    if ($(window).outerWidth() < 992) {
+
+                        var _table_offset = $('.ticket-tb-scroll-end').offset().top - 230
+                        if (window.pageYOffset > _table_offset) {
+                            $('.tr-thead').hide()
+
+                        } else {
+                            $('.tr-thead').show()
+                        }
+
+                    }
+                });
+
+                /*datetimepicker*/
+                //var fullDate = new Date();
+                //var yyyy = fullDate.getFullYear();
+                //var MM = (fullDate.getMonth() + 1) >= 10 ? (fullDate.getMonth() + 1) : ("0" + (fullDate.getMonth() + 1));
+                //var dd = fullDate.getDate() < 10 ? ("0" + fullDate.getDate()) : fullDate.getDate();
+                //var today = yyyy + "." + MM + "." + dd;
+                //$("#Departdate03").attr('value', today);
+                //$("#Returndate03").attr('value', today);
+
+                $("#scheduleDownload-link").click(function () {
+                    $("html, body").animate({
+                        scrollTop: $("#scheduleDownload").offset().top
+                    }, { duration: 500, easing: "swing" });
+                    return false;
+                });
+
+                /*change station*/
+                var station01 = "";
+                var station02 = "";
+
+                $('.btn-switch').click(function () {
+                    station01 = $('#select_location01 option:selected').val();
+                    station02 = $('#select_location02 option:selected').val();
+
+                    $("#select_location01").val(station02);
+                    $("#select_location02").val(station01);
+
+                    //$("#select_location01 option").children().each(function () {
+
+                    //    if ($(this).text() == station02) {
+                    //        //jquery給法
+                    //        $(this).attr("selected", true); //或是給"selected"也可
+                    //    }
+                    //});
+                    //$("#select_location02 option").children().each(function () {
+
+                    //    if ($(this).text() == station01) {
+                    //        //jquery給法
+                    //        $(this).attr("selected", true); //或是給"selected"也可
+
+                    //    }
+                    //});
+                });
+
+                //------------------------------- HY start -----------------------------------
+                function ajaxEAIDefaultData() {
+                    var maxDateStr = '';
+                    var isGet = false;
+                    $.ajax({
+                        type: 'GET',
+                        async: false,
+                        url: '/Resource/EAIDefault',
+                        dataType: 'text'
+                    }).done(function (data) {
+                        if (/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(data) && data != "0001/01/01") {
+                            isGet = true;
+                            maxDateStr = data;
+                        } else {
+                            isGet = false;
+                        }
+                        }).fail(function (result) {
+                            isGet = false;
+                        });
+
+                    if (!isGet) {
+                        var maxDate = moment().add(28, 'days');
+
+                        //逢五六跨日
+                        if (new Date(maxDate).getDay() == 5) {
+                            maxDate = maxDate.add(2, 'days');
+                        }else if (new Date(maxDate).getDay() == 6) {
+                            maxDate = maxDate.add(1, 'days');
+                        }
+
+                        maxDateStr = maxDate.format('YYYY/MM/DD');
+                    }
+
+                    return maxDateStr;
+                }
+
+                function ajaxEAIData() {
+                    var defaultDate = moment();
+                    var url = '/JSON';
+
+                    $.ajax({
+                        type: 'GET',
+                        url: url + '/AvailableBookingDates.json',
+                        dataType: 'json'
+                    }).done(function (data) {
+                        var lastBookingDate = '';
+                        var queryDate = defaultDate.format('YYYY/MM/DD');
+                        for (var i = 0; i < data.length; i++) {
+                            if (data[i].Date == queryDate) {
+                                lastBookingDate = data[i].LastBookingDate;
+                                break;
+                            }
+                        }
+
+                        var maxDateStr = "";
+                        if (/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(lastBookingDate) && lastBookingDate != "0001/01/01") {
+                            maxDateStr = lastBookingDate;
+                        } else {
+                            maxDateStr = ajaxEAIDefaultData();
+                        }
+
+                        $('.col-input .form_date').datetimepicker('destroy');
+
+                        $('.col-input .form_date').datetimepicker({
+                            format: 'YYYY/MM/DD',
+                            locale: 'zh-TW',
+                            minDate: defaultDate.format('YYYY/MM/DD'),
+                            maxDate: maxDateStr,
+                            defaultDate: defaultDate.format('YYYY/MM/DD')
+                        });
+
+                        }).fail(function () {
+                        var maxDateStr = ajaxEAIDefaultData();
+
+                        $('.col-input .form_date').datetimepicker('destroy');
+
+                        $('.col-input .form_date').datetimepicker({
+                            format: 'YYYY/MM/DD',
+                            locale: 'zh-TW',
+                            minDate: defaultDate.format('YYYY/MM/DD'),
+                            maxDate: maxDateStr,
+                            defaultDate: defaultDate.format('YYYY/MM/DD')
+                        });
+                    });
+                }
+                /****** 事件綁定 ******/
+
+                $('#order').on('click', function () {
+                    app.irsTransform();
+                });
+                /****** 頁面初始流程 ******/
+                // 00:30 ~ 05:00期間使用時，時刻一律帶入05:00
+                function checkTimeNow() {
+                    var now = new Date();
+                    var hour = parseInt(now.getHours());
+                    var min = parseInt(now.getMinutes());
+                    if (hour > 0 && hour < 5) {
+                        $("#outWardTime").val("05:00");
+                        $("#returnTime").val("05:00");
+                    }
+                    else if (hour == 0) {
+                        if (min >= 30) {
+                            $("#outWardTime").val("05:00");
+                            $("#returnTime").val("05:00");
+                        }
+                    }
+                }
+
+                checkTimeNow();
+
+                app.init();
+                ajaxEAIData();
+                initialGDPR('TW', 'G-1FDVRGS3MR');
+            })
+
+            $('.col-input .form_date').datetimepicker({
+                format: 'YYYY/MM/DD',
+                locale: 'zh-TW',
+                defaultDate: moment()
+            });
+
+            // 若沒有優惠則隱藏顯示
+            if ($("#offer").find("option").not("[hidden]").length === 0) {
+                $("#offer").closest(".tt-col").hide();
+            } else {
+                $("#offer").closest(".tt-col").show();
+            }
+
+            //根據列車運行狀況決定該區塊的大小
+            window.onmessage = function (e) {
+                $('#famOperation').addClass(DOMPurify.sanitize(e.data));
+            };
+        </script>
+</body>
+</html>
