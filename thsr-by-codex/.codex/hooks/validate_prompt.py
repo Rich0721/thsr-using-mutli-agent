@@ -6,6 +6,7 @@ from prepare_branch import prepare_branch, GitPreparationError
 from pathlib import Path
 from session_state import save_state
 import subprocess
+import re
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -14,6 +15,43 @@ class HookArgumentParser(argparse.ArgumentParser):
 
     def error(self, message: str) -> None:
         raise ValueError(message)
+
+def split_prompt(prompt: str) -> tuple[str, str]:
+
+    argument_lines = []
+    task_lines = []
+
+    # 若存在 IDE 的需求區塊標記，取出實際需求
+    marker = re.search(
+        r"(?m)^#{1,6}[ \t]+My request for Codex:[ \t]*\r?$",
+        prompt
+    )
+
+    if marker:
+        prompt = prompt[marker.end():]
+
+    for line in prompt.splitlines():
+
+        value = line.strip()
+
+        if re.match(
+            r"^--[A-Za-z][A-Za-z0-9_-]*(?:[ \t=]|$)",
+            value
+        ):
+            argument_lines.append(value)
+
+        else:
+            task_lines.append(line)
+
+    if not argument_lines:
+        raise ValueError(
+            "請提供 --branch、--comment 或 --pass。"
+        )
+
+    command = " ".join(argument_lines)
+    task = "\n".join(task_lines).strip()
+
+    return command, task
 
 
 def parse_arguments(command: str) -> argparse.Namespace:
@@ -68,7 +106,7 @@ def main() -> None:
             raise ValueError("Working directory is required.")
 
         # 2. 解析使用者參數
-        command, _, task = prompt.strip().partition("\n")
+        command, task = split_prompt(prompt)
 
         args = parse_arguments(command)
 
