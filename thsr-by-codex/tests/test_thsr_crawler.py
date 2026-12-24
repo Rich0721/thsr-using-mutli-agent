@@ -27,6 +27,35 @@ def row(departure: str, arrival: str, number: str, visible: bool = True):
 
 
 class CrawlerTests(unittest.TestCase):
+    def test_return_waits_for_outbound_rows_before_reading_return(self) -> None:
+        driver = mock.Mock()
+        outbound = element()
+        outbound.find_elements.side_effect = [
+            [], [row("07:30", "09:00", "001")],
+        ]
+        driver.find_elements.return_value = [outbound]
+        inbound = element(visible=False)
+        inbound.get_attribute.return_value = crawler.NO_TRAINS
+        driver.execute_script.return_value = inbound
+        with mock.patch.object(crawler.ec, "alert_is_present",
+                               return_value=lambda _: False):
+            self.assertIs(crawler._read_return_result(driver), False)
+            self.assertEqual(crawler._read_return_result(driver), (
+                [crawler.TrainSchedule("07:30", "09:00", "001")], []
+            ))
+
+    def test_return_rejects_malformed_outbound_row(self) -> None:
+        driver = mock.Mock()
+        outbound = element()
+        malformed = element()
+        malformed.find_elements.return_value = []
+        outbound.find_elements.return_value = [malformed]
+        driver.find_elements.return_value = [outbound]
+        with mock.patch.object(crawler.ec, "alert_is_present",
+                               return_value=lambda _: False):
+            with self.assertRaises(crawler.TimetableSearchError):
+                crawler._read_return_result(driver)
+
     def test_return_form_submits_both_legs_and_closes(self) -> None:
         driver = mock.Mock()
         origin = mock.Mock()

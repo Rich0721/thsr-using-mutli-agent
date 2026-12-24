@@ -55,7 +55,9 @@ def _date_picker_ready(driver: object) -> bool:
     )
 
 
-def _read_result(driver: object) -> list[TrainSchedule] | bool:
+def _read_result(
+    driver: object, *, wait_for_rows: bool = False,
+) -> list[TrainSchedule] | bool:
     alert = driver.switch_to.alert if ec.alert_is_present()(driver) else None
     if alert:
         message = alert.text
@@ -67,13 +69,18 @@ def _read_result(driver: object) -> list[TrainSchedule] | bool:
     container = results[0]
     if NO_TRAINS in container.text:
         return []
-    return _parse_rows(container, include_hidden=False)
+    return _parse_rows(container, include_hidden=False,
+                       wait_for_rows=wait_for_rows)
 
 
-def _parse_rows(container: object, *, include_hidden: bool) -> list[TrainSchedule]:
+def _parse_rows(
+    container: object, *, include_hidden: bool, wait_for_rows: bool = False,
+) -> list[TrainSchedule] | bool:
     rows = container.find_elements(By.CSS_SELECTOR, "a.tr-row[name='timeTable']")
     visible_rows = [row for row in rows if include_hidden or row.is_displayed()]
     if not visible_rows:
+        if wait_for_rows:
+            return False
         raise TimetableSearchError("官網結果結構不符合預期")
     schedules = []
     for row in visible_rows:
@@ -113,7 +120,7 @@ def _return_field(driver: object, label: str) -> object:
 
 
 def _read_return_result(driver: object) -> tuple | bool:
-    outbound = _read_result(driver)
+    outbound = _read_result(driver, wait_for_rows=True)
     if outbound is False:
         return False
     container = driver.execute_script(

@@ -11,8 +11,8 @@
 | Task ID | Component Name | Plan Type | Plan Date | Implementation Status | Development Date | Code Review Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | TASK-001 | CLI 參數與分段輸出 | MODIFY | 2026-12-24 | DONE | 2026-12-24 | 2026-12-24 |
-| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | REVIEW FIX | 2026-12-24 | 2026-12-24 |
-| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | REVIEW FIX | 2026-12-24 | 2026-12-24 |
+| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | 2026-12-24 |
+| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | 2026-12-24 |
 
 ## III. Implementation Steps
 
@@ -41,4 +41,5 @@
 ## V. Development Verification
 
 - 使用專案虛擬環境執行 `python -m unittest discover -s tests`，40 項測試通過。
+- 審查修正後重新執行同一測試命令，42 項測試通過。
 - 沙箱無法連線官網，回程欄位與分頁定位採用標籤及分頁連結，尚未以實際網站 DOM 驗證。
