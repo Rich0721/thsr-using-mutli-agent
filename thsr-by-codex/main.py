@@ -34,19 +34,25 @@ def _parse_time(value: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="查詢台灣高鐵時刻表")
-    parser.add_argument("-m", required=True, choices=["search", "book"])
+    parser.add_argument("-m", required=True,
+                        choices=["search", "book", "return-search"])
     parser.add_argument("origin", choices=STATIONS)
     parser.add_argument("destination", choices=STATIONS)
     parser.add_argument("departure_date")
     parser.add_argument("departure_time")
     parser.add_argument("identity", nargs="?")
-    parser.add_argument("token", help="2Captcha API key")
+    parser.add_argument("token", nargs="?")
     args = parser.parse_args(argv)
-    if (args.m == "book") :
+    if args.m == "book":
         if args.identity is None:
             parser.error("book 需要 ID")
         elif args.token is None:
             parser.error("book 需要 2Captcha API key")
+    elif args.m == "return-search":
+        if args.identity is None or args.token is None:
+            parser.error("return-search 需要回程日期與回程時間")
+    elif args.identity is not None or args.token is not None:
+        parser.error("search 不接受額外參數")
     if args.origin == args.destination:
         parser.error("出發站與到達站不可相同")
 
@@ -88,6 +94,29 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     from src.thsr_crawler import search_timetable, TimetableSearchError
+
+    if args.m == "return-search":
+        try:
+            return_date = _parse_date(args.identity)
+            return_time = _parse_time(args.token)
+        except argparse.ArgumentTypeError as error:
+            parser.error(str(error))
+        from src.thsr_crawler import search_return_timetable
+
+        try:
+            outbound, inbound = search_return_timetable(
+                STATIONS[args.origin], STATIONS[args.destination],
+                departure_date, departure_time, return_date, return_time,
+            )
+        except TimetableSearchError as error:
+            print(f"查詢失敗：{error}", file=sys.stderr)
+            return 1
+        for title, rows in (("去程", outbound), ("回程", inbound)):
+            if title == "回程":
+                print()
+            print(f"{title}:")
+            print(format_timetable(rows) if rows else "查無符合條件的班次")
+        return 0
 
     try:
         rows = search_timetable(

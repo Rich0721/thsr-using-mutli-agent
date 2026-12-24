@@ -10,9 +10,9 @@
 
 | Task ID | Component Name | Plan Type | Plan Date | Implementation Status | Development Date | Code Review Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| TASK-001 | CLI 參數與分段輸出 | MODIFY | 2026-12-24 | TODO | | |
-| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | TODO | | |
-| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | TODO | | |
+| TASK-001 | CLI 參數與分段輸出 | MODIFY | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
+| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
+| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
 
 ## III. Implementation Steps
 
@@ -37,3 +37,8 @@
 
 - 新增 CLI 模式與內部查詢介面，沿用既有 Selenium 和格式化程式，無新的依賴、設定或資料遷移。
 - 去回程欄位與初始結果容器的 DOM 識別方式為整合驗證項目。需求本身無待 PM 確認事項。
+
+## V. Development Verification
+
+- 使用專案虛擬環境執行 `python -m unittest discover -s tests`，40 項測試通過。
+- 沙箱無法連線官網，回程欄位與分頁定位採用標籤及分頁連結，尚未以實際網站 DOM 驗證。
