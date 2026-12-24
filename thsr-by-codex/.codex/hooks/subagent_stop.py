@@ -42,28 +42,33 @@ def git(
 
 
 def main() -> None:
-    data = json.load(sys.stdin.buffer)
-
-    session_id = data["session_id"]
-    agent_type = data["agent_type"]
-    state = load_state(session_id)
-
-    # --pass 模式不進行 Commit 或 Push
-    if state["skip_git"]:
-        print(json.dumps({"continue": True}))
-        return
-
-    cwd = Path(state["cwd"])
-    branch = state["branch"]
-    comment = state["comment"]
+    state = None
+    session_id = None
+    agent_type = "unknown"
 
     try:
+        data = json.load(sys.stdin.buffer)
+
+        session_id = data["session_id"]
+        agent_type = data["agent_type"]
+
+        state = load_state(session_id)
+
+        # --pass 模式不執行 Git 或 PR
+        if state["skip_git"]:
+            print(json.dumps({"continue": True}))
+            return
+
         if state["status"] != "ready":
             raise GitOperationError(
                 "先前的 Git 作業尚未完成。"
             )
 
-        # 確認目前分支是否正確
+        cwd = Path(state["cwd"])
+        branch = state["branch"]
+        comment = state["comment"]
+
+        # 1. 驗證目前分支
         current_branch = git(
             cwd,
             "branch",
@@ -76,7 +81,7 @@ def main() -> None:
                 f"預期分支為 {branch}。"
             )
 
-        # 確認沒有尚未解決的衝突
+        # 2. 確認沒有尚未解決的衝突
         conflicts = git(
             cwd,
             "diff",
@@ -89,7 +94,7 @@ def main() -> None:
                 f"存在尚未解決的衝突：\n{conflicts}"
             )
 
-        # 確認沒有尚未完成的 Merge
+        # 3. 確認沒有尚未完成的 Merge
         merge_head = git(
             cwd,
             "rev-parse",
@@ -99,15 +104,16 @@ def main() -> None:
             check=False
         )
 
-        if merge_head.returncode == 0:
+        if merge_head.returncode != 1:
             raise GitOperationError(
-                "目前存在尚未完成的 Merge。"
+                "目前存在尚未完成的 Merge，"
+                "或無法確認 Merge 狀態。"
             )
 
-        # 將檔案變更加入暫存區
+        # 4. Git Add
         git(cwd, "add", "-A")
 
-        # 確認是否存在需要 Commit 的變更
+        # 5. Git Commit
         changes = git(
             cwd,
             "diff",
@@ -131,7 +137,7 @@ def main() -> None:
                 "無法檢查 Git 暫存區。"
             )
 
-        # Push 至指定遠端分支
+        # 6. Git Push
         git(
             cwd,
             "push",
@@ -140,52 +146,75 @@ def main() -> None:
             f"HEAD:refs/heads/{branch}"
         )
 
-        print(json.dumps({
-            "continue": True,
-            "systemMessage": f"[{agent_type}] Git Push 成功。"
-        }))
+        message = f"[{agent_type}] Git Push 成功。"
 
-        if (
-            agent_type == "code-review-agent"
-            and state.get("review_status") == "passed"
-        ):
-            pr_url = create_pull_request(
-                cwd=cwd,
-                branch=branch,
-                comment=comment,
-                base="main"
-            )
+        # 7. Code Review 通過後建立 PR
+        if agent_type == "code-review-agent":
 
-            state["pull_request_url"] = pr_url
-            state["status"] = "pr_created"
+            if state.get("review_status") == "passed":
 
-            save_state(session_id, state)
-
-            print(json.dumps({
-                "continue": True,
-                "systemMessage": (
-                    f"Pull Request 建立成功：{pr_url}"
+                pr_url = create_pull_request(
+                    cwd=cwd,
+                    branch=branch,
+                    comment=comment,
+                    base="main"
                 )
-            }, ensure_ascii=False))
+
+                state["pull_request_url"] = pr_url
+                state["pr_status"] = "created"
+
+                save_state(session_id, state)
+
+                message += (
+                    f"\nPull Request 建立成功：{pr_url}"
+                )
+
+            else:
+                message += (
+                    "\nCode Review 尚未確認通過，"
+                    "暫不建立 Pull Request。"
+                )
+
+        result = {
+            "continue": True,
+            "systemMessage": message
+        }
 
     except (
         GitOperationError,
+        PullRequestError,
         OSError,
-        subprocess.TimeoutExpired
+        subprocess.TimeoutExpired,
+        ValueError,
+        KeyError,
+        TypeError
     ) as error:
 
-        state["status"] = "blocked"
-        state["error"] = str(error)
+        reason = str(error)
 
-        save_state(session_id, state)
+        if isinstance(state, dict) and session_id is not None:
 
-        print(json.dumps({
+            state["status"] = "blocked"
+            state["error"] = reason
+
+            try:
+                save_state(session_id, state)
+
+            except OSError as save_error:
+                reason += (
+                    f"\n無法保存 Session 狀態：{save_error}"
+                )
+
+        result = {
             "continue": False,
-            "stopReason": str(error),
+            "stopReason": reason,
             "systemMessage": (
-                f"[{agent_type}] Git 作業失敗：{error}"
+                f"[{agent_type}] Git 作業失敗：{reason}"
             )
-        }, ensure_ascii=False))
+        }
+
+    # 統一輸出一份 JSON
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":
