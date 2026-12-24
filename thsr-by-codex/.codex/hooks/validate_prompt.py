@@ -16,12 +16,12 @@ class HookArgumentParser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         raise ValueError(message)
 
+
 def split_prompt(prompt: str) -> tuple[str, str]:
 
     argument_lines = []
     task_lines = []
 
-    # 若存在 IDE 的需求區塊標記，取出實際需求
     marker = re.search(
         r"(?m)^#{1,6}[ \t]+My request for Codex:[ \t]*\r?$",
         prompt
@@ -32,13 +32,20 @@ def split_prompt(prompt: str) -> tuple[str, str]:
 
     for line in prompt.splitlines():
 
-        value = line.strip()
+        match = re.search(
+            r"(?<!\S)--[A-Za-z][A-Za-z0-9_-]*(?=\s|=|$)",
+            line
+        )
 
-        if re.match(
-            r"^--[A-Za-z][A-Za-z0-9_-]*(?:[ \t=]|$)",
-            value
-        ):
-            argument_lines.append(value)
+        if match:
+            argument_lines.append(
+                line[match.start():].strip()
+            )
+
+            prefix = line[:match.start()].strip()
+
+            if prefix and prefix not in ("-", "*", "+"):
+                task_lines.append(prefix)
 
         else:
             task_lines.append(line)
