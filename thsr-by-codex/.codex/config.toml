@@ -1,3 +1,6 @@
+[features]
+hooks = true
+
 [agents]
 enabled = true
 default_subagent_model = "gpt-6.2-sol"

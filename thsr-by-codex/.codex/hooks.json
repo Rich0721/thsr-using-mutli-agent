@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .codex/hooks/validate_prompt.py",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^(system-design-agent|programmer-agent|code-review-agent)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .codex/hooks/subagent_stop.py",
+            "timeout": 300,
+            "statusMessage": "Committing and pushing agent changes"
+          }
+        ]
+      }
+    ]
+  }
+}
