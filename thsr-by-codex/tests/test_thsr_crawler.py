@@ -27,6 +27,85 @@ def row(departure: str, arrival: str, number: str, visible: bool = True):
 
 
 class CrawlerTests(unittest.TestCase):
+    def test_return_waits_for_outbound_rows_before_reading_return(self) -> None:
+        driver = mock.Mock()
+        outbound = element()
+        outbound.find_elements.side_effect = [
+            [], [row("07:30", "09:00", "001")],
+        ]
+        driver.find_elements.return_value = [outbound]
+        inbound = element(visible=False)
+        inbound.get_attribute.return_value = crawler.NO_TRAINS
+        driver.execute_script.return_value = inbound
+        with mock.patch.object(crawler.ec, "alert_is_present",
+                               return_value=lambda _: False):
+            self.assertIs(crawler._read_return_result(driver), False)
+            self.assertEqual(crawler._read_return_result(driver), (
+                [crawler.TrainSchedule("07:30", "09:00", "001")], []
+            ))
+
+    def test_return_rejects_malformed_outbound_row(self) -> None:
+        driver = mock.Mock()
+        outbound = element()
+        malformed = element()
+        malformed.find_elements.return_value = []
+        outbound.find_elements.return_value = [malformed]
+        driver.find_elements.return_value = [outbound]
+        with mock.patch.object(crawler.ec, "alert_is_present",
+                               return_value=lambda _: False):
+            with self.assertRaises(crawler.TimetableSearchError):
+                crawler._read_return_result(driver)
+
+    def test_return_form_submits_both_legs_and_closes(self) -> None:
+        driver = mock.Mock()
+        origin = mock.Mock()
+        date_field, time_field = mock.Mock(), mock.Mock()
+        wait = mock.Mock()
+        wait.until.side_effect = [origin, True, ([], [])]
+        driver.execute_script.return_value = True
+        with mock.patch.object(crawler.webdriver, "Chrome", return_value=driver), \
+             mock.patch.object(crawler, "WebDriverWait", return_value=wait), \
+             mock.patch.object(crawler, "_select_station"), \
+             mock.patch.object(crawler, "Select") as select, \
+             mock.patch.object(crawler, "_return_field",
+                               side_effect=[date_field, time_field]):
+            actual = crawler.search_return_timetable(
+                "台北", "左營", datetime.date(2028, 2, 29), "07:30",
+                datetime.date(2028, 3, 1), "18:00")
+        self.assertEqual(actual, ([], []))
+        select.return_value.select_by_visible_text.assert_called_once_with("去回程")
+        call = driver.execute_script.call_args
+        self.assertEqual(call.args[1:5], ("2028/02/29", "07:30",
+                                         "2028/03/01", "18:00"))
+        self.assertEqual(call.args[0].count(".click()"), 1)
+        driver.quit.assert_called_once()
+
+    def test_hidden_return_tab_is_read(self) -> None:
+        driver = mock.Mock()
+        inbound = element(visible=False)
+        inbound.get_attribute.return_value = "班次"
+        inbound.find_elements.return_value = [row("18:00", "20:00", "001", False)]
+        driver.execute_script.return_value = inbound
+        with mock.patch.object(crawler, "_read_result", return_value=[]):
+            result = crawler._read_return_result(driver)
+        self.assertEqual(result, ([], [crawler.TrainSchedule("18:00", "20:00", "001")]))
+
+    def test_return_form_failure_closes_browser(self) -> None:
+        driver = mock.Mock()
+        driver.execute_script.return_value = False
+        wait = mock.Mock()
+        wait.until.side_effect = [mock.Mock(), True]
+        with mock.patch.object(crawler.webdriver, "Chrome", return_value=driver), \
+             mock.patch.object(crawler, "WebDriverWait", return_value=wait), \
+             mock.patch.object(crawler, "_select_station"), \
+             mock.patch.object(crawler, "Select"), \
+             mock.patch.object(crawler, "_return_field", return_value=mock.Mock()):
+            with self.assertRaises(crawler.TimetableSearchError):
+                crawler.search_return_timetable(
+                    "台北", "左營", datetime.date(2028, 2, 29), "07:30",
+                    datetime.date(2028, 3, 1), "18:00")
+        driver.quit.assert_called_once()
+
     def test_reads_only_visible_rows_in_order(self) -> None:
         driver = mock.Mock()
         driver.switch_to.alert.side_effect = RuntimeError("no alert")

@@ -18,6 +18,7 @@ class MainTests(unittest.TestCase):
             "TimetableSearchError", (Exception,), {}
         )
         self.module.search_timetable = mock.Mock(return_value=[])
+        self.module.search_return_timetable = mock.Mock(return_value=([], []))
         self.modules = mock.patch.dict(
             sys.modules, {"src.thsr_crawler": self.module}
         )
@@ -35,6 +36,45 @@ class MainTests(unittest.TestCase):
         self.module.search_timetable.assert_called_once_with(
             "台北", "左營", datetime.date(2028, 2, 29), "07:30"
         )
+
+    def test_return_search_displays_both_legs(self) -> None:
+        train = types.SimpleNamespace(departure_time="18:00",
+                                      arrival_time="20:00",
+                                      train_number="001")
+        self.module.search_return_timetable.return_value = ([], [train])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = main.main(["-m", "return-search", "2", "11",
+                                "2028/02/29", "07:30",
+                                "2028/03/01", "18:00"])
+        self.assertEqual(status, 0)
+        self.assertIn("去程:\n查無符合條件的班次", output.getvalue())
+        self.assertIn("回程:\n出發時間", output.getvalue())
+        self.assertIn("001", output.getvalue())
+        self.module.search_return_timetable.assert_called_once_with(
+            "台北", "左營", datetime.date(2028, 2, 29), "07:30",
+            datetime.date(2028, 3, 1), "18:00")
+
+    def test_return_search_rejects_bad_trailing_arguments(self) -> None:
+        prefix = ["-m", "return-search", "2", "11", "2028/02/29", "07:30"]
+        for tail in ([], ["2028/03/01"], ["2028/03/01", "18:15"],
+                     ["2028/03/01", "18:00", "extra"]):
+            with self.subTest(tail=tail), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    main.main(prefix + tail)
+        self.module.search_return_timetable.assert_not_called()
+
+    def test_return_search_reports_failure(self) -> None:
+        self.module.search_return_timetable.side_effect = (
+            self.module.TimetableSearchError("網站逾時")
+        )
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            status = main.main(["-m", "return-search", "2", "11",
+                                "2028/02/29", "07:30",
+                                "2028/03/01", "18:00"])
+        self.assertEqual(status, 1)
+        self.assertIn("網站逾時", errors.getvalue())
 
     def test_boundary_times_are_accepted(self) -> None:
         for value in ("00:00", "23:30"):
