@@ -4,6 +4,10 @@ import sys
 from pathlib import Path
 
 from session_state import load_state, save_state
+from create_pull_request import (
+    create_pull_request,
+    PullRequestError
+)
 
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -140,6 +144,29 @@ def main() -> None:
             "continue": True,
             "systemMessage": f"[{agent_type}] Git Push 成功。"
         }))
+
+        if (
+            agent_type == "code-review-agent"
+            and state.get("review_status") == "passed"
+        ):
+            pr_url = create_pull_request(
+                cwd=cwd,
+                branch=branch,
+                comment=comment,
+                base="main"
+            )
+
+            state["pull_request_url"] = pr_url
+            state["status"] = "pr_created"
+
+            save_state(session_id, state)
+
+            print(json.dumps({
+                "continue": True,
+                "systemMessage": (
+                    f"Pull Request 建立成功：{pr_url}"
+                )
+            }, ensure_ascii=False))
 
     except (
         GitOperationError,
