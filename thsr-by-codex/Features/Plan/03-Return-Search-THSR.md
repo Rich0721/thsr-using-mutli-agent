@@ -10,9 +10,9 @@
 
 | Task ID | Component Name | Plan Type | Plan Date | Implementation Status | Development Date | Code Review Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| TASK-001 | CLI 參數與分段輸出 | MODIFY | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
-| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
-| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | DEVELOPED DONE | 2026-12-24 | |
+| TASK-001 | CLI 參數與分段輸出 | MODIFY | 2026-12-24 | DONE | 2026-12-24 | 2026-12-24 |
+| TASK-002 | 官網來回程表單與初始結果 | ADD | 2026-12-24 | REVIEW FIX | 2026-12-24 | 2026-12-24 |
+| TASK-003 | 行為驗證 | MODIFY | 2026-12-24 | REVIEW FIX | 2026-12-24 | 2026-12-24 |
 
 ## III. Implementation Steps
 
