@@ -7,6 +7,7 @@ from pathlib import Path
 from session_state import save_state
 import subprocess
 import re
+import traceback
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
@@ -31,22 +32,16 @@ def split_prompt(prompt: str) -> tuple[str, str]:
         prompt = prompt[marker.end():]
 
     for line in prompt.splitlines():
+        # 正規化參數行，保留原始需求內容
+        normalized = line.strip().strip("\\").strip()
 
         match = re.search(
             r"(?<!\S)--[A-Za-z][A-Za-z0-9_-]*(?=\s|=|$)",
-            line
+            normalized
         )
 
         if match:
-            argument_lines.append(
-                line[match.start():].strip()
-            )
-
-            prefix = line[:match.start()].strip()
-
-            if prefix and prefix not in ("-", "*", "+"):
-                task_lines.append(prefix)
-
+            argument_lines.append(normalized)
         else:
             task_lines.append(line)
 
